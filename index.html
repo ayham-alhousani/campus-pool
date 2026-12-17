@@ -3,163 +3,477 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Campus Pool | مشاركة الرحلات الذكية للطلاب</title>
+  <title>Campus Pool | منصة مشاركة الرحلات الجامعية الذكية</title>
   <style>
     :root {
-      --navy: #0f172a;
-      --navy-light: #1e293b;
-      --gold: #f59e0b;
-      --gold-hover: #d97706;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #16a34a;
+      --bg-dark: #090e1a;
+      --bg-panel: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1c2740;
+      --gold: #f5b301;
+      --gold-hover: #d99d00;
+      --gold-soft: rgba(245, 179, 1, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(245, 179, 1, 0.35);
+      --success: #22c55e;
+      --danger: #ef4444;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
 
-    /* Header */
+    body {
+      background: radial-gradient(circle at top right, #17233f 0%, var(--bg-dark) 45%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+    /* Navbar */
     header {
-      background: var(--navy);
-      color: #fff;
-      padding: 1rem 1.5rem;
+      background: rgba(9, 14, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
     }
-    .nav-container {
-      max-width: 1100px;
+    .nav-wrap {
+      max-width: 1320px;
       margin: 0 auto;
+      padding: 0.85rem 1.25rem;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
+      justify-content: space-between;
       gap: 1rem;
+      flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.35rem; font-weight: 800; }
-    .brand span { color: var(--gold); }
-    .badge {
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--gold);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      padding: 0.25rem 0.7rem;
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .logo-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #ffcf40);
+      color: #090e1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+      box-shadow: 0 4px 14px rgba(245, 179, 1, 0.3);
+    }
+    .brand-text h1 { font-size: 1.15rem; font-weight: 800; line-height: 1.2; }
+    .brand-text h1 span { color: var(--gold); }
+    .brand-text small { color: var(--text-muted); font-size: 0.72rem; }
+
+    .nav-search {
+      flex: 1;
+      max-width: 340px;
+      min-width: 200px;
+      position: relative;
+    }
+    .nav-search input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.5rem 0.9rem;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      outline: none;
     }
+    .nav-search input:focus { border-color: var(--gold); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .wallet-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .wallet-pill span { color: var(--success); font-weight: 700; font-size: 0.75rem; }
+    .wallet-pill strong { color: var(--gold); font-size: 0.85rem; }
+
     .btn {
-      background: var(--gold);
-      color: var(--navy);
       border: none;
-      padding: 0.55rem 1.1rem;
-      border-radius: 8px;
+      border-radius: 9px;
+      padding: 0.55rem 1.05rem;
       font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
     }
-    .btn:hover { background: var(--gold-hover); }
+    .btn-gold {
+      background: var(--gold);
+      color: #090e1a;
+      box-shadow: 0 4px 12px rgba(245, 179, 1, 0.22);
+    }
+    .btn-gold:hover { background: var(--gold-hover); transform: translateY(-1px); }
     .btn-outline {
       background: transparent;
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--text-main);
+      border: 1px solid var(--border);
     }
-    .btn-outline:hover { background: rgba(255,255,255,0.1); }
-    .btn-dark { background: var(--navy); color: #fff; }
-    .btn-dark:hover { background: var(--navy-light); }
-    .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
 
     /* Hero */
     .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
-      color: #fff;
-      padding: 3rem 1.5rem;
+      background: linear-gradient(135deg, rgba(22, 31, 51, 0.95), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 2.2rem 1.5rem;
       text-align: center;
-    }
-    .hero-inner { max-width: 780px; margin: 0 auto; }
-    .hero h1 { font-size: 2.1rem; margin-bottom: 0.8rem; }
-    .hero h1 span { color: var(--gold); }
-    .hero p { color: #cbd5e1; font-size: 1.05rem; margin-bottom: 1.5rem; }
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 1rem;
-      max-width: 700px;
-      margin: 1.5rem auto 0;
-    }
-    .stat-box {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 10px;
-      padding: 0.9rem;
-    }
-    .stat-box strong { display: block; font-size: 1.4rem; color: var(--gold); }
-    .stat-box small { color: #cbd5e1; font-size: 0.82rem; }
-
-    /* Layout */
-    main { max-width: 1100px; margin: 2rem auto; padding: 0 1.2rem; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.3rem;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      position: relative;
+      overflow: hidden;
       margin-bottom: 1.5rem;
     }
-    .section-title { font-size: 1.25rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
-
-    /* Filters & Forms */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
-    input, select {
-      width: 100%;
-      padding: 0.6rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      background: #fff;
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(245, 179, 1, 0.14), transparent 60%);
+      pointer-events: none;
     }
-    input:focus, select:focus { outline: 2px solid var(--gold); border-color: transparent; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .hero h2 {
+      font-size: clamp(1.55rem, 3vw, 2.3rem);
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      color: #cbd5e1;
+      max-width: 720px;
+      margin: 0 auto 1.6rem;
+      font-size: 0.98rem;
+    }
 
-    /* Rides Grid */
-    .rides-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
-    .ride-card {
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.9rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .stat-card {
+      background: rgba(9, 14, 26, 0.65);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.1rem;
-      background: #fff;
+      padding: 0.9rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      text-align: right;
+    }
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+    .stat-card small { display: block; color: var(--text-muted); font-size: 0.76rem; }
+    .stat-card strong { font-size: 1.2rem; color: var(--text-main); }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem;
+      margin-bottom: 1.6rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+    .field select, .field input {
+      width: 100%;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .field select:focus, .field input:focus { border-color: var(--gold); }
+
+    /* Main Split Layout */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 1.35rem;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+    .section-head h3 { font-size: 1.15rem; display: flex; align-items: center; gap: 0.45rem; }
+    .count-pill {
+      background: var(--gold-soft);
+      color: var(--gold);
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Rides Grid */
+    .rides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+    .ride-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 0.8rem;
-      transition: transform 0.15s, box-shadow 0.15s;
+      gap: 0.85rem;
+      transition: 0.2s;
     }
-    .ride-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15,23,42,0.06); }
-    .ride-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
-    .ride-route { font-weight: 800; font-size: 1.05rem; color: var(--navy); }
-    .ride-price {
-      background: #fef3c7;
-      color: #92400e;
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
+    .ride-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-gold);
+      transform: translateY(-2px);
+    }
+    .ride-route {
+      font-size: 0.96rem;
       font-weight: 800;
-      font-size: 0.85rem;
-      white-space: nowrap;
+      color: #fff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
     }
-    .ride-meta { font-size: 0.88rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.25rem; }
-    .ride-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 0.75rem; }
-    .seats { font-size: 0.85rem; font-weight: 700; color: var(--success); }
-    .seats.full { color: #dc2626; }
+    .ride-route .arrow { color: var(--gold); margin: 0 0.2rem; }
+    .driver-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #334155, #1e293b);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .driver-info strong { display: block; font-size: 0.92rem; }
+    .driver-meta { font-size: 0.76rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .rating-star { color: var(--gold); font-weight: 700; }
+    .verified-tag { color: var(--success); font-size: 0.73rem; font-weight: 700; }
+    .ladies-tag {
+      background: rgba(236, 72, 153, 0.16);
+      color: #f472b6;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
 
-    /* Modal */
+    .ride-details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      background: rgba(9, 14, 26, 0.5);
+      border-radius: 10px;
+      padding: 0.65rem;
+      font-size: 0.75rem;
+    }
+    .ride-details div small { display: block; color: var(--text-muted); font-size: 0.68rem; }
+    .ride-details div strong { color: #e2e8f0; }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price-badge {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .price-badge span { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; }
+    .seats-left { font-size: 0.78rem; font-weight: 700; color: var(--success); }
+    .seats-left.low { color: #fb923c; }
+    .seats-left.full { color: var(--danger); }
+
+    .ride-quote {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      font-style: italic;
+      background: rgba(255,255,255,0.03);
+      border-right: 2px solid var(--gold);
+      padding: 0.35rem 0.6rem;
+      border-radius: 4px;
+    }
+    .amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .chip {
+      background: rgba(255,255,255,0.06);
+      color: #cbd5e1;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 1.15rem;
+    }
+    .panel h4 {
+      font-size: 0.98rem;
+      color: var(--gold);
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    .top-driver {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.8rem;
+    }
+    .top-driver:last-child { margin-bottom: 0; }
+    .top-driver small { display: block; color: var(--text-muted); font-size: 0.74rem; }
+
+    .review-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.8rem;
+    }
+    .review-item:last-child { margin-bottom: 0; }
+    .review-item strong { color: #fff; display: block; margin-bottom: 0.2rem; }
+    .review-item p { color: #cbd5e1; }
+
+    /* Calculator */
+    .calc-box {
+      margin-top: 1.5rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.3rem;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .calc-box { grid-template-columns: 1fr; }
+    }
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+    }
+    .calc-result {
+      background: linear-gradient(135deg, #161f33, #0f172a);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .calc-result strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--gold);
+      margin: 0.25rem 0;
+    }
+
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
@@ -168,193 +482,329 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff;
-      border-radius: 14px;
-      max-width: 440px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
       width: 100%;
-      padding: 1.5rem;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      max-width: 460px;
+      padding: 1.4rem;
     }
-    .modal h3 { margin-bottom: 0.5rem; }
-    .modal p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+    .modal h3 { color: var(--gold); margin-bottom: 0.4rem; }
+    .modal p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
 
     /* Toast */
     .toast {
       position: fixed;
       bottom: 20px;
       left: 20px;
-      background: var(--navy);
+      background: var(--bg-card);
       color: #fff;
+      border: 1px solid var(--gold);
       padding: 0.8rem 1.2rem;
-      border-radius: 8px;
-      border-right: 4px solid var(--gold);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
       display: none;
       z-index: 300;
-      font-size: 0.9rem;
     }
     .toast.show { display: block; }
 
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.85rem; }
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
   </style>
 </head>
 <body>
 
+  <!-- Header -->
   <header>
-    <div class="nav-container">
-      <div class="brand">
-        🚗 Campus <span>Pool</span>
-        <span class="badge">MobilityTech Prototype</span>
+    <div class="nav-wrap">
+      <div class="brand-group">
+        <div class="logo-box">🚗</div>
+        <div class="brand-text">
+          <h1>Campus <span>Pool</span></h1>
+          <small>منصة مشاركة الرحلات الجامعية الذكية في الأردن</small>
+        </div>
       </div>
-      <div style="display:flex; gap:0.6rem; align-items:center;">
-        <span id="userStatus" style="font-size:0.85rem; color:#cbd5e1;">غير موثق</span>
-        <button class="btn btn-outline btn-sm" onclick="openAuthModal()">توثيق البريد الجامعي</button>
-        <button class="btn btn-sm" onclick="openRideModal()">+ أضف رحلتك</button>
+
+      <div class="nav-search">
+        <input type="text" id="quickSearch" placeholder="ابحث عن منطقة، جامعة، أو اسم سائق..." oninput="renderRides()" />
+      </div>
+
+      <div class="nav-actions">
+        <div class="wallet-pill">
+          <span id="authStatus">غير موثّق</span>
+          <strong id="walletBalance">المحفظة: 12.50 د.أ</strong>
+        </div>
+        <button class="btn btn-outline" onclick="openModal('authModal')">توثيق .edu.jo</button>
+        <button class="btn btn-gold" onclick="openModal('addRideModal')">+ أنشئ رحلة جديدة</button>
       </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <h1>تنقّل آمن ومشترك مع <span>طلاب جامعتك</span></h1>
-      <p>منصة ذكية لمشاركة المقاعد الفارغة وتقاسم تكلفة الطريق بشكل غير ربحي، مصممة للقضاء على أزمة السير والتأخير عن محاضرة الـ 8:00 صباحاً.</p>
-      <div class="stats-row">
-        <div class="stat-box">
-          <strong id="statRides">4</strong>
-          <small>رحلات متاحة اليوم</small>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="hero-badge">ASUnite • مسار MobilityTech</span>
+      <h2>تنقّل ذكي، آمن، وموثوق مع طلاب جامعتك في الأردن</h2>
+      <p>أول منصة جامعية متكاملة لمشاركة الرحلات وتقاسم تكاليف الطريق عبر كافة محافظات المملكة — من إربد والعقبة والزرقاء إلى العاصمة عمّان.</p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🚘</div>
+          <div><small>الرحلات النشطة اليوم</small><strong id="statRides">0</strong></div>
         </div>
-        <div class="stat-box">
-          <strong id="statSeats">10</strong>
-          <small>مقاعد فارغة</small>
+        <div class="stat-card">
+          <div class="stat-icon">💺</div>
+          <div><small>المقاعد المتوفرة حالياً</small><strong id="statSeats">0</strong></div>
         </div>
-        <div class="stat-box">
-          <strong>.edu.jo</strong>
-          <small>حسابات طلابية موثّقة</small>
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div><small>إجمالي التوفير الطلابي</small><strong>14,850 د.أ</strong></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🛡️</div>
+          <div><small>السائقون الموثوقون</small><strong>342+ طالب</strong></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <main>
     <!-- Filters -->
-    <div class="card">
-      <h2 class="section-title">🔍 ابحث عن رحلة تناسب موعد محاضرتك</h2>
-      <div class="grid-3">
-        <div>
-          <label for="filterArea">منطقة الانطلاق (عمّان)</label>
-          <select id="filterArea" onchange="renderRides()">
-            <option value="all">جميع المناطق</option>
-            <option value="تلاع العلي">تلاع العلي</option>
-            <option value="عبدون">عبدون</option>
-            <option value="الشميساني">الشميساني</option>
-            <option value="صويلح">صويلح</option>
-            <option value="طبربور">طبربور</option>
-          </select>
-        </div>
-        <div>
-          <label for="filterTime">موعد المحاضرة</label>
-          <select id="filterTime" onchange="renderRides()">
-            <option value="all">جميع الأوقات</option>
-            <option value="08:00 ص">08:00 صباحاً</option>
-            <option value="09:30 ص">09:30 صباحاً</option>
-            <option value="11:00 ص">11:00 صباحاً</option>
-            <option value="12:30 م">12:30 ظهراً</option>
-          </select>
-        </div>
-        <div style="display:flex; align-items:flex-end;">
-          <button class="btn btn-dark" style="width:100%;" onclick="resetFilters()">عرض كل الرحلات</button>
-        </div>
+    <section class="filter-bar">
+      <div class="field">
+        <label for="filterGov">المحافظة / نقطة الانطلاق</label>
+        <select id="filterGov" onchange="renderRides()">
+          <option value="all">جميع المحافظات</option>
+          <option value="عمّان">عمّان (تلاع العلي / عبدون / صويلح / الجبيهة)</option>
+          <option value="إربد">إربد</option>
+          <option value="الزرقاء">الزرقاء</option>
+          <option value="السلط">السلط (البلقاء)</option>
+          <option value="العقبة">العقبة</option>
+          <option value="الكرك">الكرك</option>
+          <option value="المفرق">المفرق</option>
+          <option value="مادبا">مادبا</option>
+          <option value="جرش">جرش</option>
+        </select>
       </div>
+      <div class="field">
+        <label for="filterUni">الجامعة المستهدفة</label>
+        <select id="filterUni" onchange="renderRides()">
+          <option value="all">جميع الجامعات</option>
+          <option value="ASU">جامعة العلوم التطبيقية ASU</option>
+          <option value="UJ">الجامعة الأردنية</option>
+          <option value="JUST">العلوم والتكنولوجيا JUST</option>
+          <option value="HU">الجامعة الهاشمية</option>
+          <option value="BAU">البلقاء التطبيقية</option>
+          <option value="GJU">الألمانية الأردنية</option>
+          <option value="MU">جامعة مؤتة</option>
+          <option value="AABU">جامعة آل البيت</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filterTime">موعد المحاضرة</label>
+        <select id="filterTime" onchange="renderRides()">
+          <option value="all">جميع الأوقات</option>
+          <option value="08:00 ص">08:00 صباحاً</option>
+          <option value="09:30 ص">09:30 صباحاً</option>
+          <option value="11:00 ص">11:00 صباحاً</option>
+          <option value="12:30 م">12:30 ظهراً</option>
+          <option value="02:00 م">02:00 عصراً</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filterType">نوع السائق والتقييم</label>
+        <select id="filterType" onchange="renderRides()">
+          <option value="all">الجميع</option>
+          <option value="ladies">طالبات فقط</option>
+          <option value="top">سائق مميز (4.8+ ★)</option>
+        </select>
+      </div>
+      <button class="btn btn-gold" style="height:40px;" onclick="resetFilters()">عرض كل الرحلات</button>
+    </section>
+
+    <!-- Main Content + Sidebar -->
+    <div class="layout-grid">
+      <div>
+        <div class="section-head">
+          <h3>🚘 الرحلات المتاحة الآن <span class="count-pill" id="filteredCount">0 رحلة</span></h3>
+        </div>
+        <div class="rides-grid" id="ridesContainer"></div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <h4>🏆 أعلى السائقين تقييماً هذا الأسبوع</h4>
+          <div class="top-driver">
+            <div class="avatar">ح</div>
+            <div>
+              <strong>م. حمزة العمري <span class="rating-star">4.95 ★</span></strong>
+              <small>82 رحلة • سائق ملتزم بالموعد بالدقيقة</small>
+            </div>
+          </div>
+          <div class="top-driver">
+            <div class="avatar">س</div>
+            <div>
+              <strong>سارة الخالدي <span class="rating-star">4.90 ★</span></strong>
+              <small>44 رحلة • سيارة نظيفة وتجربة مريحة</small>
+            </div>
+          </div>
+          <div class="top-driver">
+            <div class="avatar">أ</div>
+            <div>
+              <strong>أحمد الشبول <span class="rating-star">4.88 ★</span></strong>
+              <small>48 رحلة • خط إربد - عمّان اليومي</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h4>💬 آراء الطلاب والمستخدمين</h4>
+          <div class="review-item">
+            <strong>رولا حداد • الجامعة الأردنية</strong>
+            <p>"وفّر عليّ ساعة كاملة من بهدلة الباصات والمواصلات الصبح لمحاضرة الـ 8:00."</p>
+          </div>
+          <div class="review-item">
+            <strong>فراس عوض • العلوم التطبيقية ASU</strong>
+            <p>"وفّرت أكثر من 40 دينار بالشهر وتعرفت على زملاء من نفس تخصصي بالسيارة."</p>
+          </div>
+          <div class="review-item">
+            <strong>تالا المومني • التكنولوجيا JUST</strong>
+            <p>"ميزة رحلات الطالبات فقط والتوثيق بالإيميل الجامعي بتعطيك راحة بال وأمان."</p>
+          </div>
+        </div>
+      </aside>
     </div>
 
-    <!-- Rides List -->
-    <h2 class="section-title">🚘 الرحلات المتاحة الآن</h2>
-    <div class="rides-grid" id="ridesContainer"></div>
-
-    <!-- Savings Calculator -->
-    <div class="card" style="margin-top:2rem;">
-      <h2 class="section-title">💰 حاسبة توفير المصروف الشهري (الأثر والجدوى)</h2>
-      <div class="grid-2">
-        <div style="display:flex; flex-direction:column; gap:0.8rem;">
-          <div>
-            <label for="calcDays">عدد أيام الدوام بالأسبوع</label>
+    <!-- Calculator -->
+    <section class="calc-box">
+      <div>
+        <h3 style="color:var(--gold); margin-bottom:0.8rem;">📊 حاسبة التوفير الشهري والسنوي</h3>
+        <div class="calc-inputs">
+          <div class="field">
+            <label for="calcDays">أيام الدوام بالأسبوع</label>
             <input type="number" id="calcDays" min="1" max="6" value="4" oninput="calcSavings()" />
           </div>
-          <div>
-            <label for="calcSolo">تكلفة الذهاب والإياب منفرداً (دينار/يوم)</label>
-            <input type="number" id="calcSolo" min="1" max="20" step="0.5" value="4" oninput="calcSavings()" />
+          <div class="field">
+            <label for="calcSolo">تكلفة الذهاب والإياب وحدك (د.أ/يوم)</label>
+            <input type="number" id="calcSolo" min="1" max="25" step="0.5" value="4.0" oninput="calcSavings()" />
           </div>
-          <div>
-            <label for="calcPool">مساهمتك في Campus Pool (دينار/يوم)</label>
-            <input type="number" id="calcPool" min="0.5" max="10" step="0.25" value="1.25" oninput="calcSavings()" />
+          <div class="field">
+            <label for="calcPool">مساهمتك في Campus Pool (د.أ/يوم)</label>
+            <input type="number" id="calcPool" min="0.5" max="15" step="0.25" value="1.25" oninput="calcSavings()" />
           </div>
-        </div>
-        <div style="background:var(--navy); color:#fff; border-radius:12px; padding:1.5rem; display:flex; flex-direction:column; justify-content:center; text-align:center;">
-          <span style="color:#cbd5e1; font-size:0.9rem;">توفيرك المتوقع شهرياً (4 أسابيع)</span>
-          <strong id="monthlySavings" style="font-size:2.4rem; color:var(--gold); margin:0.4rem 0;">44.00 د.أ</strong>
-          <span id="yearlySavings" style="font-size:0.88rem; color:#94a3b8;">≈ 396 د.أ خلال سنة دراسية (9 أشهر)</span>
         </div>
       </div>
-    </div>
+      <div class="calc-result">
+        <small style="color:var(--text-muted);">توفيرك المتوقع شهرياً</small>
+        <strong id="monthlySavings">44.00 د.أ</strong>
+        <small id="yearlySavings" style="color:#cbd5e1;">≈ 396 د.أ خلال سنة دراسية (9 أشهر)</small>
+      </div>
+    </section>
   </main>
 
   <!-- Auth Modal -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
-      <h3>التحقق بالبريد الجامعي</h3>
-      <p>لحماية الطلاب، يجب تسجيل الدخول ببريد ينتهي بـ <strong>.edu.jo</strong> (مثال: student@asu.edu.jo).</p>
-      <label for="uniEmail">البريد الإلكتروني الجامعي</label>
-      <input type="email" id="uniEmail" placeholder="name@university.edu.jo" />
-      <div style="display:flex; gap:0.6rem; margin-top:1rem;">
-        <button class="btn" style="flex:1;" onclick="verifyEmail()">تأكيد الهوية</button>
-        <button class="btn btn-dark" onclick="closeModals()">إلغاء</button>
+      <h3>التوثيق بالبريد الجامعي</h3>
+      <p>لضمان الأمان الكامل داخل المجتمع الطلابي، أدخل بريدك الجامعي المنتهي بـ <strong>.edu.jo</strong></p>
+      <div class="field" style="margin-bottom:1rem;">
+        <label for="uniEmail">البريد الإلكتروني الجامعي</label>
+        <input type="email" id="uniEmail" placeholder="student@asu.edu.jo" />
+      </div>
+      <div style="display:flex; gap:0.6rem;">
+        <button class="btn btn-gold" style="flex:1;" onclick="verifyEmail()">تأكيد الهوية</button>
+        <button class="btn btn-outline" onclick="closeModals()">إلغاء</button>
       </div>
     </div>
   </div>
 
   <!-- Add Ride Modal -->
-  <div class="modal-backdrop" id="rideModal">
+  <div class="modal-backdrop" id="addRideModal">
     <div class="modal">
-      <h3>أضف رحلة جديدة</h3>
-      <p>شارك مقاعدك الفارغة مع زملائك المتجهين إلى نفس الحرم الجامعي.</p>
+      <h3>+ أنشئ رحلة جديدة</h3>
+      <p>شارك مقاعدك الفارغة مع طلاب جامعتك وتقاسم تكلفة الطريق.</p>
       <div style="display:flex; flex-direction:column; gap:0.7rem;">
-        <div>
-          <label for="driverName">اسم الطالب (السائق)</label>
-          <input type="text" id="driverName" placeholder="مثال: أحمد العلي" />
+        <div class="field">
+          <label>اسم السائق</label>
+          <input type="text" id="newDriver" placeholder="مثال: زيد العلي" />
         </div>
-        <div>
-          <label for="newArea">منطقة الانطلاق</label>
-          <select id="newArea">
-            <option value="تلاع العلي">تلاع العلي</option>
-            <option value="عبدون">عبدون</option>
-            <option value="الشميساني">الشميساني</option>
-            <option value="صويلح">صويلح</option>
-            <option value="طبربور">طبربور</option>
-          </select>
+        <div class="modal-grid">
+          <div class="field">
+            <label>المحافظة</label>
+            <select id="newGov">
+              <option value="عمّان">عمّان</option>
+              <option value="إربد">إربد</option>
+              <option value="الزرقاء">الزرقاء</option>
+              <option value="السلط">السلط</option>
+              <option value="العقبة">العقبة</option>
+              <option value="الكرك">الكرك</option>
+              <option value="المفرق">المفرق</option>
+              <option value="مادبا">مادبا</option>
+              <option value="جرش">جرش</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>نقطة الانطلاق</label>
+            <input type="text" id="newArea" placeholder="مثال: الجبيهة" />
+          </div>
         </div>
-        <div>
-          <label for="newTime">موعد المحاضرة</label>
-          <select id="newTime">
-            <option value="08:00 ص">08:00 ص</option>
-            <option value="09:30 ص">09:30 ص</option>
-            <option value="11:00 ص">11:00 ص</option>
-            <option value="12:30 م">12:30 م</option>
-          </select>
+        <div class="modal-grid">
+          <div class="field">
+            <label>الجامعة المستهدفة</label>
+            <select id="newUni">
+              <option value="ASU">العلوم التطبيقية ASU</option>
+              <option value="UJ">الجامعة الأردنية</option>
+              <option value="JUST">التكنولوجيا JUST</option>
+              <option value="HU">الهاشمية</option>
+              <option value="BAU">البلقاء التطبيقية</option>
+              <option value="GJU">الألمانية الأردنية</option>
+              <option value="MU">مؤتة</option>
+              <option value="AABU">آل البيت</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>موعد المحاضرة</label>
+            <select id="newTime">
+              <option value="08:00 ص">08:00 ص</option>
+              <option value="09:30 ص">09:30 ص</option>
+              <option value="11:00 ص">11:00 ص</option>
+              <option value="12:30 م">12:30 م</option>
+              <option value="02:00 م">02:00 م</option>
+            </select>
+          </div>
         </div>
-        <div class="grid-2" style="gap:0.6rem;">
-          <div>
-            <label for="newSeats">المقاعد الفارغة</label>
+        <div class="modal-grid">
+          <div class="field">
+            <label>السيارة</label>
+            <input type="text" id="newCar" placeholder="تويوتا بريوس 2019" />
+          </div>
+          <div class="field">
+            <label>نوع الرحلة</label>
+            <select id="newLadies">
+              <option value="false">الجميع</option>
+              <option value="true">طالبات فقط</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-grid">
+          <div class="field">
+            <label>المقاعد المتاحة</label>
             <input type="number" id="newSeats" min="1" max="4" value="3" />
           </div>
-          <div>
-            <label for="newCost">تقاسم الوقود (د.أ)</label>
-            <input type="number" id="newCost" min="0.5" max="3" step="0.25" value="1.00" />
+          <div class="field">
+            <label>المساهمة (د.أ)</label>
+            <input type="number" id="newPrice" min="0.5" max="10" step="0.25" value="1.00" />
           </div>
         </div>
       </div>
       <div style="display:flex; gap:0.6rem; margin-top:1.1rem;">
-        <button class="btn" style="flex:1;" onclick="addRide()">نشر الرحلة</button>
-        <button class="btn btn-dark" onclick="closeModals()">إلغاء</button>
+        <button class="btn btn-gold" style="flex:1;" onclick="addRide()">نشر الرحلة</button>
+        <button class="btn btn-outline" onclick="closeModals()">إلغاء</button>
       </div>
     </div>
   </div>
@@ -362,17 +812,35 @@
   <div class="toast" id="toast"></div>
 
   <footer>
-    Campus Pool © 2026 — نموذج أولي لمسار MobilityTech (ASUnite)
+    Campus Pool © 2026 — نموذج أولي وطني لحل أزمة النقل الجامعي في الأردن (ASUnite MobilityTech)
   </footer>
 
   <script>
+    const uniNames = {
+      ASU: "جامعة العلوم التطبيقية ASU",
+      UJ: "الجامعة الأردنية",
+      JUST: "العلوم والتكنولوجيا JUST",
+      HU: "الجامعة الهاشمية",
+      BAU: "البلقاء التطبيقية",
+      GJU: "الألمانية الأردنية",
+      MU: "جامعة مؤتة",
+      AABU: "جامعة آل البيت"
+    };
+
     let verifiedEmail = null;
+    let wallet = 12.50;
 
     let rides = [
-      { id: 1, driver: "عمر الخطيب", major: "هندسة برمجيات", area: "تلاع العلي", time: "08:00 ص", seats: 2, cost: 1.00 },
-      { id: 2, driver: "ليان منصور", major: "علم البيانات والذكاء الاصطناعي", area: "عبدون", time: "08:00 ص", seats: 3, cost: 1.25 },
-      { id: 3, driver: "يزن السالم", major: "أمن سيبراني", area: "صويلح", time: "09:30 ص", seats: 2, cost: 0.75 },
-      { id: 4, driver: "سارة حداد", major: "إدارة أعمال", area: "طبربور", time: "11:00 ص", seats: 3, cost: 1.00 }
+      { id: 1, gov: "عمّان", area: "تلاع العلي", uni: "ASU", driver: "نور الكردي", rating: 4.8, reviews: 32, car: "كيا نيرو 2020", time: "09:30 ص", depart: "08:50 ص", seats: 3, price: 1.00, ladies: true, quote: "قيادة هادئة ومريحة جداً والتزام تام بالوقت.", tags: ["طالبات فقط", "مكيف", "موسيقى هادئة"] },
+      { id: 2, gov: "الزرقاء", area: "حي معصوم", uni: "HU", driver: "محمد الزعبي", rating: 4.7, reviews: 69, car: "تويوتا بريوس 2018", time: "08:00 ص", depart: "07:15 ص", seats: 1, price: 0.75, ladies: false, quote: "توصيل سريع ويوفر مواصلات معقدة الصبح.", tags: ["انطلاق مبكر", "مكيف", "شاحن سريع"] },
+      { id: 3, gov: "إربد", area: "مجمع عمان", uni: "UJ", driver: "أحمد الشبول", rating: 4.9, reviews: 48, car: "هيونداي أيونك 2021", time: "08:00 ص", depart: "06:45 ص", seats: 2, price: 1.75, ladies: false, quote: "سائق ملتزم جداً بالوقت ومحترم.", tags: ["واي فاي", "شاحن سريع", "مكيف"] },
+      { id: 4, gov: "السلط", area: "البطين", uni: "BAU", driver: "يزن العواملة", rating: 4.85, reviews: 27, car: "هونداي إلنترا 2019", time: "11:00 ص", depart: "10:25 ص", seats: 3, price: 0.75, ladies: false, quote: "طريق مباشرة على البوابة الرئيسية.", tags: ["مكيف", "أغاني هادئة"] },
+      { id: 5, gov: "عمّان", area: "عبدون", uni: "GJU", driver: "ليان منصور", rating: 4.92, reviews: 41, car: "مازدا 3 - 2022", time: "08:00 ص", depart: "07:10 ص", seats: 2, price: 1.50, ladies: true, quote: "انطلاق من دوار عبدون مباشرة للجامعة.", tags: ["طالبات فقط", "قهوة مسموحة", "مكيف"] },
+      { id: 6, gov: "إربد", area: "الحصن", uni: "JUST", driver: "عمر بني هاني", rating: 4.88, reviews: 55, car: "كيا فورتي 2020", time: "12:30 م", depart: "11:55 ص", seats: 3, price: 0.75, ladies: false, quote: "توقف عند مدخل كليات الهندسة.", tags: ["مكيف", "شاحن سريع"] },
+      { id: 7, gov: "الكرك", area: "المرج", uni: "MU", driver: "راشد الطراونة", rating: 4.78, reviews: 21, car: "تويوتا كورولا 2017", time: "09:30 ص", depart: "08:55 ص", seats: 2, price: 1.00, ladies: false, quote: "رحلة يومية ذهاباً وإياباً.", tags: ["مكيف", "ملتزم بالوقت"] },
+      { id: 8, gov: "المفرق", area: "حي الحسين", uni: "AABU", driver: "سلطان الخالدي", rating: 4.9, reviews: 19, car: "نيسان صني 2021", time: "08:00 ص", depart: "07:30 ص", seats: 3, price: 0.75, ladies: false, quote: "توصيل مريح حتى داخل الحرم.", tags: ["مكيف", "مساحة للحقائب"] },
+      { id: 9, gov: "مادبا", area: "دوار الطيارة", uni: "UJ", driver: "حلا أبو رمان", rating: 4.94, reviews: 36, car: "كيا ريو 2021", time: "02:00 م", depart: "01:10 م", seats: 2, price: 1.25, ladies: true, quote: "رحلة مريحة وهادئة للطالبات.", tags: ["طالبات فقط", "مكيف", "واي فاي"] },
+      { id: 10, gov: "عمّان", area: "صويلح", uni: "ASU", driver: "حمزة الخطيب", rating: 4.95, reviews: 82, car: "هيونداي سوناتا هايبرد", time: "08:00 ص", depart: "07:35 ص", seats: 2, price: 0.75, ladies: false, quote: "وصول مضمون قبل المحاضرة بـ 10 دقائق.", tags: ["شاحن سريع", "مكيف", "انطلاق مبكر"] }
     ];
 
     function showToast(msg) {
@@ -382,11 +850,9 @@
       setTimeout(() => t.classList.remove("show"), 3200);
     }
 
-    function openAuthModal() { document.getElementById("authModal").classList.add("open"); }
-    function openRideModal() { document.getElementById("rideModal").classList.add("open"); }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModals() {
-      document.getElementById("authModal").classList.remove("open");
-      document.getElementById("rideModal").classList.remove("open");
+      document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
     }
 
     function verifyEmail() {
@@ -396,45 +862,62 @@
         return;
       }
       verifiedEmail = email;
-      document.getElementById("userStatus").textContent = "موثّق: " + email;
+      document.getElementById("authStatus").textContent = "موثّق: " + email;
       closeModals();
       showToast("تم توثيق هويتك الجامعية بنجاح!");
     }
 
     function bookSeat(id) {
       if (!verifiedEmail) {
-        showToast("وثّق بريدك الجامعي أولاً قبل حجز المقعد.");
-        openAuthModal();
+        showToast("وثّق بريدك الجامعي أولاً قبل الحجز.");
+        openModal("authModal");
         return;
       }
       const ride = rides.find(r => r.id === id);
-      if (ride && ride.seats > 0) {
-        ride.seats -= 1;
-        renderRides();
-        showToast(`تم حجز مقعدك مع ${ride.driver} بنجاح!`);
+      if (!ride || ride.seats <= 0) return;
+      if (wallet < ride.price) {
+        showToast("رصيد المحفظة غير كافٍ لهذه الرحلة.");
+        return;
       }
+      ride.seats -= 1;
+      wallet -= ride.price;
+      document.getElementById("walletBalance").textContent = `المحفظة: ${wallet.toFixed(2)} د.أ`;
+      renderRides();
+      showToast(`تم حجز مقعدك مع ${ride.driver} بنجاح!`);
     }
 
     function addRide() {
-      const driver = document.getElementById("driverName").value.trim();
-      const area = document.getElementById("newArea").value;
+      const driver = document.getElementById("newDriver").value.trim();
+      const gov = document.getElementById("newGov").value;
+      const area = document.getElementById("newArea").value.trim() || "وسط المدينة";
+      const uni = document.getElementById("newUni").value;
       const time = document.getElementById("newTime").value;
-      const seats = parseInt(document.getElementById("newSeats").value, 10);
-      const cost = parseFloat(document.getElementById("newCost").value);
+      const car = document.getElementById("newCar").value.trim() || "سيارة حديثة";
+      const ladies = document.getElementById("newLadies").value === "true";
+      const seats = parseInt(document.getElementById("newSeats").value, 10) || 2;
+      const price = parseFloat(document.getElementById("newPrice").value) || 1.00;
 
-      if (!driver || isNaN(seats) || seats < 1) {
-        showToast("يرجى تعبئة بيانات الرحلة بشكل صحيح.");
+      if (!driver) {
+        showToast("يرجى كتابة اسم السائق.");
         return;
       }
 
       rides.unshift({
         id: Date.now(),
-        driver,
-        major: "طالب موثّق",
+        gov,
         area,
+        uni,
+        driver,
+        rating: 5.0,
+        reviews: 1,
+        car,
         time,
+        depart: "قبل 35 د",
         seats,
-        cost: isNaN(cost) ? 1.00 : cost
+        price,
+        ladies,
+        quote: "رحلة جديدة مضافة الآن عبر Campus Pool.",
+        tags: ladies ? ["طالبات فقط", "مكيف"] : ["مكيف", "موثّق"]
       });
 
       closeModals();
@@ -443,50 +926,85 @@
     }
 
     function resetFilters() {
-      document.getElementById("filterArea").value = "all";
+      document.getElementById("filterGov").value = "all";
+      document.getElementById("filterUni").value = "all";
       document.getElementById("filterTime").value = "all";
+      document.getElementById("filterType").value = "all";
+      document.getElementById("quickSearch").value = "";
       renderRides();
     }
 
     function renderRides() {
-      const areaFilter = document.getElementById("filterArea").value;
-      const timeFilter = document.getElementById("filterTime").value;
-      const container = document.getElementById("ridesContainer");
+      const gov = document.getElementById("filterGov").value;
+      const uni = document.getElementById("filterUni").value;
+      const time = document.getElementById("filterTime").value;
+      const type = document.getElementById("filterType").value;
+      const q = document.getElementById("quickSearch").value.trim().toLowerCase();
 
-      const filtered = rides.filter(r =>
-        (areaFilter === "all" || r.area === areaFilter) &&
-        (timeFilter === "all" || r.time === timeFilter)
-      );
+      const filtered = rides.filter(r => {
+        const matchGov = gov === "all" || r.gov === gov;
+        const matchUni = uni === "all" || r.uni === uni;
+        const matchTime = time === "all" || r.time === time;
+        const matchType = type === "all" || (type === "ladies" && r.ladies) || (type === "top" && r.rating >= 4.8);
+        const matchQ = !q ||
+          r.gov.toLowerCase().includes(q) ||
+          r.area.toLowerCase().includes(q) ||
+          r.driver.toLowerCase().includes(q) ||
+          uniNames[r.uni].toLowerCase().includes(q);
+        return matchGov && matchUni && matchTime && matchType && matchQ;
+      });
 
       document.getElementById("statRides").textContent = rides.length;
-      document.getElementById("statSeats").textContent = rides.reduce((sum, r) => sum + r.seats, 0);
+      document.getElementById("statSeats").textContent = rides.reduce((s, r) => s + r.seats, 0);
+      document.getElementById("filteredCount").textContent = `${filtered.length} رحلة`;
 
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">لا توجد رحلات مطابقة للبحث حالياً.</div>`;
+      const container = document.getElementById("ridesContainer");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">لا توجد رحلات مطابقة لخيارات البحث حالياً.</div>`;
         return;
       }
 
       container.innerHTML = filtered.map(r => `
-        <div class="ride-card">
-          <div>
-            <div class="ride-top">
-              <div class="ride-route">${r.area} ⬅ الجامعة</div>
-              <div class="ride-price">${r.cost.toFixed(2)} د.أ</div>
-            </div>
-            <div class="ride-meta" style="margin-top:0.5rem;">
-              <div><strong>السائق:</strong> ${r.driver} (${r.major})</div>
-              <div><strong>موعد المحاضرة:</strong> ${r.time}</div>
+        <article class="ride-card">
+          <div class="ride-route">
+            <span>${r.gov} (${r.area}) <span class="arrow">⬅</span> ${uniNames[r.uni]}</span>
+          </div>
+
+          <div class="driver-row">
+            <div class="avatar">${r.driver.charAt(0)}</div>
+            <div class="driver-info">
+              <strong>${r.driver} ${r.ladies ? '<span class="ladies-tag">طالبات فقط</span>' : ''}</strong>
+              <div class="driver-meta">
+                <span class="rating-star">★ ${r.rating.toFixed(1)}</span>
+                <span>(${r.reviews} تقييم)</span>
+                <span class="verified-tag">✔ .edu.jo</span>
+              </div>
             </div>
           </div>
-          <div class="ride-footer">
-            <span class="seats ${r.seats === 0 ? 'full' : ''}">
-              ${r.seats > 0 ? `متاح ${r.seats} مقاعد` : 'مكتملة'}
+
+          <div class="ride-details">
+            <div><small>المحاضرة</small><strong>${r.time}</strong></div>
+            <div><small>السيارة</small><strong>${r.car}</strong></div>
+            <div><small>الانطلاق</small><strong>${r.depart}</strong></div>
+          </div>
+
+          <div class="price-row">
+            <div class="price-badge">${r.price.toFixed(2)} د.أ <span>/ مقعد</span></div>
+            <span class="seats-left ${r.seats === 0 ? 'full' : (r.seats === 1 ? 'low' : '')}">
+              ${r.seats === 0 ? 'مكتملة' : (r.seats === 1 ? 'مقعد واحد متبقي!' : `${r.seats} مقاعد متاحة`)}
             </span>
-            <button class="btn btn-sm" ${r.seats === 0 ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''} onclick="bookSeat(${r.id})">
-              ${r.seats > 0 ? 'احجز مقعد' : 'ممتلئ'}
-            </button>
           </div>
-        </div>
+
+          <div class="ride-quote">"${r.quote}"</div>
+
+          <div class="amenities">
+            ${r.tags.map(t => `<span class="chip">${t}</span>`).join("")}
+          </div>
+
+          <button class="btn btn-gold" style="width:100%;" ${r.seats === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''} onclick="bookSeat(${r.id})">
+            ${r.seats === 0 ? 'الرحلة مكتملة' : 'احجز مقعدك الآن'}
+          </button>
+        </article>
       `).join("");
     }
 
@@ -494,13 +1012,9 @@
       const days = parseFloat(document.getElementById("calcDays").value) || 0;
       const solo = parseFloat(document.getElementById("calcSolo").value) || 0;
       const pool = parseFloat(document.getElementById("calcPool").value) || 0;
-
-      const diffPerDay = Math.max(0, solo - pool);
-      const monthly = diffPerDay * days * 4;
-      const yearly = monthly * 9;
-
-      document.getElementById("monthlySavings").textContent = monthly.toFixed(2) + " د.أ";
-      document.getElementById("yearlySavings").textContent = `≈ ${yearly.toFixed(0)} د.أ خلال سنة دراسية (9 أشهر)`;
+      const monthly = Math.max(0, solo - pool) * days * 4;
+      document.getElementById("monthlySavings").textContent = `${monthly.toFixed(2)} د.أ`;
+      document.getElementById("yearlySavings").textContent = `≈ ${(monthly * 9).toFixed(0)} د.أ خلال سنة دراسية (9 أشهر)`;
     }
 
     renderRides();
