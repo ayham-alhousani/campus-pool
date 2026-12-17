@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Campus Pool | منصة مشاركة الرحلات الجامعية الذكية</title>
 <style>
    :root {
@@ -20,782 +20,1451 @@
      --success: #22c55e;
      --danger: #ef4444;
      --blue: #38bdf8;
+     --pink: #f472b6;
    }
-   * {
-     box-sizing: border-box;
-     margin: 0;
-     padding: 0;
-     font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-   }
-   body {
-     background: radial-gradient(circle at top right, #17233f 0%, var(--bg-dark) 45%);
-     color: var(--text-main);
-     line-height: 1.6;
-     min-height: 100vh;
-   }
+   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+   body { background: radial-gradient(circle at top right, #17233f 0%, var(--bg-dark) 45%); color: var(--text-main); line-height: 1.6; min-height: 100vh; }
    ::-webkit-scrollbar { width: 7px; }
    ::-webkit-scrollbar-track { background: var(--bg-dark); }
    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
    /* Navbar */
-   header {
-     background: rgba(9, 14, 26, 0.9);
-     backdrop-filter: blur(12px);
-     border-bottom: 1px solid var(--border);
-     position: sticky;
-     top: 0;
-     z-index: 100;
-   }
-   .nav-wrap {
-     max-width: 1320px;
-     margin: 0 auto;
-     padding: 0.75rem 1rem;
-     display: flex;
-     align-items: center;
-     justify-content: space-between;
-     gap: 0.75rem;
-     flex-wrap: wrap;
-   }
+   header { background: rgba(9, 14, 26, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+   .nav-wrap { max-width: 1320px; margin: 0 auto; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
    .brand-group { display: flex; align-items: center; gap: 0.65rem; }
-   .logo-box {
-     width: 40px; height: 40px; border-radius: 10px;
-     background: linear-gradient(135deg, var(--gold), #ffcf40);
-     color: #090e1a; display: flex; align-items: center; justify-content: center;
-     font-size: 1.3rem; font-weight: 900;
-     box-shadow: 0 4px 14px rgba(245, 179, 1, 0.3);
-     flex-shrink: 0;
-   }
+   .logo-box { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--gold), #ffcf40); color: #090e1a; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 900; box-shadow: 0 4px 14px rgba(245, 179, 1, 0.3); flex-shrink: 0; }
    .brand-text h1 { font-size: 1.1rem; font-weight: 800; line-height: 1.2; }
    .brand-text h1 span { color: var(--gold); }
    .brand-text small { color: var(--text-muted); font-size: 0.7rem; display: block; }
-   .nav-search { flex: 1; max-width: 320px; min-width: 180px; }
-   .nav-search input {
-     width: 100%; background: var(--bg-card); border: 1px solid var(--border);
-     color: var(--text-main); padding: 0.5rem 0.9rem; border-radius: 999px;
-     font-size: 0.85rem; outline: none;
-   }
+   .tabs-nav { display: flex; gap: 0.3rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 11px; padding: 0.25rem; }
+   .tabs-nav button { background: transparent; border: none; color: var(--text-muted); padding: 0.38rem 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+   .tabs-nav button.active { background: var(--gold); color: #090e1a; }
+   .tabs-nav button:hover:not(.active) { color: var(--gold); }
+   .nav-search { flex: 1; max-width: 300px; min-width: 170px; }
+   .nav-search input { width: 100%; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); padding: 0.5rem 0.9rem; border-radius: 999px; font-size: 0.85rem; outline: none; }
    .nav-search input:focus { border-color: var(--gold); }
    .nav-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-   .wallet-pill {
-     background: var(--bg-card); border: 1px solid var(--border);
-     padding: 0.3rem 0.7rem; border-radius: 10px; font-size: 0.75rem;
-     display: flex; flex-direction: column; line-height: 1.2;
-   }
-   .wallet-pill span { color: var(--success); font-weight: 700; font-size: 0.7rem; }
-   .wallet-pill strong { color: var(--gold); font-size: 0.8rem; }
-   .btn {
-     border: none; border-radius: 9px; padding: 0.5rem 0.95rem;
-     font-weight: 700; font-size: 0.85rem; cursor: pointer;
-     transition: 0.2s; display: inline-flex; align-items: center;
-     justify-content: center; gap: 0.35rem; white-space: nowrap;
-   }
-   .btn-gold {
-     background: var(--gold); color: #090e1a;
-     box-shadow: 0 4px 12px rgba(245, 179, 1, 0.22);
-   }
-   .btn-gold:hover { background: var(--gold-hover); transform: translateY(-1px); }
+   .user-pill { background: var(--bg-card); border: 1px solid var(--border); padding: 0.3rem 0.7rem; border-radius: 10px; font-size: 0.75rem; display: flex; flex-direction: column; line-height: 1.25; max-width: 220px; }
+   .user-pill span { color: var(--success); font-weight: 700; font-size: 0.7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+   .user-pill span.off { color: var(--text-muted); }
+   .user-pill strong { color: var(--gold); font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+   .btn { border: none; border-radius: 9px; padding: 0.5rem 0.95rem; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; white-space: nowrap; text-decoration: none; }
+   .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
+   .btn-gold { background: var(--gold); color: #090e1a; box-shadow: 0 4px 12px rgba(245, 179, 1, 0.22); }
+   .btn-gold:hover:not(:disabled) { background: var(--gold-hover); transform: translateY(-1px); }
    .btn-outline { background: transparent; color: var(--text-main); border: 1px solid var(--border); }
-   .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-   .btn-live {
-     background: rgba(34, 197, 94, 0.14); color: #4ade80;
-     border: 1px solid rgba(34, 197, 94, 0.35);
-   }
+   .btn-outline:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+   .btn-live { background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
    .btn-live:hover { background: rgba(34, 197, 94, 0.25); }
-   .btn-danger {
-     background: rgba(239, 68, 68, 0.18); color: #f87171;
-     border: 1px solid rgba(239, 68, 68, 0.45);
-   }
-   /* Container */
+   .btn-danger { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.45); }
+   .btn-danger:hover { background: rgba(239, 68, 68, 0.28); }
+   .btn-sm { padding: 0.3rem 0.65rem; font-size: 0.75rem; border-radius: 7px; }
    .container { max-width: 1320px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+   .tab-section { display: none; }
+   .tab-section.active { display: block; }
    /* Hero */
-   .hero {
-     background: linear-gradient(135deg, rgba(22, 31, 51, 0.95), rgba(15, 23, 42, 0.9));
-     border: 1px solid var(--border-gold); border-radius: 18px;
-     padding: 1.9rem 1.2rem; text-align: center;
-     position: relative; overflow: hidden; margin-bottom: 1.35rem;
-   }
-   .hero-badge {
-     display: inline-block; background: var(--gold-soft); color: var(--gold);
-     border: 1px solid var(--border-gold); padding: 0.22rem 0.8rem;
-     border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.7rem;
-   }
+   .hero { background: linear-gradient(135deg, rgba(22, 31, 51, 0.95), rgba(15, 23, 42, 0.9)); border: 1px solid var(--border-gold); border-radius: 18px; padding: 1.9rem 1.2rem; text-align: center; position: relative; overflow: hidden; margin-bottom: 1.35rem; }
+   .hero-badge { display: inline-block; background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border-gold); padding: 0.22rem 0.8rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.7rem; }
    .hero h2 { font-size: clamp(1.35rem, 3.5vw, 2.2rem); color: var(--gold); margin-bottom: 0.45rem; }
    .hero p { color: #cbd5e1; max-width: 720px; margin: 0 auto 1.3rem; font-size: 0.92rem; }
-   .stats-grid {
-     display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-     gap: 0.75rem; max-width: 960px; margin: 0 auto;
-   }
-   .stat-card {
-     background: rgba(9, 14, 26, 0.65); border: 1px solid var(--border);
-     border-radius: 12px; padding: 0.8rem; display: flex;
-     align-items: center; justify-content: center; gap: 0.65rem; text-align: right;
-   }
-   .stat-icon {
-     width: 36px; height: 36px; border-radius: 10px;
-     background: var(--gold-soft); color: var(--gold);
-     display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
-     flex-shrink: 0;
-   }
+   .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; max-width: 960px; margin: 0 auto; }
+   .stat-card { background: rgba(9, 14, 26, 0.65); border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem; display: flex; align-items: center; justify-content: center; gap: 0.65rem; text-align: right; }
+   .stat-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--gold-soft); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
    .stat-card small { display: block; color: var(--text-muted); font-size: 0.72rem; }
    .stat-card strong { font-size: 1.08rem; color: var(--text-main); }
    /* Filter Bar */
-   .filter-bar {
-     background: var(--bg-panel); border: 1px solid var(--border);
-     border-radius: 16px; padding: 1rem; margin-bottom: 1.4rem;
-     display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-     gap: 0.8rem; align-items: end;
-   }
+   .filter-bar { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 1rem; margin-bottom: 1.4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.8rem; align-items: end; }
    .field label { display: block; font-size: 0.78rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.3rem; }
-   .field select, .field input {
-     width: 100%; background: var(--bg-card); color: var(--text-main);
-     border: 1px solid var(--border); border-radius: 9px;
-     padding: 0.58rem 0.75rem; font-size: 0.86rem; outline: none;
-   }
+   .field select, .field input { width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 9px; padding: 0.58rem 0.75rem; font-size: 0.86rem; outline: none; }
    .field select:focus, .field input:focus { border-color: var(--gold); }
-   /* Main Split Layout */
+   .field select:disabled, .field input:disabled { opacity: 0.5; }
+   .field .hint { display: block; color: var(--text-muted); font-size: 0.7rem; margin-top: 0.25rem; }
+   .check-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: #cbd5e1; }
+   .check-row input { width: 17px; height: 17px; accent-color: var(--pink); }
+   /* Layout */
    .layout-grid { display: grid; grid-template-columns: 1fr 320px; gap: 1.25rem; align-items: start; }
    @media (max-width: 1024px) { .layout-grid { grid-template-columns: 1fr; } }
-   .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; }
+   .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; gap: 0.5rem; flex-wrap: wrap; }
    .section-head h3 { font-size: 1.1rem; display: flex; align-items: center; gap: 0.45rem; }
-   .count-pill {
-     background: var(--gold-soft); color: var(--gold);
-     padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
-   }
-   /* Rides Grid */
+   .count-pill { background: var(--gold-soft); color: var(--gold); padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+   /* Rides */
    .rides-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.95rem; }
-   .ride-card {
-     background: var(--bg-card); border: 1px solid var(--border);
-     border-radius: 15px; padding: 1.05rem; display: flex;
-     flex-direction: column; gap: 0.8rem; transition: 0.2s;
-   }
+   .ride-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 15px; padding: 1.05rem; display: flex; flex-direction: column; gap: 0.8rem; transition: 0.2s; }
    .ride-card:hover { background: var(--bg-card-hover); border-color: var(--border-gold); transform: translateY(-2px); }
-   .ride-route {
-     font-size: 0.93rem; font-weight: 800; color: #fff;
-     border-bottom: 1px solid var(--border); padding-bottom: 0.6rem;
-   }
+   .ride-card.mine { border-color: rgba(56, 189, 248, 0.45); }
+   .ride-route { font-size: 0.93rem; font-weight: 800; color: #fff; border-bottom: 1px solid var(--border); padding-bottom: 0.6rem; }
    .ride-route .arrow { color: var(--gold); margin: 0 0.2rem; }
    .driver-row { display: flex; align-items: center; gap: 0.65rem; }
-   .avatar {
-     width: 42px; height: 42px; border-radius: 50%;
-     background: linear-gradient(135deg, #334155, #1e293b);
-     border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center;
-     font-weight: 800; color: var(--gold); flex-shrink: 0;
-   }
+   .avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #334155, #1e293b); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--gold); flex-shrink: 0; }
    .driver-info strong { display: block; font-size: 0.9rem; }
    .driver-meta { font-size: 0.74rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
    .rating-star { color: var(--gold); font-weight: 700; }
    .verified-tag { color: var(--success); font-size: 0.72rem; font-weight: 700; }
-   .ladies-tag {
-     background: rgba(236, 72, 153, 0.16); color: #f472b6;
-     padding: 0.1rem 0.45rem; border-radius: 6px; font-size: 0.68rem; font-weight: 700;
-   }
-   .ride-details {
-     display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem;
-     background: rgba(9, 14, 26, 0.5); border-radius: 10px; padding: 0.6rem; font-size: 0.74rem;
-   }
+   .ladies-tag { background: rgba(236, 72, 153, 0.16); color: var(--pink); padding: 0.1rem 0.45rem; border-radius: 6px; font-size: 0.68rem; font-weight: 700; }
+   .mine-tag { background: rgba(56, 189, 248, 0.16); color: var(--blue); padding: 0.1rem 0.45rem; border-radius: 6px; font-size: 0.68rem; font-weight: 700; }
+   .ride-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; background: rgba(9, 14, 26, 0.5); border-radius: 10px; padding: 0.6rem; font-size: 0.74rem; }
    .ride-details div small { display: block; color: var(--text-muted); font-size: 0.67rem; }
    .ride-details div strong { color: #e2e8f0; }
-   .price-row { display: flex; justify-content: space-between; align-items: center; }
+   .price-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
    .price-badge { font-size: 1.02rem; font-weight: 800; color: var(--gold); }
    .price-badge span { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
    .seats-left { font-size: 0.76rem; font-weight: 700; color: var(--success); }
    .seats-left.low { color: #fb923c; }
    .seats-left.full { color: var(--danger); }
-   .ride-quote {
-     font-size: 0.76rem; color: #cbd5e1; font-style: italic;
-     background: rgba(255,255,255,0.03); border-right: 2px solid var(--gold);
-     padding: 0.35rem 0.55rem; border-radius: 4px;
-   }
+   .ride-quote { font-size: 0.76rem; color: #cbd5e1; font-style: italic; background: rgba(255,255,255,0.03); border-right: 2px solid var(--gold); padding: 0.35rem 0.55rem; border-radius: 4px; }
    .amenities { display: flex; flex-wrap: wrap; gap: 0.32rem; }
    .chip { background: rgba(255,255,255,0.06); color: #cbd5e1; padding: 0.16rem 0.52rem; border-radius: 999px; font-size: 0.69rem; }
    .card-actions { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
+   .card-note { font-size: 0.7rem; color: var(--text-muted); text-align: center; }
    /* Sidebar */
    .sidebar { display: flex; flex-direction: column; gap: 1rem; }
    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 15px; padding: 1.1rem; }
-   .panel h4 {
-     font-size: 0.95rem; color: var(--gold); margin-bottom: 0.8rem;
-     border-bottom: 1px solid var(--border); padding-bottom: 0.45rem;
-   }
+   .panel h4 { font-size: 0.95rem; color: var(--gold); margin-bottom: 0.8rem; border-bottom: 1px solid var(--border); padding-bottom: 0.45rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+   .demo-label { font-size: 0.65rem; color: var(--text-muted); font-weight: 500; background: rgba(255,255,255,0.06); padding: 0.1rem 0.45rem; border-radius: 6px; }
    .top-driver { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.75rem; }
    .top-driver:last-child { margin-bottom: 0; }
    .top-driver small { display: block; color: var(--text-muted); font-size: 0.72rem; }
-   .review-item {
-     background: var(--bg-card); border: 1px solid var(--border);
-     border-radius: 10px; padding: 0.7rem; margin-bottom: 0.65rem; font-size: 0.78rem;
-   }
+   .review-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem; margin-bottom: 0.65rem; font-size: 0.78rem; }
    .review-item:last-child { margin-bottom: 0; }
    .review-item strong { color: #fff; display: block; margin-bottom: 0.2rem; }
    .review-item p { color: #cbd5e1; }
+   .pricing-explain { font-size: 0.78rem; color: #cbd5e1; }
+   .pricing-explain li { margin-bottom: 0.35rem; margin-right: 1rem; }
    /* Calculator */
-   .calc-box {
-     margin-top: 1.4rem; background: var(--bg-panel); border: 1px solid var(--border);
-     border-radius: 16px; padding: 1.2rem; display: grid;
-     grid-template-columns: 1fr 280px; gap: 1.1rem; align-items: center;
-   }
+   .calc-box { margin-top: 1.4rem; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem; display: grid; grid-template-columns: 1fr 280px; gap: 1.1rem; align-items: center; }
    @media (max-width: 768px) { .calc-box { grid-template-columns: 1fr; } }
    .calc-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem; }
-   .calc-result {
-     background: linear-gradient(135deg, #161f33, #0f172a);
-     border: 1px solid var(--border-gold); border-radius: 12px; padding: 1.1rem; text-align: center;
-   }
+   .calc-result { background: linear-gradient(135deg, #161f33, #0f172a); border: 1px solid var(--border-gold); border-radius: 12px; padding: 1.1rem; text-align: center; }
    .calc-result strong { display: block; font-size: 1.9rem; color: var(--gold); margin: 0.2rem 0; }
-   /* Modals & Live Tracking */
-   .modal-backdrop {
-     position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82);
-     display: none; align-items: center; justify-content: center;
-     padding: 0.75rem; z-index: 200; backdrop-filter: blur(4px);
-   }
+   /* Profile & Admin */
+   .page-grid { display: grid; grid-template-columns: 420px 1fr; gap: 1.25rem; align-items: start; }
+   @media (max-width: 1024px) { .page-grid { grid-template-columns: 1fr; } }
+   .form-stack { display: flex; flex-direction: column; gap: 0.75rem; }
+   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+   .sex-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+   .opt-card { display: flex; align-items: center; gap: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px; padding: 0.55rem 0.75rem; cursor: pointer; font-size: 0.85rem; }
+   .opt-card:has(input:checked) { border-color: var(--gold); background: var(--gold-soft); }
+   .opt-card:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
+   .opt-card input { accent-color: var(--gold); }
+   .loc-status { font-size: 0.75rem; color: var(--text-muted); background: var(--bg-card); border: 1px dashed var(--border); border-radius: 8px; padding: 0.45rem 0.6rem; }
+   .loc-status.ok { color: #4ade80; border-color: rgba(34, 197, 94, 0.4); }
+   .list-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem; margin-bottom: 0.65rem; font-size: 0.82rem; }
+   .list-item:last-child { margin-bottom: 0; }
+   .list-item .li-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.35rem; }
+   .list-item .li-head strong { font-size: 0.88rem; }
+   .list-item .li-meta { color: var(--text-muted); font-size: 0.76rem; }
+   .list-item .li-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.55rem; }
+   .rider-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 0.45rem; margin-top: 0.45rem; }
+   .status { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 6px; font-size: 0.7rem; font-weight: 700; }
+   .status.ok { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+   .status.wait { background: rgba(251, 146, 60, 0.15); color: #fb923c; }
+   .status.info { background: rgba(56, 189, 248, 0.15); color: var(--blue); }
+   .empty-note { color: var(--text-muted); font-size: 0.82rem; text-align: center; padding: 0.8rem; }
+   .table-wrap { overflow-x: auto; }
+   table.admin-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+   .admin-table th, .admin-table td { text-align: right; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+   .admin-table th { color: var(--text-muted); font-weight: 700; }
+   .admin-badge { background: rgba(245, 179, 1, 0.18); color: var(--gold); padding: 0.05rem 0.4rem; border-radius: 5px; font-size: 0.65rem; font-weight: 700; }
+   .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+   @media (max-width: 1024px) { .admin-grid { grid-template-columns: 1fr; } }
+   .full-span { grid-column: 1 / -1; }
+   /* Modals */
+   .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82); display: none; align-items: center; justify-content: center; padding: 0.75rem; z-index: 200; backdrop-filter: blur(4px); }
    .modal-backdrop.open { display: flex; }
-   .modal {
-     background: var(--bg-panel); border: 1px solid var(--border-gold);
-     border-radius: 18px; width: 100%; max-width: 470px;
-     padding: 1.25rem; max-height: 92vh; overflow-y: auto;
-   }
+   .modal { background: var(--bg-panel); border: 1px solid var(--border-gold); border-radius: 18px; width: 100%; max-width: 470px; padding: 1.25rem; max-height: 92vh; overflow-y: auto; }
    .modal h3 { color: var(--gold); margin-bottom: 0.35rem; font-size: 1.1rem; }
    .modal p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.9rem; }
    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
-   /* Live Map Box */
-   .live-modal { max-width: 520px; padding: 1rem; }
-   .live-topbar {
-     display: flex; align-items: center; justify-content: space-between;
-     gap: 0.5rem; margin-bottom: 0.75rem;
-   }
-   .live-pill {
-     display: inline-flex; align-items: center; gap: 0.4rem;
-     background: rgba(34, 197, 94, 0.16); color: #4ade80;
-     border: 1px solid rgba(34, 197, 94, 0.4);
-     padding: 0.22rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
-   }
-   .pulse-dot {
-     width: 8px; height: 8px; border-radius: 50%; background: #4ade80;
-     animation: pulse 1.4s infinite;
-   }
-   @keyframes pulse {
-     0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
-     70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
-     100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
-   }
-   .live-driver-card {
-     background: var(--bg-card); border: 1px solid var(--border);
-     border-radius: 13px; padding: 0.8rem; margin-bottom: 0.75rem;
-   }
-   .live-eta-bar {
-     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem;
-     font-size: 0.78rem; color: #cbd5e1; margin-top: 0.55rem;
-     padding-top: 0.55rem; border-top: 1px solid var(--border);
-   }
+   .modal-footer { display: flex; gap: 0.6rem; margin-top: 1rem; }
+      .breakdown { background: var(--bg-card); border: 1px solid var(--border); border-radius: 11px; padding: 0.75rem; font-size: 0.8rem; margin-bottom: 0.8rem; }
+   .breakdown div { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.18rem 0; }
+   .breakdown div span:first-child { color: var(--text-muted); }
+   .breakdown .total { border-top: 1px solid var(--border); margin-top: 0.35rem; padding-top: 0.45rem; font-weight: 800; color: var(--gold); font-size: 0.95rem; }
+   .breakdown .total span:first-child { color: var(--gold); }
+   .pay-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.75rem; }
+   .cliq-box { background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 11px; padding: 0.75rem; font-size: 0.8rem; margin-bottom: 0.5rem; }
+   .cliq-box .alias { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; background: var(--bg-dark); border-radius: 8px; padding: 0.45rem 0.6rem; margin: 0.4rem 0; }
+   .cliq-box .alias strong { color: var(--blue); direction: ltr; font-size: 0.95rem; }
+   .warn-box { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; border-radius: 9px; padding: 0.55rem 0.7rem; font-size: 0.78rem; margin-bottom: 0.75rem; }
+   /* Live */
+   .live-modal { max-width: 540px; padding: 1rem; }
+   .live-topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+   .live-pill { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); padding: 0.22rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+   .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 1.4s infinite; }
+   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); } }
+   .live-driver-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 13px; padding: 0.8rem; margin-bottom: 0.75rem; }
+   .live-eta-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; font-size: 0.78rem; color: #cbd5e1; margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px solid var(--border); }
    .live-eta-bar strong { color: var(--gold); }
-   .map-container {
-     background: #0d1526; border: 1px solid var(--border-gold);
-     border-radius: 14px; overflow: hidden; position: relative;
-     height: 240px; margin-bottom: 0.8rem;
-   }
+   .map-container { background: #0d1526; border: 1px solid var(--border-gold); border-radius: 14px; overflow: hidden; position: relative; height: 250px; margin-bottom: 0.8rem; }
    .map-container svg { width: 100%; height: 100%; display: block; }
-   .map-overlay-label {
-     position: absolute; bottom: 8px; right: 8px;
-     background: rgba(9, 14, 26, 0.85); border: 1px solid var(--border);
-     padding: 0.25rem 0.6rem; border-radius: 8px; font-size: 0.72rem; color: #e2e8f0;
-   }
-   .seats-strip {
-     display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem;
-     margin-bottom: 0.8rem;
-   }
-   .seat-box {
-     background: var(--bg-card); border: 1px solid var(--border);
-     border-radius: 9px; padding: 0.45rem 0.35rem; text-align: center; font-size: 0.69rem;
-   }
+   .map-overlay-label { position: absolute; bottom: 8px; right: 8px; background: rgba(9, 14, 26, 0.85); border: 1px solid var(--border); padding: 0.25rem 0.6rem; border-radius: 8px; font-size: 0.72rem; color: #e2e8f0; }
+   .map-sim-label { position: absolute; top: 8px; left: 8px; background: rgba(9, 14, 26, 0.85); padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.65rem; color: var(--text-muted); }
+   .seats-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 0.4rem; margin-bottom: 0.8rem; }
+   .seat-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px; padding: 0.45rem 0.35rem; text-align: center; font-size: 0.69rem; }
    .seat-box strong { display: block; color: var(--gold); font-size: 0.72rem; }
    .seat-box.active-seat { border-color: var(--success); background: rgba(34, 197, 94, 0.1); }
+   .seat-box.empty-seat { opacity: 0.55; }
    .live-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+   .sos-actions { display: flex; flex-direction: column; gap: 0.5rem; }
    /* Toast */
-   .toast {
-     position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-     background: var(--bg-card); color: #fff; border: 1px solid var(--gold);
-     padding: 0.7rem 1.15rem; border-radius: 10px; font-size: 0.85rem;
-     box-shadow: 0 10px 25px rgba(0,0,0,0.5); display: none; z-index: 300;
-     width: max-content; max-width: 90vw; text-align: center;
-   }
+   .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--bg-card); color: #fff; border: 1px solid var(--gold); padding: 0.7rem 1.15rem; border-radius: 10px; font-size: 0.85rem; box-shadow: 0 10px 25px rgba(0,0,0,0.5); display: none; z-index: 300; width: max-content; max-width: 90vw; text-align: center; }
    .toast.show { display: block; }
-   footer {
-     text-align: center; color: var(--text-muted); font-size: 0.78rem;
-     padding: 1.8rem 1rem; border-top: 1px solid var(--border); margin-top: 2rem;
-   }
-   /* Mobile tweaks */
+   footer { text-align: center; color: var(--text-muted); font-size: 0.78rem; padding: 1.8rem 1rem; border-top: 1px solid var(--border); margin-top: 2rem; }
    @media (max-width: 600px) {
      .nav-search { order: 3; max-width: 100%; width: 100%; }
      .nav-actions { width: 100%; justify-content: space-between; }
+     .tabs-nav { order: 4; width: 100%; justify-content: space-around; }
      .rides-grid { grid-template-columns: 1fr; }
-     .modal-grid { grid-template-columns: 1fr; }
-     .seats-strip { grid-template-columns: repeat(2, 1fr); }
+     .modal-grid, .form-grid { grid-template-columns: 1fr; }
    }
 </style>
 </head>
 <body>
-<!-- Header -->
 <header>
 <div class="nav-wrap">
-<div class="brand-group">
-<div class="logo-box">🚗</div>
-<div class="brand-text">
-<h1>Campus <span>Pool</span></h1>
-<small>تتبع مباشر ومشاركة رحلات جامعية</small>
-</div>
-</div>
-<div class="nav-search">
-<input type="text" id="quickSearch" placeholder="ابحث عن منطقة، جامعة، أو سائق..." oninput="renderRides()" />
-</div>
-<div class="nav-actions">
-<div class="wallet-pill">
-<span id="authStatus">غير موثّق</span>
-<strong id="walletBalance">المحفظة: 12.50 د.أ</strong>
-</div>
-<button class="btn btn-outline" onclick="openModal('authModal')">توثيق .edu.jo</button>
-<button class="btn btn-gold" onclick="openModal('addRideModal')">+ أضف رحلة</button>
-</div>
+  <div class="brand-group">
+    <div class="logo-box">🚗</div>
+    <div class="brand-text">
+      <h1>Campus <span>Pool</span></h1>
+      <small>تتبع مباشر ومشاركة رحلات جامعية</small>
+    </div>
+  </div>
+  <div class="tabs-nav" id="tabsNav">
+    <button data-tab="rides" class="active" onclick="showTab('rides')">🚘 الرحلات</button>
+    <button data-tab="profile" onclick="showTab('profile')">👤 ملفي</button>
+    <button data-tab="admin" id="adminTabBtn" style="display:none;" onclick="showTab('admin')">🛠 الإدارة</button>
+  </div>
+  <div class="nav-search">
+    <input type="text" id="quickSearch" placeholder="ابحث عن منطقة، جامعة، أو سائق..." oninput="showTab('rides'); renderRides()" />
+  </div>
+  <div class="nav-actions">
+    <div class="user-pill">
+      <span id="authStatus" class="off">غير مسجّل</span>
+      <strong id="userName">زائر</strong>
+    </div>
+    <button class="btn btn-outline" id="authBtn" onclick="openAuth()">تسجيل الدخول</button>
+    <button class="btn btn-gold" onclick="openAddRide()">+ أضف رحلة</button>
+  </div>
 </div>
 </header>
+
 <main class="container">
-<!-- Hero -->
-<section class="hero">
-<span class="hero-badge">ASUnite • مسار MobilityTech</span>
-<h2>تنقّل ذكي، آمن، ومباشر مع طلاب جامعتك</h2>
-<p>أول منصة جامعية متكاملة لمشاركة الرحلات وتقاسم تكاليف الطريق مع ميزة <strong>التتبع المباشر (Live Location)</strong> عبر كافة محافظات الأردن.</p>
-<div class="stats-grid">
-<div class="stat-card"><div class="stat-icon">🚘</div><div><small>الرحلات النشطة</small><strong id="statRides">0</strong></div></div>
-<div class="stat-card"><div class="stat-icon">💺</div><div><small>المقاعد المتاحة</small><strong id="statSeats">0</strong></div></div>
-<div class="stat-card"><div class="stat-icon">💰</div><div><small>التوفير الطلابي</small><strong>14,850 د.أ</strong></div></div>
-<div class="stat-card"><div class="stat-icon">📍</div><div><small>رحلات Live الآن</small><strong>10 نشطة</strong></div></div>
-</div>
+<!-- ========== RIDES TAB ========== -->
+<section class="tab-section active" id="tab-rides">
+  <section class="hero">
+    <span class="hero-badge">ASUnite • مسار MobilityTech</span>
+    <h2>تنقّل ذكي، آمن، ومباشر مع طلاب جامعتك</h2>
+    <p>منصة جامعية لمشاركة الرحلات <strong>إلى الجامعة</strong> وتقاسم تكلفة التشغيل الفعلية فقط (وقود / شحن) — السائق لا يربح، والمساهمة تُحسب تلقائياً حسب المسافة والتحويلة لاصطحابك.</p>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">🚘</div><div><small>الرحلات النشطة</small><strong id="statRides">0</strong></div></div>
+      <div class="stat-card"><div class="stat-icon">💺</div><div><small>المقاعد المتاحة</small><strong id="statSeats">0</strong></div></div>
+      <div class="stat-card"><div class="stat-icon">🎟️</div><div><small>الحجوزات</small><strong id="statBookings">0</strong></div></div>
+      <div class="stat-card"><div class="stat-icon">💰</div><div><small>توفير الركاب اليوم (تقديري)</small><strong id="statSavings">0 د.أ</strong></div></div>
+    </div>
+  </section>
+
+  <section class="filter-bar">
+    <div class="field">
+      <label for="filterGov">المحافظة / الانطلاق</label>
+      <select id="filterGov" onchange="renderRides()"><option value="all">جميع المحافظات</option></select>
+    </div>
+    <div class="field">
+      <label for="filterUni">الجامعة المستهدفة</label>
+      <select id="filterUni" onchange="renderRides()"><option value="all">جميع الجامعات</option></select>
+    </div>
+    <div class="field">
+      <label for="filterTime">موعد المحاضرة</label>
+      <select id="filterTime" onchange="renderRides()">
+        <option value="all">جميع الأوقات</option>
+        <option value="08:00 ص">08:00 صباحاً</option>
+        <option value="09:30 ص">09:30 صباحاً</option>
+        <option value="11:00 ص">11:00 صباحاً</option>
+        <option value="12:30 م">12:30 ظهراً</option>
+        <option value="02:00 م">02:00 عصراً</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="filterType">نوع الرحلة</label>
+      <select id="filterType" onchange="renderRides()">
+        <option value="all">الجميع</option>
+        <option value="ladies">طالبات فقط</option>
+        <option value="top">مميز (4.8+ ★)</option>
+        <option value="available">فيها مقاعد متاحة</option>
+      </select>
+    </div>
+    <button class="btn btn-gold" style="height:40px;" onclick="resetFilters()">عرض الكل</button>
+  </section>
+
+  <div class="layout-grid">
+    <div>
+      <div class="section-head">
+        <h3>🚘 الرحلات المتاحة الآن <span class="count-pill" id="filteredCount">0 رحلة</span></h3>
+      </div>
+      <div class="rides-grid" id="ridesContainer"></div>
+    </div>
+    <aside class="sidebar">
+      <div class="panel">
+        <h4>🧮 كيف تُحسب المساهمة؟</h4>
+        <ul class="pricing-explain">
+          <li>المسافة من بيت السائق إلى الجامعة × تكلفة التشغيل لكل كم، مقسومة على (عدد المقاعد + السائق).</li>
+          <li>+ تكلفة <strong>التحويلة</strong>: الكيلومترات الإضافية التي يقطعها السائق ليمرّ عليك.</li>
+          <li>مجموع ما يدفعه الركاب <strong>لا يتجاوز أبداً</strong> تكلفة الرحلة الفعلية، فالسائق لا يربح.</li>
+          <li>الدفع نقداً للسائق أو تحويل CliQ إلى الاسم المستعار الخاص به (CliQ للمبالغ من 1 دينار فأكثر).</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>🏆 أعلى السائقين تقييماً</h4>
+        <div id="topDrivers"></div>
+      </div>
+      <div class="panel">
+        <h4>💬 آراء الطلاب <span class="demo-label">بيانات تجريبية</span></h4>
+        <div class="review-item"><strong>رولا • الجامعة الأردنية</strong><p>"ميزة التتبع المباشر خلتني أطلع على الشارع بالضبط وقت وصول السائق."</p></div>
+        <div class="review-item"><strong>فراس • العلوم التطبيقية ASU</strong><p>"وفّرت كثير بالشهر مع زملائي بالتخصص."</p></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="calc-box">
+    <div>
+      <h3 style="color:var(--gold); margin-bottom:0.75rem;">📊 حاسبة التوفير الشهري</h3>
+      <div class="calc-inputs">
+        <div class="field"><label for="calcDays">أيام الدوام / أسبوع</label><input type="number" id="calcDays" min="1" max="6" value="4" oninput="calcSavings()" /></div>
+        <div class="field"><label for="calcSolo">تكلفة وحدك (د.أ/يوم)</label><input type="number" id="calcSolo" min="0" max="25" step="0.5" value="4.0" oninput="calcSavings()" /></div>
+        <div class="field"><label for="calcPool">في Campus Pool (د.أ/يوم)</label><input type="number" id="calcPool" min="0" max="15" step="0.05" value="1.25" oninput="calcSavings()" /></div>
+      </div>
+      <small class="hint" style="color:var(--text-muted); font-size:0.72rem;">على أساس 4 أسابيع بالشهر و9 أشهر بالسنة الدراسية.</small>
+    </div>
+    <div class="calc-result">
+      <small style="color:var(--text-muted);">توفيرك المتوقع شهرياً</small>
+      <strong id="monthlySavings">0.00 د.أ</strong>
+      <small id="yearlySavings" style="color:#cbd5e1;"></small>
+    </div>
+  </section>
 </section>
-<!-- Filters -->
-<section class="filter-bar">
-<div class="field">
-<label for="filterGov">المحافظة / الانطلاق</label>
-<select id="filterGov" onchange="renderRides()">
-<option value="all">جميع المحافظات</option>
-<option value="عمّان">عمّان</option>
-<option value="إربد">إربد</option>
-<option value="الزرقاء">الزرقاء</option>
-<option value="السلط">السلط</option>
-<option value="الكرك">الكرك</option>
-<option value="المفرق">المفرق</option>
-<option value="مادبا">مادبا</option>
-</select>
-</div>
-<div class="field">
-<label for="filterUni">الجامعة المستهدفة</label>
-<select id="filterUni" onchange="renderRides()">
-<option value="all">جميع الجامعات</option>
-<option value="ASU">العلوم التطبيقية ASU</option>
-<option value="UJ">الجامعة الأردنية</option>
-<option value="JUST">التكنولوجيا JUST</option>
-<option value="HU">الجامعة الهاشمية</option>
-<option value="BAU">البلقاء التطبيقية</option>
-<option value="GJU">الألمانية الأردنية</option>
-<option value="MU">جامعة مؤتة</option>
-<option value="AABU">جامعة آل البيت</option>
-</select>
-</div>
-<div class="field">
-<label for="filterTime">موعد المحاضرة</label>
-<select id="filterTime" onchange="renderRides()">
-<option value="all">جميع الأوقات</option>
-<option value="08:00 ص">08:00 صباحاً</option>
-<option value="09:30 ص">09:30 صباحاً</option>
-<option value="11:00 ص">11:00 صباحاً</option>
-<option value="12:30 م">12:30 ظهراً</option>
-<option value="02:00 م">02:00 عصراً</option>
-</select>
-</div>
-<div class="field">
-<label for="filterType">نوع السائق</label>
-<select id="filterType" onchange="renderRides()">
-<option value="all">الجميع</option>
-<option value="ladies">طالبات فقط</option>
-<option value="top">مميز (4.8+ ★)</option>
-</select>
-</div>
-<button class="btn btn-gold" style="height:40px;" onclick="resetFilters()">عرض الكل</button>
+
+<!-- ========== PROFILE TAB ========== -->
+<section class="tab-section" id="tab-profile">
+  <div id="profileLoggedOut" class="panel" style="text-align:center; padding:2rem;">
+    <h3 style="color:var(--gold); margin-bottom:0.5rem;">👤 ملفك الشخصي</h3>
+    <p style="color:var(--text-muted); margin-bottom:1rem; font-size:0.9rem;">سجّل الدخول ببريدك الجامعي (.edu.jo) لإنشاء ملفك الشخصي وحجز الرحلات أو نشرها.</p>
+    <button class="btn btn-gold" onclick="openAuth()">تسجيل الدخول</button>
+  </div>
+  <div id="profileLoggedIn" class="page-grid" style="display:none;">
+    <div class="panel">
+      <h4>👤 بياناتي <span class="demo-label" id="profileEmailLabel"></span></h4>
+      <div class="form-stack">
+        <div class="field"><label for="pfName">الاسم الكامل</label><input type="text" id="pfName" maxlength="40" placeholder="مثال: زيد العلي" /></div>
+        <div class="field">
+          <label>الجنس</label>
+          <div class="sex-options">
+            <label class="opt-card"><input type="radio" name="pfSex" value="m" /> ذكر</label>
+            <label class="opt-card"><input type="radio" name="pfSex" value="f" /> أنثى</label>
+          </div>
+          <span class="hint">يُستخدم لرحلات "طالبات فقط": السائقة وجميع الراكبات إناث.</span>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="pfGov">المحافظة</label><select id="pfGov" onchange="fillAreaSelect('pfArea', this.value); onProfileAreaChange()"></select></div>
+          <div class="field"><label for="pfArea">المنطقة / الحي</label><select id="pfArea" onchange="onProfileAreaChange()"></select></div>
+        </div>
+        <button class="btn btn-outline" type="button" onclick="useGps()">📍 استخدم موقعي الحالي (GPS)</button>
+        <div class="loc-status" id="pfLocStatus">لم يُحدَّد موقع البيت بعد.</div>
+        <div class="form-grid">
+          <div class="field"><label for="pfPhone">رقم الهاتف</label><input type="tel" id="pfPhone" maxlength="14" placeholder="07XXXXXXXX" dir="ltr" /></div>
+          <div class="field"><label for="pfEmergency">رقم طوارئ (أهل/صديق)</label><input type="tel" id="pfEmergency" maxlength="14" placeholder="07XXXXXXXX" dir="ltr" /></div>
+        </div>
+        <div class="field"><label for="pfCliq">اسم CliQ المستعار أو رقم الهاتف (للسائقين)</label><input type="text" id="pfCliq" maxlength="30" placeholder="مثال: ZAIDALI أو 07XXXXXXXX" dir="ltr" /><span class="hint">يظهر للركاب الذين يختارون الدفع عبر CliQ.</span></div>
+        <button class="btn btn-gold" onclick="saveProfile()">💾 حفظ الملف الشخصي</button>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:1.25rem;">
+      <div class="panel">
+        <h4>🎟️ حجوزاتي</h4>
+        <div id="myBookings"></div>
+      </div>
+      <div class="panel">
+        <h4>🚗 رحلاتي كسائق <button class="btn btn-gold btn-sm" onclick="openAddRide()">+ رحلة جديدة</button></h4>
+        <div id="myRides"></div>
+      </div>
+    </div>
+  </div>
 </section>
-<!-- Layout -->
-<div class="layout-grid">
-<div>
-<div class="section-head">
-<h3>🚘 الرحلات المتاحة الآن <span class="count-pill" id="filteredCount">0 رحلة</span></h3>
-</div>
-<div class="rides-grid" id="ridesContainer"></div>
-</div>
-<aside class="sidebar">
-<div class="panel">
-<h4>🏆 أعلى السائقين تقييماً</h4>
-<div class="top-driver">
-<div class="avatar">ح</div>
-<div><strong>م. حمزة العمري <span class="rating-star">4.95 ★</span></strong><small>82 رحلة • ملتزم بالوقت</small></div>
-</div>
-<div class="top-driver">
-<div class="avatar">س</div>
-<div><strong>سارة الخالدي <span class="rating-star">4.90 ★</span></strong><small>44 رحلة • سيارة نظيفة</small></div>
-</div>
-<div class="top-driver">
-<div class="avatar">أ</div>
-<div><strong>أحمد الشبول <span class="rating-star">4.88 ★</span></strong><small>48 رحلة • خط إربد - عمّان</small></div>
-</div>
-</div>
-<div class="panel">
-<h4>💬 آراء الطلاب</h4>
-<div class="review-item"><strong>رولا حداد • الجامعة الأردنية</strong><p>"ميزة التتبع المباشر خلتني أطلع على الشارع بالضبط وقت وصول السائق."</p></div>
-<div class="review-item"><strong>فراس عوض • العلوم التطبيقية ASU</strong><p>"وفّرت أكثر من 40 دينار بالشهر مع زملائي بالتخصص."</p></div>
-</div>
-</aside>
-</div>
-<!-- Calculator -->
-<section class="calc-box">
-<div>
-<h3 style="color:var(--gold); margin-bottom:0.75rem;">📊 حاسبة التوفير الشهري</h3>
-<div class="calc-inputs">
-<div class="field"><label>أيام الدوام / أسبوع</label><input type="number" id="calcDays" min="1" max="6" value="4" oninput="calcSavings()" /></div>
-<div class="field"><label>تكلفة وحدك (د.أ/يوم)</label><input type="number" id="calcSolo" min="1" max="25" step="0.5" value="4.0" oninput="calcSavings()" /></div>
-<div class="field"><label>في Campus Pool (د.أ/يوم)</label><input type="number" id="calcPool" min="0.5" max="15" step="0.25" value="1.25" oninput="calcSavings()" /></div>
-</div>
-</div>
-<div class="calc-result">
-<small style="color:var(--text-muted);">توفيرك المتوقع شهرياً</small>
-<strong id="monthlySavings">44.00 د.أ</strong>
-<small id="yearlySavings" style="color:#cbd5e1;">≈ 396 د.أ سنوياً</small>
-</div>
+
+<!-- ========== ADMIN TAB ========== -->
+<section class="tab-section" id="tab-admin">
+  <div class="admin-grid">
+    <div class="panel">
+      <h4>👥 الحسابات <span class="demo-label">ادخل بأي حساب للتجربة</span></h4>
+      <div class="table-wrap"><table class="admin-table" id="adminUsers"></table></div>
+    </div>
+    <div class="panel">
+      <h4>⚙️ إعدادات التسعير</h4>
+      <div class="form-stack">
+        <div class="form-grid">
+          <div class="field"><label for="setFuel">سعر لتر البنزين 90 (د.أ)</label><input type="number" id="setFuel" step="0.005" min="0" /></div>
+          <div class="field"><label for="setWear">صيانة واستهلاك (د.أ/كم)</label><input type="number" id="setWear" step="0.005" min="0" /></div>
+          <div class="field"><label for="setPetrol">استهلاك سيارة بنزين (لتر/100كم)</label><input type="number" id="setPetrol" step="0.1" min="0" /></div>
+          <div class="field"><label for="setHybrid">استهلاك هايبرد (لتر/100كم)</label><input type="number" id="setHybrid" step="0.1" min="0" /></div>
+          <div class="field"><label for="setEv">استهلاك كهربائي (ك.و.س/100كم)</label><input type="number" id="setEv" step="0.5" min="0" /></div>
+          <div class="field"><label for="setKwh">سعر الشحن (د.أ/ك.و.س)</label><input type="number" id="setKwh" step="0.005" min="0" /></div>
+          <div class="field"><label for="setRoad">معامل الطريق (مسافة الطريق ÷ الخط المستقيم)</label><input type="number" id="setRoad" step="0.05" min="1" /></div>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="saveSettings()">حفظ الإعدادات</button>
+          <button class="btn btn-danger" onclick="resetDemo()">↺ إعادة ضبط البيانات التجريبية</button>
+        </div>
+        <small style="color:var(--text-muted); font-size:0.72rem;">الإعدادات الجديدة تُطبَّق على الحجوزات الجديدة فقط؛ الحجوزات السابقة تحتفظ بسعرها.</small>
+      </div>
+    </div>
+    <div class="panel full-span">
+      <h4>🎟️ كل الحجوزات</h4>
+      <div class="table-wrap"><table class="admin-table" id="adminBookings"></table></div>
+    </div>
+    <div class="panel full-span">
+      <h4>🚘 كل الرحلات</h4>
+      <div class="table-wrap"><table class="admin-table" id="adminRides"></table></div>
+    </div>
+  </div>
 </section>
 </main>
+
 <!-- Live Location Modal -->
 <div class="modal-backdrop" id="liveModal">
 <div class="modal live-modal">
-<div class="live-topbar">
-<div class="live-pill"><span class="pulse-dot"></span> مباشر الآن • Live</div>
-<div style="display:flex; gap:0.4rem;">
-<button class="btn btn-danger" style="padding:0.32rem 0.65rem; font-size:0.75rem;" onclick="showToast('تم إرسال إشعار طوارئ SOS وموقعك المباشر!')">SOS</button>
-<button class="btn btn-outline" style="padding:0.32rem 0.65rem; font-size:0.75rem;" onclick="shareLiveLocation()">مشاركة</button>
-<button class="btn btn-outline" style="padding:0.32rem 0.6rem; font-size:0.75rem;" onclick="closeLiveModal()">✕</button>
+  <div class="live-topbar">
+    <div class="live-pill"><span class="pulse-dot"></span> مباشر الآن • Live</div>
+    <div style="display:flex; gap:0.4rem;">
+      <button class="btn btn-danger btn-sm" onclick="openSos()">SOS</button>
+      <button class="btn btn-outline btn-sm" onclick="shareTrip()">مشاركة</button>
+      <button class="btn btn-outline btn-sm" onclick="closeLiveModal()" aria-label="إغلاق">✕</button>
+    </div>
+  </div>
+  <div class="live-driver-card">
+    <div style="font-weight:800; font-size:0.9rem; margin-bottom:0.45rem;" id="liveRouteTitle">-</div>
+    <div class="driver-row">
+      <div class="avatar" id="liveAvatar">-</div>
+      <div class="driver-info">
+        <strong id="liveDriverName">-</strong>
+        <div class="driver-meta">
+          <span class="rating-star" id="liveRating">★</span>
+          <span id="liveCar">-</span>
+          <span class="verified-tag">✔ .edu.jo</span>
+        </div>
+      </div>
+    </div>
+    <div class="live-eta-bar">
+      <div>الوقت المتبقي: <strong id="liveEta">-</strong></div>
+      <div>المسافة المتبقية: <strong id="liveDist">-</strong></div>
+      <div>السرعة: <strong id="liveSpeed">-</strong></div>
+    </div>
+  </div>
+  <div class="map-container">
+    <svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="230" fill="#0d1526" />
+      <path d="M0 55 L400 35 M0 120 L400 110 M0 195 L400 175 M75 0 L95 230 M195 0 L175 230 M315 0 L335 230" stroke="#1e293b" stroke-width="6" />
+      <path d="M0 90 L400 80 M140 0 L140 230 M260 0 L270 230" stroke="#162033" stroke-width="3" />
+      <path id="liveRoutePath" d="M 0 0" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" />
+      <g id="livePins"></g>
+      <g id="driverMarker" transform="translate(0, 0)">
+        <circle r="15" fill="#f5b301" fill-opacity="0.22" />
+        <circle r="9" fill="#f5b301" />
+        <text y="4" font-size="10" text-anchor="middle">🚗</text>
+      </g>
+    </svg>
+    <div class="map-sim-label">محاكاة للمسار — المواقع تقريبية</div>
+    <div class="map-overlay-label" id="liveStatusText">-</div>
+  </div>
+  <div class="seats-strip" id="liveSeats"></div>
+  <div class="live-actions">
+    <button class="btn btn-gold" onclick="callDriver()">📞 اتصال بالسائق</button>
+    <button class="btn btn-outline" onclick="chatDriver()">💬 واتساب</button>
+  </div>
 </div>
 </div>
-<div class="live-driver-card">
-<div style="font-weight:800; font-size:0.9rem; margin-bottom:0.45rem;" id="liveRouteTitle">-</div>
-<div class="driver-row">
-<div class="avatar" id="liveAvatar">أ</div>
-<div class="driver-info">
-<strong id="liveDriverName">-</strong>
-<div class="driver-meta">
-<span class="rating-star" id="liveRating">★ 4.9</span>
-<span id="liveCar">-</span>
-<span class="verified-tag">✔ .edu.jo</span>
+
+<!-- SOS Modal -->
+<div class="modal-backdrop" id="sosModal">
+<div class="modal">
+  <h3>🚨 طوارئ</h3>
+  <p>إذا كنت في خطر، اتصل بالطوارئ فوراً. يمكنك أيضاً إرسال تفاصيل الرحلة لشخص تثق به.</p>
+  <div class="sos-actions">
+    <a class="btn btn-danger" href="tel:911">📞 اتصال بالطوارئ 911</a>
+    <button class="btn btn-outline" id="sosSmsBtn" onclick="sosSms()">✉️ إرسال تفاصيل الرحلة لرقم الطوارئ</button>
+    <button class="btn btn-outline" onclick="copyTripDetails()">📋 نسخ تفاصيل الرحلة</button>
+    <button class="btn btn-outline" onclick="closeModal('sosModal')">رجوع</button>
+  </div>
 </div>
 </div>
-</div>
-<div class="live-eta-bar">
-<div>الوقت المتبقي: <strong id="liveEta">12 دقيقة</strong></div>
-<div>المسافة: <strong id="liveDist">4.8 كم</strong></div>
-<div>السرعة: <strong id="liveSpeed">42 كم/س</strong></div>
-</div>
-</div>
-<!-- Interactive Simulated Live Map -->
-<div class="map-container">
-<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
-<!-- Map grid roads -->
-<rect width="400" height="220" fill="#0d1526" />
-<path d="M0 55 L400 35 M0 120 L400 110 M0 185 L400 165 M75 0 L95 220 M195 0 L175 220 M315 0 L335 220" stroke="#1e293b" stroke-width="6" />
-<path d="M0 90 L400 80 M140 0 L140 220 M260 0 L270 220" stroke="#162033" stroke-width="3" />
-<!-- Route Path -->
-<path id="liveRoutePath" d="M 45 170 Q 140 165, 195 105 T 345 55" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 6" />
-<!-- User Pickup Point -->
-<circle cx="195" cy="105" r="9" fill="#38bdf8" fill-opacity="0.25" />
-<circle cx="195" cy="105" r="5" fill="#38bdf8" />
-<text x="195" y="128" fill="#cbd5e1" font-size="10" text-anchor="middle">موقعك الحالي</text>
-<!-- Destination University -->
-<circle cx="345" cy="55" r="10" fill="#f5b301" />
-<text x="345" y="38" fill="#f5b301" font-size="11" font-weight="bold" text-anchor="middle" id="liveUniPin">الجامعة</text>
-<!-- Moving Driver Car Marker -->
-<g id="driverMarker" transform="translate(45, 170)">
-<circle r="16" fill="#f5b301" fill-opacity="0.22" />
-<circle r="10" fill="#f5b301" />
-<text y="4" font-size="11" text-anchor="middle">🚗</text>
-</g>
-</svg>
-<div class="map-overlay-label" id="liveStatusText">السائق يتحرك نحوك الآن...</div>
-</div>
-<!-- Seats Strip -->
-<div class="seats-strip">
-<div class="seat-box"><strong>السائق</strong><span id="seatDriverName">-</span></div>
-<div class="seat-box"><strong>مقعد 2</strong><span>يزن • هندسة</span></div>
-<div class="seat-box"><strong>مقعد 3</strong><span>رولا • صيدلة</span></div>
-<div class="seat-box active-seat"><strong>مقعد 4</strong><span>أنت (محجوز)</span></div>
-</div>
-<div class="live-actions">
-<button class="btn btn-gold" onclick="showToast('جاري الاتصال بالسائق عبر رقم محمي...')">📞 اتصال بالسائق</button>
-<button class="btn btn-outline" onclick="showToast('تم فتح محادثة فورية مع السائق.')">💬 محادثة فورية</button>
-</div>
-</div>
-</div>
+
 <!-- Auth Modal -->
 <div class="modal-backdrop" id="authModal">
 <div class="modal">
-<h3>التوثيق بالبريد الجامعي</h3>
-<p>أدخل بريدك الجامعي المنتهي بـ <strong>.edu.jo</strong> لضمان أمان المجتمع الطلابي.</p>
-<div class="field" style="margin-bottom:1rem;">
-<label>البريد الإلكتروني الجامعي</label>
-<input type="email" id="uniEmail" placeholder="student@asu.edu.jo" />
+  <h3>تسجيل الدخول بالبريد الجامعي</h3>
+  <div id="authStep1">
+    <p>أدخل بريدك الجامعي المنتهي بـ <strong>.edu.jo</strong> لضمان أمان المجتمع الطلابي.</p>
+    <div class="field" style="margin-bottom:1rem;">
+      <label for="uniEmail">البريد الإلكتروني الجامعي</label>
+      <input type="email" id="uniEmail" placeholder="student@asu.edu.jo" dir="ltr" onkeydown="if(event.key==='Enter') authContinue()" />
+    </div>
+    <div style="display:flex; gap:0.6rem;">
+      <button class="btn btn-gold" style="flex:1;" onclick="authContinue()">متابعة</button>
+      <button class="btn btn-outline" onclick="closeModal('authModal')">إلغاء</button>
+    </div>
+  </div>
 </div>
-<div style="display:flex; gap:0.6rem;">
-<button class="btn btn-gold" style="flex:1;" onclick="verifyEmail()">تأكيد الهوية</button>
-<button class="btn btn-outline" onclick="closeModals()">إلغاء</button>
 </div>
-</div>
-</div>
+
 <!-- Add Ride Modal -->
 <div class="modal-backdrop" id="addRideModal">
 <div class="modal">
-<h3>+ أنشئ رحلة جديدة</h3>
-<p>شارك مقاعدك الفارغة مع طلاب جامعتك.</p>
-<div style="display:flex; flex-direction:column; gap:0.65rem;">
-<div class="field"><label>اسم السائق</label><input type="text" id="newDriver" placeholder="مثال: زيد العلي" /></div>
-<div class="modal-grid">
-<div class="field">
-<label>المحافظة</label>
-<select id="newGov"><option>عمّان</option><option>إربد</option><option>الزرقاء</option><option>السلط</option><option>الكرك</option><option>المفرق</option><option>مادبا</option></select>
+  <h3>+ أنشئ رحلة جديدة</h3>
+  <p>تنطلق الرحلة من موقع بيتك المسجّل في ملفك: <strong id="addFrom">-</strong></p>
+  <div class="form-stack">
+    <div class="modal-grid">
+      <div class="field"><label for="newUni">الجامعة</label><select id="newUni" onchange="updateAddPreview()"></select></div>
+      <div class="field">
+        <label for="newTime">موعد المحاضرة</label>
+        <select id="newTime"><option>08:00 ص</option><option>09:30 ص</option><option>11:00 ص</option><option>12:30 م</option><option>02:00 م</option></select>
+      </div>
+    </div>
+    <div class="modal-grid">
+      <div class="field"><label for="newDepart">وقت الانطلاق</label><input type="time" id="newDepart" value="07:30" /></div>
+      <div class="field">
+        <label for="newSeats">عدد المقاعد للركاب</label>
+        <select id="newSeats" onchange="updateAddPreview()"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+      </div>
+    </div>
+    <div class="modal-grid">
+      <div class="field"><label for="newCar">السيارة</label><input type="text" id="newCar" maxlength="30" placeholder="تويوتا بريوس 2019" /></div>
+      <div class="field">
+        <label for="newFuel">نوع المحرك</label>
+        <select id="newFuel" onchange="updateAddPreview()"><option value="petrol">بنزين</option><option value="hybrid">هايبرد</option><option value="ev">كهربائي</option></select>
+      </div>
+    </div>
+    <div class="field"><label for="newCliq">اسم CliQ المستعار أو الرقم</label><input type="text" id="newCliq" maxlength="30" dir="ltr" placeholder="اتركه فارغاً لقبول الدفع النقدي فقط" /></div>
+    <div class="field"><label for="newQuote">ملاحظة للركاب (اختياري)</label><input type="text" id="newQuote" maxlength="70" placeholder="مثال: أوقف عند البوابة الرئيسية" /></div>
+    <label class="check-row"><input type="checkbox" id="newWomen" /> <span id="newWomenLabel">رحلة طالبات فقط</span></label>
+    <div class="breakdown" id="addPreview"></div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-gold" style="flex:1;" onclick="addRide()">نشر الرحلة</button>
+    <button class="btn btn-outline" onclick="closeModal('addRideModal')">إلغاء</button>
+  </div>
 </div>
-<div class="field"><label>نقطة الانطلاق</label><input type="text" id="newArea" placeholder="مثال: الجبيهة" /></div>
 </div>
-<div class="modal-grid">
-<div class="field">
-<label>الجامعة</label>
-<select id="newUni"><option value="ASU">ASU</option><option value="UJ">الأردنية</option><option value="JUST">JUST</option><option value="HU">الهاشمية</option><option value="BAU">البلقاء</option><option value="GJU">الألمانية</option></select>
-</div>
-<div class="field">
-<label>موعد المحاضرة</label>
-<select id="newTime"><option>08:00 ص</option><option>09:30 ص</option><option>11:00 ص</option><option>12:30 م</option><option>02:00 م</option></select>
-</div>
-</div>
-<div class="modal-grid">
-<div class="field"><label>السيارة</label><input type="text" id="newCar" placeholder="تويوتا بريوس 2019" /></div>
-<div class="field"><label>المساهمة (د.أ)</label><input type="number" id="newPrice" min="0.5" step="0.25" value="1.00" /></div>
-</div>
-</div>
-<div style="display:flex; gap:0.6rem; margin-top:1rem;">
-<button class="btn btn-gold" style="flex:1;" onclick="addRide()">نشر الرحلة</button>
-<button class="btn btn-outline" onclick="closeModals()">إلغاء</button>
+
+<!-- Booking Modal -->
+<div class="modal-backdrop" id="bookModal">
+<div class="modal">
+  <h3>تأكيد الحجز</h3>
+  <p id="bookTitle">-</p>
+  <div class="breakdown" id="bookBreakdown"></div>
+  <div class="field" style="margin-bottom:0.4rem;"><label>طريقة الدفع</label></div>
+  <div class="pay-options">
+    <label class="opt-card"><input type="radio" name="payMethod" value="cash" checked onchange="updatePayBox()" /> 💵 نقداً للسائق</label>
+    <label class="opt-card" id="payCliqOpt"><input type="radio" name="payMethod" value="cliq" onchange="updatePayBox()" /> 📲 CliQ</label>
+  </div>
+  <div id="payBox"></div>
+  <div class="modal-footer">
+    <button class="btn btn-gold" style="flex:1;" onclick="confirmBooking()">تأكيد الحجز</button>
+    <button class="btn btn-outline" onclick="closeModal('bookModal')">إلغاء</button>
+  </div>
 </div>
 </div>
-</div>
+
 <div class="toast" id="toast"></div>
 <footer>
-   Campus Pool © 2026 — نموذج أولي وطني لحل أزمة النقل الجامعي في الأردن (ASUnite MobilityTech)
+   Campus Pool © 2026 — نموذج أولي لحل أزمة النقل الجامعي في الأردن (ASUnite MobilityTech) • البيانات والمسافات في هذه النسخة تجريبية وتقريبية
 </footer>
+
 <script>
-   const uniNames = {
-     ASU: "جامعة العلوم التطبيقية ASU",
-     UJ: "الجامعة الأردنية",
-     JUST: "العلوم والتكنولوجيا JUST",
-     HU: "الجامعة الهاشمية",
-     BAU: "البلقاء التطبيقية",
-     GJU: "الألمانية الأردنية",
-     MU: "جامعة مؤتة",
-     AABU: "جامعة آل البيت"
-   };
-   let verifiedEmail = null;
-   let wallet = 12.50;
-   let liveInterval = null;
-   let rides = [
-     { id: 1, gov: "عمّان", area: "صويلح", uni: "ASU", driver: "أحمد الخطيب", rating: 4.95, reviews: 82, car: "هيونداي سوناتا هايبرد", time: "08:00 ص", depart: "07:35 ص", seats: 2, price: 0.75, ladies: false, quote: "وصول مضمون قبل المحاضرة بـ 10 دقائق.", tags: ["شاحن سريع", "مكيف", "Live"] },
-     { id: 2, gov: "عمّان", area: "تلاع العلي", uni: "ASU", driver: "نور الكردي", rating: 4.8, reviews: 32, car: "كيا نيرو 2020", time: "09:30 ص", depart: "08:50 ص", seats: 3, price: 1.00, ladies: true, quote: "قيادة هادئة ومريحة جداً والتزام بالوقت.", tags: ["طالبات فقط", "مكيف", "Live"] },
-     { id: 3, gov: "الزرقاء", area: "حي معصوم", uni: "HU", driver: "محمد الزعبي", rating: 4.7, reviews: 69, car: "تويوتا بريوس 2018", time: "08:00 ص", depart: "07:15 ص", seats: 1, price: 0.75, ladies: false, quote: "توصيل سريع ويوفر مواصلات معقدة الصبح.", tags: ["انطلاق مبكر", "مكيف"] },
-     { id: 4, gov: "إربد", area: "مجمع عمان", uni: "UJ", driver: "أحمد الشبول", rating: 4.9, reviews: 48, car: "هيونداي أيونك 2021", time: "08:00 ص", depart: "06:45 ص", seats: 2, price: 1.75, ladies: false, quote: "سائق ملتزم جداً بالوقت ومحترم.", tags: ["واي فاي", "شاحن سريع"] },
-     { id: 5, gov: "السلط", area: "البطين", uni: "BAU", driver: "يزن العواملة", rating: 4.85, reviews: 27, car: "هونداي إلنترا 2019", time: "11:00 ص", depart: "10:25 ص", seats: 3, price: 0.75, ladies: false, quote: "طريق مباشرة على البوابة الرئيسية.", tags: ["مكيف", "أغاني هادئة"] },
-     { id: 6, gov: "عمّان", area: "عبدون", uni: "GJU", driver: "ليان منصور", rating: 4.92, reviews: 41, car: "مازدا 3 - 2022", time: "08:00 ص", depart: "07:10 ص", seats: 2, price: 1.50, ladies: true, quote: "انطلاق من دوار عبدون مباشرة للجامعة.", tags: ["طالبات فقط", "مكيف"] },
-     { id: 7, gov: "إربد", area: "الحصن", uni: "JUST", driver: "عمر بني هاني", rating: 4.88, reviews: 55, car: "كيا فورتي 2020", time: "12:30 م", depart: "11:55 ص", seats: 3, price: 0.75, ladies: false, quote: "توقف عند مدخل كليات الهندسة.", tags: ["مكيف", "شاحن سريع"] },
-     { id: 8, gov: "الكرك", area: "المرج", uni: "MU", driver: "راشد الطراونة", rating: 4.78, reviews: 21, car: "تويوتا كورولا 2017", time: "09:30 ص", depart: "08:55 ص", seats: 2, price: 1.00, ladies: false, quote: "رحلة يومية ذهاباً وإياباً.", tags: ["مكيف", "ملتزم بالوقت"] },
-     { id: 9, gov: "المفرق", area: "حي الحسين", uni: "AABU", driver: "سلطان الخالدي", rating: 4.9, reviews: 19, car: "نيسان صني 2021", time: "08:00 ص", depart: "07:30 ص", seats: 3, price: 0.75, ladies: false, quote: "توصيل مريح حتى داخل الحرم.", tags: ["مكيف"] },
-     { id: 10, gov: "مادبا", area: "دوار الطيارة", uni: "UJ", driver: "حلا أبو رمان", rating: 4.94, reviews: 36, car: "كيا ريو 2021", time: "02:00 م", depart: "01:10 م", seats: 2, price: 1.25, ladies: true, quote: "رحلة مريحة وهادئة للطالبات.", tags: ["طالبات فقط", "واي فاي"] }
-   ];
-   function showToast(msg) {
-     const t = document.getElementById("toast");
-     t.textContent = msg;
-     t.classList.add("show");
-     setTimeout(() => t.classList.remove("show"), 3200);
-   }
-   function openModal(id) { document.getElementById(id).classList.add("open"); }
-   function closeModals() {
-     document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
-   }
-   function openLiveTracking(id) {
-     const ride = rides.find(r => r.id === id);
-     if (!ride) return;
-     document.getElementById("liveRouteTitle").textContent = `${ride.gov} (${ride.area}) ⬅ ${uniNames[ride.uni]}`;
-     document.getElementById("liveDriverName").textContent = ride.driver;
-     document.getElementById("liveAvatar").textContent = ride.driver.charAt(0);
-     document.getElementById("seatDriverName").textContent = ride.driver;
-     document.getElementById("liveRating").textContent = `★ ${ride.rating.toFixed(1)}`;
-     document.getElementById("liveCar").textContent = ride.car;
-     document.getElementById("liveUniPin").textContent = ride.uni;
-     openModal("liveModal");
-     startLiveAnimation();
-   }
-   function startLiveAnimation() {
-     if (liveInterval) clearInterval(liveInterval);
-     const path = document.getElementById("liveRoutePath");
-     const marker = document.getElementById("driverMarker");
-     const totalLen = path.getTotalLength();
-     let progress = 0;
-     liveInterval = setInterval(() => {
-       progress += 0.015;
-       if (progress > 1) progress = 0.02;
-       const pt = path.getPointAtLength(progress * totalLen);
-       marker.setAttribute("transform", `translate(${pt.x}, ${pt.y})`);
-       const eta = Math.max(1, Math.round(14 * (1 - progress)));
-       const dist = Math.max(0.2, (5.2 * (1 - progress))).toFixed(1);
-       document.getElementById("liveEta").textContent = `${eta} دقيقة`;
-       document.getElementById("liveDist").textContent = `${dist} كم`;
-       const status = document.getElementById("liveStatusText");
-       if (progress < 0.45) status.textContent = "السائق يقترب من نقطة التقائك...";
-       else if (progress < 0.6) status.textContent = "السائق وصل إلى موقعك الحالي!";
-       else status.textContent = "في الطريق مباشرة نحو بوابة الجامعة...";
-     }, 220);
-   }
-   function closeLiveModal() {
-     if (liveInterval) clearInterval(liveInterval);
-     closeModals();
-   }
-   function shareLiveLocation() {
-     if (navigator.clipboard) {
-       navigator.clipboard.writeText(window.location.href);
-     }
-     showToast("تم نسخ رابط التتبع المباشر لمشاركته مع العائلة أو الأصدقاء!");
-   }
-   function verifyEmail() {
-     const email = document.getElementById("uniEmail").value.trim().toLowerCase();
-     if (!email.includes("@") || !email.endsWith(".edu.jo")) {
-       showToast("يرجى إدخال بريد جامعي صحيح ينتهي بـ .edu.jo");
-       return;
-     }
-     verifiedEmail = email;
-     document.getElementById("authStatus").textContent = "موثّق: " + email;
-     closeModals();
-     showToast("تم توثيق هويتك الجامعية بنجاح!");
-   }
-   function bookSeat(id) {
-     if (!verifiedEmail) {
-       showToast("وثّق بريدك الجامعي أولاً قبل الحجز.");
-       openModal("authModal");
-       return;
-     }
-     const ride = rides.find(r => r.id === id);
-     if (!ride || ride.seats <= 0) return;
-     if (wallet < ride.price) {
-       showToast("رصيد المحفظة غير كافٍ.");
-       return;
-     }
-     ride.seats -= 1;
-     wallet -= ride.price;
-     document.getElementById("walletBalance").textContent = `المحفظة: ${wallet.toFixed(2)} د.أ`;
-     renderRides();
-     showToast(`تم حجز مقعدك مع ${ride.driver}! جاري فتح التتبع المباشر...`);
-     setTimeout(() => openLiveTracking(id), 700);
-   }
-   function addRide() {
-     const driver = document.getElementById("newDriver").value.trim();
-     if (!driver) { showToast("يرجى كتابة اسم السائق."); return; }
-     rides.unshift({
-       id: Date.now(),
-       gov: document.getElementById("newGov").value,
-       area: document.getElementById("newArea").value.trim() || "وسط المدينة",
-       uni: document.getElementById("newUni").value,
-       driver,
-       rating: 5.0,
-       reviews: 1,
-       car: document.getElementById("newCar").value.trim() || "سيارة حديثة",
-       time: document.getElementById("newTime").value,
-       depart: "قبل 30 د",
-       seats: 3,
-       price: parseFloat(document.getElementById("newPrice").value) || 1.00,
-       ladies: false,
-       quote: "رحلة جديدة مع تتبع مباشر Live.",
-       tags: ["مكيف", "Live"]
-     });
-     closeModals();
-     renderRides();
-     showToast("تم نشر رحلتك بنجاح!");
-   }
-   function resetFilters() {
-     document.getElementById("filterGov").value = "all";
-     document.getElementById("filterUni").value = "all";
-     document.getElementById("filterTime").value = "all";
-     document.getElementById("filterType").value = "all";
-     document.getElementById("quickSearch").value = "";
-     renderRides();
-   }
-   function renderRides() {
-     const gov = document.getElementById("filterGov").value;
-     const uni = document.getElementById("filterUni").value;
-     const time = document.getElementById("filterTime").value;
-     const type = document.getElementById("filterType").value;
-     const q = document.getElementById("quickSearch").value.trim().toLowerCase();
-     const filtered = rides.filter(r => {
-       return (gov === "all" || r.gov === gov) &&
-              (uni === "all" || r.uni === uni) &&
-              (time === "all" || r.time === time) &&
-              (type === "all" || (type === "ladies" && r.ladies) || (type === "top" && r.rating >= 4.8)) &&
-              (!q || r.gov.toLowerCase().includes(q) || r.area.toLowerCase().includes(q) || r.driver.toLowerCase().includes(q) || uniNames[r.uni].toLowerCase().includes(q));
-     });
-     document.getElementById("statRides").textContent = rides.length;
-     document.getElementById("statSeats").textContent = rides.reduce((s, r) => s + r.seats, 0);
-     document.getElementById("filteredCount").textContent = `${filtered.length} رحلة`;
-     const container = document.getElementById("ridesContainer");
-     if (!filtered.length) {
-       container.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">لا توجد رحلات مطابقة لخيارات البحث.</div>`;
-       return;
-     }
-     container.innerHTML = filtered.map(r => `
-<article class="ride-card">
-<div class="ride-route">${r.gov} (${r.area}) <span class="arrow">⬅</span> ${uniNames[r.uni]}</div>
-<div class="driver-row">
-<div class="avatar">${r.driver.charAt(0)}</div>
-<div class="driver-info">
-<strong>${r.driver} ${r.ladies ? '<span class="ladies-tag">طالبات فقط</span>' : ''}</strong>
-<div class="driver-meta">
-<span class="rating-star">★ ${r.rating.toFixed(1)}</span>
-<span>(${r.reviews} تقييم)</span>
-<span class="verified-tag">✔ .edu.jo</span>
-</div>
-</div>
-</div>
-<div class="ride-details">
-<div><small>المحاضرة</small><strong>${r.time}</strong></div>
-<div><small>السيارة</small><strong>${r.car}</strong></div>
-<div><small>الانطلاق</small><strong>${r.depart}</strong></div>
-</div>
-<div class="price-row">
-<div class="price-badge">${r.price.toFixed(2)} د.أ <span>/ مقعد</span></div>
-<span class="seats-left ${r.seats === 0 ? 'full' : (r.seats === 1 ? 'low' : '')}">
-             ${r.seats === 0 ? 'مكتملة' : (r.seats === 1 ? 'مقعد واحد!' : `${r.seats} مقاعد`)}
-</span>
-</div>
-<div class="ride-quote">"${r.quote}"</div>
-<div class="amenities">${r.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div>
-<div class="card-actions">
-<button class="btn btn-gold" ${r.seats === 0 ? 'disabled style="opacity:0.45;"' : ''} onclick="bookSeat(${r.id})">
-             ${r.seats === 0 ? 'مكتملة' : 'احجز مقعدك'}
-</button>
-<button class="btn btn-live" onclick="openLiveTracking(${r.id})">📍 Live</button>
-</div>
-</article>
-     `).join("");
-   }
-   function calcSavings() {
-     const days = parseFloat(document.getElementById("calcDays").value) || 0;
-     const solo = parseFloat(document.getElementById("calcSolo").value) || 0;
-     const pool = parseFloat(document.getElementById("calcPool").value) || 0;
-     const monthly = Math.max(0, solo - pool) * days * 4;
-     document.getElementById("monthlySavings").textContent = `${monthly.toFixed(2)} د.أ`;
-     document.getElementById("yearlySavings").textContent = `≈ ${(monthly * 9).toFixed(0)} د.أ خلال سنة دراسية`;
-   }
-   renderRides();
-   calcSavings();
+/* ===================== Static data ===================== */
+const UNIS = {
+  ASU:  { name: "جامعة العلوم التطبيقية ASU", lat: 32.0400, lng: 35.9005 },
+  UJ:   { name: "الجامعة الأردنية",           lat: 32.0160, lng: 35.8720 },
+  JUST: { name: "العلوم والتكنولوجيا JUST",   lat: 32.4950, lng: 35.9910 },
+  HU:   { name: "الجامعة الهاشمية",            lat: 32.1030, lng: 36.1830 },
+  BAU:  { name: "البلقاء التطبيقية",           lat: 32.0250, lng: 35.7250 },
+  GJU:  { name: "الألمانية الأردنية",          lat: 31.7770, lng: 35.7930 },
+  MU:   { name: "جامعة مؤتة",                  lat: 31.0890, lng: 35.6990 },
+  AABU: { name: "جامعة آل البيت",              lat: 32.3380, lng: 36.2300 }
+};
+// Approximate neighbourhood centres [name, lat, lng]
+const AREAS = {
+  "عمّان": [["صويلح",32.0200,35.8370],["تلاع العلي",31.9960,35.8610],["الجبيهة",32.0240,35.8650],["خلدا",31.9980,35.8440],["عبدون",31.9480,35.8830],["شفا بدران",32.0450,35.9100],["أبو نصير",32.0560,35.8810],["طبربور",31.9960,35.9350],["ماركا",31.9850,35.9800],["الدوار السابع",31.9620,35.8650],["مرج الحمام",31.8930,35.8420],["وسط البلد",31.9520,35.9330]],
+  "إربد": [["وسط إربد",32.5560,35.8500],["مجمع عمان",32.5410,35.8560],["الحصن",32.4870,35.8800],["الرمثا",32.5590,36.0060]],
+  "الزرقاء": [["وسط الزرقاء",32.0720,36.0880],["حي معصوم",32.0640,36.0960],["الزرقاء الجديدة",32.0840,36.1030],["الرصيفة",32.0170,36.0460]],
+  "السلط": [["وسط السلط",32.0390,35.7270],["البطين",32.0200,35.7330],["عين الباشا",32.0600,35.8400]],
+  "الكرك": [["وسط الكرك",31.1850,35.7040],["المرج",31.1660,35.7110],["مؤتة",31.0870,35.6970]],
+  "المفرق": [["وسط المفرق",32.3430,36.2080],["حي الحسين",32.3480,36.2000]],
+  "مادبا": [["وسط مادبا",31.7170,35.7940],["دوار الطيارة",31.7230,35.8000]]
+};
+const FUEL_LABEL = { petrol: "بنزين", hybrid: "هايبرد", ev: "كهربائي" };
+const ADMIN_EMAILS = ["admin@campuspool.edu.jo", "admin2@campuspool.edu.jo"];
+const STORE_KEY = "campuspool_v3";
+const AVG_SPEED_KMH = 40;
+const CLIQ_MIN_JOD = 1; // many banks don't allow CliQ transfers under 1 JOD
+const DEFAULT_SETTINGS = { fuelPrice: 0.81, petrolL100: 7.5, hybridL100: 4.5, evKwh100: 15, kwhPrice: 0.15, wearPerKm: 0.02, roadFactor: 1.3 };
+
+/* ===================== Helpers ===================== */
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function jod(n) { return `${(Math.round(n * 100) / 100).toFixed(2)} د.أ`; }
+function round05(n) { return Math.max(0.05, Math.round(n * 20) / 20); }
+function areaPoint(gov, area) {
+  const a = (AREAS[gov] || []).find(x => x[0] === area);
+  return a ? { lat: a[1], lng: a[2] } : null;
+}
+function haversineKm(a, b) {
+  const R = 6371, toR = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * toR, dLng = (b.lng - a.lng) * toR;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * toR) * Math.cos(b.lat * toR) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function roadKm(a, b) { return haversineKm(a, b) * state.settings.roadFactor; }
+function costPerKm(fuel) {
+  const s = state.settings;
+  let energy = s.petrolL100 / 100 * s.fuelPrice;
+  if (fuel === "hybrid") energy = s.hybridL100 / 100 * s.fuelPrice;
+  if (fuel === "ev") energy = s.evKwh100 / 100 * s.kwhPrice;
+  return energy + s.wearPerKm;
+}
+function uid() { return Date.now() + Math.floor(Math.random() * 100000); }
+function firstName(n) { return String(n || "").split(" ")[0]; }
+
+/* ===================== State ===================== */
+let state = null;
+let liveInterval = null;
+let liveRideId = null;
+let bookingRideId = null;
+let gpsTemp = null;
+
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable: keep in memory */ } }
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) { state = JSON.parse(raw); if (state && state.users && state.rides) return; }
+  } catch (e) {}
+  state = buildSeed();
+  save();
+}
+
+function mkUser(email, name, sex, gov, area, extra = {}) {
+  const p = areaPoint(gov, area);
+  return { email, name, sex, gov, area, lat: p.lat, lng: p.lng, phone: "", cliq: "", emergency: "", isAdmin: false, ...extra };
+}
+
+function buildSeed() {
+  state = { settings: { ...DEFAULT_SETTINGS }, users: {}, rides: [], bookings: [], current: null };
+  const U = state.users;
+  const add = u => { U[u.email] = u; };
+  // Admin test accounts
+  add(mkUser("admin@campuspool.edu.jo", "مشرف تجريبي", "m", "عمّان", "الجبيهة", { isAdmin: true, cliq: "DEMO-ADMIN1" }));
+  add(mkUser("admin2@campuspool.edu.jo", "مشرفة تجريبية", "f", "عمّان", "خلدا", { isAdmin: true, cliq: "DEMO-ADMIN2" }));
+  // Demo drivers
+  const drivers = [
+    ["driver1@demo.edu.jo", "أحمد الخطيب", "m", "عمّان", "صويلح"],
+    ["driver2@demo.edu.jo", "نور الكردي", "f", "عمّان", "تلاع العلي"],
+    ["driver3@demo.edu.jo", "محمد الزعبي", "m", "الزرقاء", "حي معصوم"],
+    ["driver4@demo.edu.jo", "أحمد الشبول", "m", "إربد", "مجمع عمان"],
+    ["driver5@demo.edu.jo", "يزن العواملة", "m", "السلط", "البطين"],
+    ["driver6@demo.edu.jo", "ليان منصور", "f", "عمّان", "عبدون"],
+    ["driver7@demo.edu.jo", "عمر بني هاني", "m", "إربد", "الحصن"],
+    ["driver8@demo.edu.jo", "راشد الطراونة", "m", "الكرك", "المرج"],
+    ["driver9@demo.edu.jo", "سلطان الخالدي", "m", "المفرق", "حي الحسين"],
+    ["driver10@demo.edu.jo", "حلا أبو رمان", "f", "مادبا", "دوار الطيارة"]
+  ];
+  drivers.forEach(([e, n, s, g, a], i) => add(mkUser(e, n, s, g, a, { cliq: i % 3 === 2 ? "" : `DEMO-DRIVER${i + 1}` })));
+  // Demo riders
+  [
+    ["rider1@demo.edu.jo", "رولا حداد", "f", "عمّان", "الجبيهة"],
+    ["rider2@demo.edu.jo", "فراس عوض", "m", "عمّان", "أبو نصير"],
+    ["rider3@demo.edu.jo", "دانة سمارة", "f", "عمّان", "خلدا"],
+    ["rider4@demo.edu.jo", "بشار قطيشات", "m", "الزرقاء", "الزرقاء الجديدة"],
+    ["rider5@demo.edu.jo", "مرح العتوم", "f", "إربد", "وسط إربد"],
+    ["rider6@demo.edu.jo", "تالا نصّار", "f", "مادبا", "وسط مادبا"]
+  ].forEach(([e, n, s, g, a]) => add(mkUser(e, n, s, g, a)));
+
+  const R = (id, d, uni, time, depart, capacity, car, fuel, womenOnly, rating, reviews, quote, tags) =>
+    ({ id, driverEmail: `driver${d}@demo.edu.jo`, uni, time, depart, capacity, car, fuel, womenOnly, rating, reviews, quote, tags, cliq: U[`driver${d}@demo.edu.jo`].cliq });
+  state.rides = [
+    R(1, 1, "ASU", "08:00 ص", "07:35 ص", 4, "هيونداي سوناتا هايبرد", "hybrid", false, 4.95, 82, "وصول مضمون قبل المحاضرة بـ 10 دقائق.", ["شاحن سريع", "مكيف"]),
+    R(2, 2, "ASU", "09:30 ص", "08:50 ص", 4, "كيا نيرو 2020", "hybrid", true, 4.8, 32, "قيادة هادئة ومريحة جداً والتزام بالوقت.", ["مكيف"]),
+    R(3, 3, "HU", "08:00 ص", "07:15 ص", 2, "تويوتا بريوس 2018", "hybrid", false, 4.7, 69, "توصيل سريع ويوفر مواصلات معقدة الصبح.", ["انطلاق مبكر", "مكيف"]),
+    R(4, 4, "UJ", "08:00 ص", "06:45 ص", 3, "هيونداي أيونك الكهربائية 2021", "ev", false, 4.9, 48, "سائق ملتزم جداً بالوقت ومحترم.", ["واي فاي", "شاحن سريع"]),
+    R(5, 5, "BAU", "11:00 ص", "10:25 ص", 3, "هيونداي إلنترا 2019", "petrol", false, 4.85, 27, "طريق مباشرة على البوابة الرئيسية.", ["مكيف", "أغاني هادئة"]),
+    R(6, 6, "GJU", "08:00 ص", "07:10 ص", 2, "مازدا 3 - 2022", "petrol", true, 4.92, 41, "انطلاق من دوار عبدون مباشرة للجامعة.", ["مكيف"]),
+    R(7, 7, "JUST", "12:30 م", "11:55 ص", 3, "كيا فورتي 2020", "petrol", false, 4.88, 55, "توقف عند مدخل كليات الهندسة.", ["مكيف", "شاحن سريع"]),
+    R(8, 8, "MU", "09:30 ص", "08:55 ص", 2, "تويوتا كورولا 2017", "petrol", false, 4.78, 21, "رحلة يومية إلى الجامعة.", ["مكيف", "ملتزم بالوقت"]),
+    R(9, 9, "AABU", "08:00 ص", "07:30 ص", 3, "نيسان صني 2021", "petrol", false, 4.9, 19, "توصيل مريح حتى داخل الحرم.", ["مكيف"]),
+    R(10, 10, "UJ", "02:00 م", "01:10 م", 3, "كيا ريو 2021", "petrol", true, 4.94, 36, "رحلة مريحة وهادئة للطالبات.", ["واي فاي"])
+  ];
+  // Demo bookings (fees calculated with the real formula)
+  const seedBook = (rideId, email, pay, riderSent, driverConfirmed) => {
+    const ride = state.rides.find(r => r.id === rideId);
+    const q = quote(ride, U[email]);
+    if (q.fee < CLIQ_MIN_JOD) { pay = "cash"; riderSent = false; }
+    state.bookings.push({ id: uid(), rideId, riderEmail: email, fee: q.fee, detourKm: q.detour, pay, riderSent, driverConfirmed, createdAt: Date.now() + state.bookings.length });
+  };
+  seedBook(1, "rider2@demo.edu.jo", "cash", false, false);
+  seedBook(1, "rider1@demo.edu.jo", "cliq", true, true);
+  seedBook(2, "rider3@demo.edu.jo", "cliq", true, false);
+  seedBook(3, "rider4@demo.edu.jo", "cash", false, false);
+  seedBook(4, "rider5@demo.edu.jo", "cliq", false, false);
+  seedBook(10, "rider6@demo.edu.jo", "cash", false, false);
+  return state;
+}
+
+/* ===================== Accessors ===================== */
+function me() { return state.current ? state.users[state.current] || null : null; }
+function isAdmin() { const u = me(); return !!(u && u.isAdmin); }
+function profileComplete(u) { return !!(u && u.name && (u.sex === "m" || u.sex === "f") && typeof u.lat === "number"); }
+function driverOf(ride) { return state.users[ride.driverEmail] || { name: "؟", gov: "", area: "", lat: UNIS[ride.uni].lat, lng: UNIS[ride.uni].lng }; }
+function rideBookings(rideId) { return state.bookings.filter(b => b.rideId === rideId).sort((a, b) => a.createdAt - b.createdAt); }
+function seatsLeft(ride) { return Math.max(0, ride.capacity - rideBookings(ride.id).length); }
+function myBookingFor(rideId) { const u = me(); return u ? state.bookings.find(b => b.rideId === rideId && b.riderEmail === u.email) : null; }
+
+/* ===================== Route & pricing ===================== */
+function bestInsert(points, p) {
+  let best = { index: 0, added: Infinity };
+  for (let i = 0; i < points.length - 1; i++) {
+    const added = roadKm(points[i], p) + roadKm(p, points[i + 1]) - roadKm(points[i], points[i + 1]);
+    if (added < best.added) best = { index: i, added: Math.max(0, added) };
+  }
+  return best;
+}
+// Driver home -> pickups (cheapest-insertion in booking order) -> university
+function buildRoute(ride) {
+  const d = driverOf(ride);
+  const start = { lat: d.lat, lng: d.lng }, end = { lat: UNIS[ride.uni].lat, lng: UNIS[ride.uni].lng };
+  const seq = [];
+  rideBookings(ride.id).forEach(b => {
+    const u = state.users[b.riderEmail];
+    if (!u || typeof u.lat !== "number") return;
+    const pts = [start, ...seq.map(s => s.pt), end];
+    const ins = bestInsert(pts, { lat: u.lat, lng: u.lng });
+    seq.splice(ins.index, 0, { pt: { lat: u.lat, lng: u.lng }, booking: b, user: u });
+  });
+  const all = [start, ...seq.map(s => s.pt), end];
+  let km = 0;
+  for (let i = 0; i < all.length - 1; i++) km += roadKm(all[i], all[i + 1]);
+  return { start, end, seq, km };
+}
+function quote(ride, rider) {
+  const route = buildRoute(ride);
+  const c = costPerKm(ride.fuel);
+  const base = roadKm(route.start, route.end);
+  const ins = bestInsert([route.start, ...route.seq.map(s => s.pt), route.end], { lat: rider.lat, lng: rider.lng });
+  const baseShare = base * c / (ride.capacity + 1);
+  const detourCost = ins.added * c;
+  return { base, detour: ins.added, c, baseShare, detourCost, fee: round05(baseShare + detourCost) };
+}
+function baseShareOf(ride) {
+  const d = driverOf(ride);
+  const base = roadKm(d, UNIS[ride.uni]);
+  return { base, share: round05(base * costPerKm(ride.fuel) / (ride.capacity + 1)) };
+}
+
+/* ===================== UI basics ===================== */
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 3400);
+}
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+  if (id === "liveModal") stopLive();
+}
+function showTab(name) {
+  if (name === "admin" && !isAdmin()) name = "rides";
+  document.querySelectorAll(".tab-section").forEach(s => s.classList.toggle("active", s.id === "tab-" + name));
+  document.querySelectorAll("#tabsNav button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  if (name === "profile") renderProfile();
+  if (name === "admin") renderAdmin();
+}
+function fillAreaSelect(id, gov, selected) {
+  const sel = document.getElementById(id);
+  sel.innerHTML = (AREAS[gov] || []).map(a => `<option ${a[0] === selected ? "selected" : ""}>${esc(a[0])}</option>`).join("");
+}
+function initSelects() {
+  const govs = Object.keys(AREAS);
+  document.getElementById("filterGov").innerHTML += govs.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join("");
+  document.getElementById("pfGov").innerHTML = govs.map(g => `<option>${esc(g)}</option>`).join("");
+  const uniOpts = Object.entries(UNIS).map(([k, u]) => `<option value="${k}">${esc(u.name)}</option>`).join("");
+  document.getElementById("filterUni").innerHTML += uniOpts;
+  document.getElementById("newUni").innerHTML = uniOpts;
+}
+
+/* ===================== Header ===================== */
+function renderHeader() {
+  const u = me();
+  const st = document.getElementById("authStatus");
+  if (u) {
+    st.textContent = (u.isAdmin ? "مشرف • " : "موثّق • ") + u.email;
+    st.className = "";
+    document.getElementById("userName").textContent = u.name || "أكمل ملفك الشخصي";
+    document.getElementById("authBtn").textContent = "خروج";
+    document.getElementById("authBtn").onclick = logout;
+  } else {
+    st.textContent = "غير مسجّل";
+    st.className = "off";
+    document.getElementById("userName").textContent = "زائر";
+    document.getElementById("authBtn").textContent = "تسجيل الدخول";
+    document.getElementById("authBtn").onclick = openAuth;
+  }
+  document.getElementById("adminTabBtn").style.display = isAdmin() ? "" : "none";
+}
+
+/* ===================== Auth ===================== */
+function openAuth() {
+  document.getElementById("uniEmail").value = "";
+  openModal("authModal");
+  setTimeout(() => document.getElementById("uniEmail").focus(), 50);
+}
+function authContinue() {
+  const email = document.getElementById("uniEmail").value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.edu\.jo$/.test(email)) { showToast("يرجى إدخال بريد جامعي صحيح ينتهي بـ .edu.jo"); return; }
+  loginAs(email);
+}
+function loginAs(email) {
+  if (!state.users[email]) {
+    state.users[email] = { email, name: "", sex: "", gov: "", area: "", lat: null, lng: null, phone: "", cliq: "", emergency: "", isAdmin: ADMIN_EMAILS.includes(email) };
+  }
+  state.current = email;
+  save();
+  closeModal("authModal");
+  renderAll();
+  const u = me();
+  if (!profileComplete(u)) {
+    showTab("profile");
+    showToast("تم تسجيل الدخول! أكمل ملفك الشخصي (الاسم، الجنس، موقع البيت).");
+  } else {
+    showToast(`أهلاً ${firstName(u.name)}! تم تسجيل الدخول.`);
+  }
+}
+function logout() {
+  state.current = null;
+  save();
+  stopLive();
+  document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+  showTab("rides");
+  renderAll();
+  showToast("تم تسجيل الخروج.");
+}
+function requireProfile() {
+  const u = me();
+  if (!u) { showToast("سجّل الدخول ببريدك الجامعي أولاً."); openAuth(); return false; }
+  if (!profileComplete(u)) { showToast("أكمل ملفك الشخصي أولاً (الاسم، الجنس، موقع البيت)."); showTab("profile"); return false; }
+  return true;
+}
+
+/* ===================== Rides list ===================== */
+function canBook(ride) {
+  const u = me();
+  if (!u) return { ok: true, label: "احجز مقعدك" }; // will prompt login
+  if (ride.driverEmail === u.email) return { ok: false, label: "رحلتك" };
+  if (myBookingFor(ride.id)) return { ok: false, label: "✔ محجوز لك" };
+  if (seatsLeft(ride) === 0) return { ok: false, label: "مكتملة" };
+  if (ride.womenOnly && profileComplete(u) && u.sex !== "f") return { ok: false, label: "للطالبات فقط" };
+  return { ok: true, label: "احجز مقعدك" };
+}
+function canTrack(ride) {
+  const u = me();
+  if (!u) return false;
+  return u.isAdmin || ride.driverEmail === u.email || !!myBookingFor(ride.id);
+}
+function renderRides() {
+  const gov = document.getElementById("filterGov").value;
+  const uni = document.getElementById("filterUni").value;
+  const time = document.getElementById("filterTime").value;
+  const type = document.getElementById("filterType").value;
+  const q = document.getElementById("quickSearch").value.trim().toLowerCase();
+  const u = me();
+  const filtered = state.rides.filter(r => {
+    const d = driverOf(r);
+    return (gov === "all" || d.gov === gov) &&
+      (uni === "all" || r.uni === uni) &&
+      (time === "all" || r.time === time) &&
+      (type === "all" || (type === "ladies" && r.womenOnly) || (type === "top" && r.rating >= 4.8) || (type === "available" && seatsLeft(r) > 0)) &&
+      (!q || [d.gov, d.area, d.name, UNIS[r.uni].name, r.uni].some(s => String(s).toLowerCase().includes(q)));
+  });
+  document.getElementById("filteredCount").textContent = `${filtered.length} رحلة`;
+  const container = document.getElementById("ridesContainer");
+  if (!filtered.length) {
+    container.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">لا توجد رحلات مطابقة لخيارات البحث.</div>`;
+    return;
+  }
+  container.innerHTML = filtered.map(r => {
+    const d = driverOf(r);
+    const left = seatsLeft(r);
+    const mine = u && r.driverEmail === u.email;
+    const myB = myBookingFor(r.id);
+    const cb = canBook(r);
+    let price;
+    if (myB) price = `${jod(myB.fee)} <span>/ مساهمتك المؤكدة</span>`;
+    else if (u && profileComplete(u) && !mine) price = `${jod(quote(r, u).fee)} <span>/ مساهمتك</span>`;
+    else price = `من ${jod(baseShareOf(r).share)} <span>/ مقعد</span>`;
+    const tags = [FUEL_LABEL[r.fuel], ...(r.tags || []), r.cliq ? "CliQ" : "نقداً فقط"];
+    return `
+<article class="ride-card ${mine ? "mine" : ""}">
+  <div class="ride-route">${esc(d.gov)} (${esc(d.area)}) <span class="arrow">⬅</span> ${esc(UNIS[r.uni].name)}</div>
+  <div class="driver-row">
+    <div class="avatar">${esc(d.name.charAt(0))}</div>
+    <div class="driver-info">
+      <strong>${esc(d.name)} ${r.womenOnly ? '<span class="ladies-tag">طالبات فقط</span>' : ""} ${mine ? '<span class="mine-tag">رحلتك</span>' : ""}</strong>
+      <div class="driver-meta">
+        <span class="rating-star">★ ${Number(r.rating.toFixed(2))}</span>
+        <span>(${r.reviews} تقييم)</span>
+        <span class="verified-tag">✔ .edu.jo</span>
+      </div>
+    </div>
+  </div>
+  <div class="ride-details">
+    <div><small>المحاضرة</small><strong>${esc(r.time)}</strong></div>
+    <div><small>السيارة</small><strong>${esc(r.car)}</strong></div>
+    <div><small>الانطلاق</small><strong>${esc(r.depart)}</strong></div>
+  </div>
+  <div class="price-row">
+    <div class="price-badge">${price}</div>
+    <span class="seats-left ${left === 0 ? "full" : (left === 1 ? "low" : "")}">${left === 0 ? "مكتملة" : (left === 1 ? "مقعد واحد!" : `${left} مقاعد`)}</span>
+  </div>
+  ${r.quote ? `<div class="ride-quote">"${esc(r.quote)}"</div>` : ""}
+  <div class="amenities">${tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}<span class="chip">~${baseShareOf(r).base.toFixed(1)} كم</span></div>
+  <div class="card-actions">
+    <button class="btn btn-gold" ${cb.ok ? "" : "disabled"} onclick="openBooking(${r.id})">${cb.label}</button>
+    ${canTrack(r) ? `<button class="btn btn-live" onclick="openLiveTracking(${r.id})">📍 Live</button>` : `<button class="btn btn-outline" disabled title="التتبع متاح بعد الحجز">📍 Live</button>`}
+  </div>
+</article>`;
+  }).join("");
+}
+function resetFilters() {
+  ["filterGov", "filterUni", "filterTime", "filterType"].forEach(id => document.getElementById(id).value = "all");
+  document.getElementById("quickSearch").value = "";
+  renderRides();
+}
+function renderStats() {
+  document.getElementById("statRides").textContent = state.rides.length;
+  document.getElementById("statSeats").textContent = state.rides.reduce((s, r) => s + seatsLeft(r), 0);
+  document.getElementById("statBookings").textContent = state.bookings.length;
+  // Saving vs. each rider driving alone in a petrol car
+  let saving = 0;
+  state.bookings.forEach(b => {
+    const ride = state.rides.find(r => r.id === b.rideId), u = state.users[b.riderEmail];
+    if (!ride || !u || typeof u.lat !== "number") return;
+    saving += Math.max(0, roadKm(u, UNIS[ride.uni]) * costPerKm("petrol") - b.fee);
+  });
+  document.getElementById("statSavings").textContent = jod(saving);
+}
+function renderSidebar() {
+  const seen = new Set();
+  const top = [...state.rides].sort((a, b) => b.rating - a.rating).filter(r => !seen.has(r.driverEmail) && seen.add(r.driverEmail)).slice(0, 3);
+  document.getElementById("topDrivers").innerHTML = top.map(r => {
+    const d = driverOf(r);
+    return `<div class="top-driver"><div class="avatar">${esc(d.name.charAt(0))}</div><div><strong>${esc(d.name)} <span class="rating-star">${Number(r.rating.toFixed(2))} ★</span></strong><small>${r.reviews} تقييم • ${esc(d.gov)} ← ${esc(r.uni)}</small></div></div>`;
+  }).join("") || `<div class="empty-note">لا يوجد سائقون بعد.</div>`;
+}
+
+/* ===================== Booking ===================== */
+function openBooking(id) {
+  const ride = state.rides.find(r => r.id === id);
+  if (!ride || !requireProfile()) return;
+  const cb = canBook(ride);
+  if (!cb.ok) {
+    showToast(cb.label === "للطالبات فقط" ? "هذه الرحلة للطالبات فقط: السائقة وجميع الراكبات إناث." : cb.label);
+    return;
+  }
+  const u = me(), d = driverOf(ride), q = quote(ride, u);
+  bookingRideId = id;
+  document.getElementById("bookTitle").textContent = `${d.name} • ${d.area} ⬅ ${UNIS[ride.uni].name} • ${ride.time}`;
+  document.getElementById("bookBreakdown").innerHTML = `
+    <div><span>مسافة السائق من بيته للجامعة</span><span>${q.base.toFixed(1)} كم</span></div>
+    <div><span>تكلفة التشغيل (${FUEL_LABEL[ride.fuel]})</span><span>${q.c.toFixed(3)} د.أ/كم</span></div>
+    <div><span>حصتك من المسافة الأساسية (÷ ${ride.capacity + 1})</span><span>${q.baseShare.toFixed(3)} د.أ</span></div>
+    <div><span>تحويلة لاصطحابك من ${esc(u.area)}</span><span>+${q.detour.toFixed(1)} كم = ${q.detourCost.toFixed(3)} د.أ</span></div>
+    <div class="total"><span>مساهمتك</span><span>${jod(q.fee)}</span></div>`;
+  const cliqRadio = document.querySelector('input[name="payMethod"][value="cliq"]');
+  cliqRadio.disabled = !ride.cliq || q.fee < CLIQ_MIN_JOD;
+  document.querySelector('input[name="payMethod"][value="cash"]').checked = true;
+  updatePayBox();
+  openModal("bookModal");
+}
+function updatePayBox() {
+  const ride = state.rides.find(r => r.id === bookingRideId);
+  if (!ride) return;
+  const pay = document.querySelector('input[name="payMethod"]:checked').value;
+  const q = quote(ride, me());
+  const box = document.getElementById("payBox");
+  if (pay === "cliq") {
+    box.innerHTML = `<div class="cliq-box">
+      حوّل <strong>${jod(q.fee)}</strong> عبر تطبيق البنك (CliQ) إلى:
+      <div class="alias"><strong>${esc(ride.cliq)}</strong><button class="btn btn-outline btn-sm" onclick="copyText('${esc(ride.cliq)}')">نسخ</button></div>
+      اسم المستفيد: ${esc(driverOf(ride).name)}. بعد التحويل اضغط "حوّلت المبلغ" من صفحة ملفي ← حجوزاتي.
+    </div>`;
+  } else {
+    const why = !ride.cliq ? "هذا السائق يقبل الدفع النقدي فقط. "
+      : q.fee < CLIQ_MIN_JOD ? `المبالغ الأقل من ${CLIQ_MIN_JOD} دينار تُدفع نقداً فقط، لأن بعض البنوك لا تدعم تحويل CliQ تحت دينار. ` : "";
+    box.innerHTML = `<div class="loc-status">${why}ادفع ${jod(q.fee)} نقداً للسائق عند الركوب.</div>`;
+  }
+}
+function confirmBooking() {
+  const ride = state.rides.find(r => r.id === bookingRideId);
+  if (!ride || !requireProfile()) return;
+  const cb = canBook(ride);
+  if (!cb.ok) { showToast(cb.label); closeModal("bookModal"); return; }
+  const pay = document.querySelector('input[name="payMethod"]:checked').value;
+  const q = quote(ride, me());
+  if (pay === "cliq" && !ride.cliq) { showToast("هذا السائق لا يقبل CliQ."); return; }
+  if (pay === "cliq" && q.fee < CLIQ_MIN_JOD) { showToast(`المبالغ الأقل من ${CLIQ_MIN_JOD} دينار تُدفع نقداً فقط.`); return; }
+  state.bookings.push({ id: uid(), rideId: ride.id, riderEmail: me().email, fee: q.fee, detourKm: q.detour, pay, riderSent: false, driverConfirmed: false, createdAt: Date.now() });
+  save();
+  closeModal("bookModal");
+  renderAll();
+  showToast(`تم حجز مقعدك مع ${driverOf(ride).name}! جاري فتح التتبع المباشر...`);
+  setTimeout(() => openLiveTracking(ride.id), 700);
+}
+function cancelBooking(id) {
+  const b = state.bookings.find(x => x.id === id);
+  if (!b) return;
+  const u = me();
+  if (!u || (!u.isAdmin && b.riderEmail !== u.email)) return;
+  if (!confirm("إلغاء هذا الحجز؟")) return;
+  state.bookings = state.bookings.filter(x => x.id !== id);
+  save();
+  renderAll();
+  showToast("تم إلغاء الحجز.");
+}
+function markSent(id) {
+  const b = state.bookings.find(x => x.id === id);
+  if (!b || !me() || b.riderEmail !== me().email) return;
+  b.riderSent = true;
+  save(); renderAll();
+  showToast("تم إبلاغ السائق بأنك حوّلت المبلغ.");
+}
+function confirmPaid(id) {
+  const b = state.bookings.find(x => x.id === id);
+  if (!b) return;
+  const ride = state.rides.find(r => r.id === b.rideId);
+  const u = me();
+  if (!ride || !u || (!u.isAdmin && ride.driverEmail !== u.email)) return;
+  b.driverConfirmed = true;
+  save(); renderAll();
+  showToast("تم تأكيد استلام المبلغ.");
+}
+function payStatus(b) {
+  if (b.driverConfirmed) return `<span class="status ok">✔ تم الدفع</span>`;
+  if (b.pay === "cliq") return b.riderSent ? `<span class="status info">حُوّل • بانتظار تأكيد السائق</span>` : `<span class="status wait">CliQ • بانتظار التحويل</span>`;
+  return `<span class="status wait">نقداً عند الركوب</span>`;
+}
+
+/* ===================== Add ride ===================== */
+function openAddRide() {
+  if (!requireProfile()) return;
+  const u = me();
+  document.getElementById("addFrom").textContent = `${u.gov} — ${u.area}`;
+  document.getElementById("newCliq").value = u.cliq || "";
+  document.getElementById("newCar").value = "";
+  document.getElementById("newQuote").value = "";
+  const w = document.getElementById("newWomen");
+  w.checked = false;
+  w.disabled = u.sex !== "f";
+  document.getElementById("newWomenLabel").textContent = u.sex === "f" ? "رحلة طالبات فقط (لن يتمكن الطلاب الذكور من الحجز)" : "رحلة طالبات فقط — متاحة للسائقات فقط";
+  updateAddPreview();
+  openModal("addRideModal");
+}
+function updateAddPreview() {
+  const u = me();
+  if (!u || typeof u.lat !== "number") return;
+  const uni = UNIS[document.getElementById("newUni").value];
+  const seats = parseInt(document.getElementById("newSeats").value, 10);
+  const fuel = document.getElementById("newFuel").value;
+  const km = roadKm(u, uni), c = costPerKm(fuel), total = km * c;
+  document.getElementById("addPreview").innerHTML = `
+    <div><span>المسافة التقريبية إلى ${esc(uni.name)}</span><span>${km.toFixed(1)} كم</span></div>
+    <div><span>تكلفة الرحلة الفعلية</span><span>${total.toFixed(2)} د.أ</span></div>
+    <div><span>حصة كل راكب الأساسية (÷ ${seats + 1})</span><span>${jod(round05(total / (seats + 1)))}</span></div>
+    <div><span>+ تكلفة التحويلة لكل راكب</span><span>حسب موقع بيته</span></div>`;
+}
+function addRide() {
+  if (!requireProfile()) return;
+  const u = me();
+  const depart24 = document.getElementById("newDepart").value || "07:30";
+  const [hh, mm] = depart24.split(":").map(Number);
+  const depart = `${String(((hh + 11) % 12) + 1).padStart(2, "0")}:${String(mm).padStart(2, "0")} ${hh < 12 ? "ص" : "م"}`;
+  const womenOnly = u.sex === "f" && document.getElementById("newWomen").checked;
+  const ride = {
+    id: uid(),
+    driverEmail: u.email,
+    uni: document.getElementById("newUni").value,
+    time: document.getElementById("newTime").value,
+    depart,
+    capacity: parseInt(document.getElementById("newSeats").value, 10),
+    car: document.getElementById("newCar").value.trim() || "سيارة",
+    fuel: document.getElementById("newFuel").value,
+    womenOnly,
+    rating: 5.0,
+    reviews: 0,
+    quote: document.getElementById("newQuote").value.trim(),
+    tags: ["Live"],
+    cliq: document.getElementById("newCliq").value.trim()
+  };
+  if (ride.cliq && !u.cliq) { u.cliq = ride.cliq; }
+  state.rides.unshift(ride);
+  save();
+  closeModal("addRideModal");
+  renderAll();
+  showToast("تم نشر رحلتك بنجاح!");
+}
+function deleteRide(id) {
+  const ride = state.rides.find(r => r.id === id);
+  const u = me();
+  if (!ride || !u || (!u.isAdmin && ride.driverEmail !== u.email)) return;
+  const n = rideBookings(id).length;
+  if (!confirm(n ? `حذف الرحلة وإلغاء ${n} حجز؟` : "حذف هذه الرحلة؟")) return;
+  state.rides = state.rides.filter(r => r.id !== id);
+  state.bookings = state.bookings.filter(b => b.rideId !== id);
+  save(); renderAll();
+  showToast("تم حذف الرحلة.");
+}
+
+/* ===================== Profile ===================== */
+function renderProfile() {
+  const u = me();
+  document.getElementById("profileLoggedOut").style.display = u ? "none" : "";
+  document.getElementById("profileLoggedIn").style.display = u ? "" : "none";
+  if (!u) return;
+  document.getElementById("profileEmailLabel").textContent = u.email;
+  document.getElementById("pfName").value = u.name || "";
+  document.querySelectorAll('input[name="pfSex"]').forEach(r => r.checked = r.value === u.sex);
+  const gov = u.gov || "عمّان";
+  document.getElementById("pfGov").value = gov;
+  fillAreaSelect("pfArea", gov, u.area);
+  document.getElementById("pfPhone").value = u.phone || "";
+  document.getElementById("pfEmergency").value = u.emergency || "";
+  document.getElementById("pfCliq").value = u.cliq || "";
+  gpsTemp = u.area === "موقعي (GPS)" ? { lat: u.lat, lng: u.lng } : null;
+  updateLocStatus();
+  renderMyLists();
+}
+function onProfileAreaChange() { gpsTemp = null; updateLocStatus(); }
+function updateLocStatus() {
+  const el = document.getElementById("pfLocStatus");
+  const gov = document.getElementById("pfGov").value, area = document.getElementById("pfArea").value;
+  const p = gpsTemp || areaPoint(gov, area);
+  if (p) {
+    el.className = "loc-status ok";
+    el.textContent = gpsTemp ? `📍 تم تحديد موقعك عبر GPS (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)})` : `📍 موقع البيت: ${gov} — ${area} (مركز الحي تقريباً)`;
+  } else {
+    el.className = "loc-status";
+    el.textContent = "لم يُحدَّد موقع البيت بعد.";
+  }
+}
+function useGps() {
+  if (!navigator.geolocation) { showToast("المتصفح لا يدعم تحديد الموقع. اختر منطقتك من القائمة."); return; }
+  showToast("جاري تحديد موقعك...");
+  navigator.geolocation.getCurrentPosition(pos => {
+    gpsTemp = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    // pick nearest governorate for filtering
+    let best = null;
+    Object.entries(AREAS).forEach(([g, list]) => list.forEach(a => {
+      const d = haversineKm(gpsTemp, { lat: a[1], lng: a[2] });
+      if (!best || d < best.d) best = { g, d };
+    }));
+    if (best) { document.getElementById("pfGov").value = best.g; fillAreaSelect("pfArea", best.g); }
+    updateLocStatus();
+    showToast("تم تحديد موقعك. اضغط حفظ.");
+  }, () => showToast("تعذّر الوصول للموقع. اختر منطقتك من القائمة."), { enableHighAccuracy: true, timeout: 10000 });
+}
+function saveProfile() {
+  const u = me();
+  if (!u) return;
+  const name = document.getElementById("pfName").value.trim();
+  const sexEl = document.querySelector('input[name="pfSex"]:checked');
+  const gov = document.getElementById("pfGov").value, area = document.getElementById("pfArea").value;
+  const p = gpsTemp || areaPoint(gov, area);
+  if (!name) { showToast("يرجى كتابة الاسم."); return; }
+  if (!sexEl) { showToast("يرجى اختيار الجنس."); return; }
+  if (!p) { showToast("يرجى تحديد موقع البيت."); return; }
+  const phone = document.getElementById("pfPhone").value.trim(), emergency = document.getElementById("pfEmergency").value.trim();
+  const phoneOk = s => !s || /^\+?[0-9\s-]{8,14}$/.test(s);
+  if (!phoneOk(phone) || !phoneOk(emergency)) { showToast("رقم الهاتف غير صالح."); return; }
+  if (sexEl.value === "m" && u.sex === "f" && state.rides.some(r => r.driverEmail === u.email && r.womenOnly)) {
+    showToast("لديك رحلات طالبات فقط. احذفها قبل تغيير الجنس."); return;
+  }
+  Object.assign(u, { name, sex: sexEl.value, gov, area: gpsTemp ? "موقعي (GPS)" : area, lat: p.lat, lng: p.lng, phone, emergency, cliq: document.getElementById("pfCliq").value.trim() });
+  save();
+  renderAll();
+  showToast("تم حفظ ملفك الشخصي ✔");
+}
+function renderMyLists() {
+  const u = me();
+  if (!u) return;
+  // My bookings
+  const mine = state.bookings.filter(b => b.riderEmail === u.email);
+  document.getElementById("myBookings").innerHTML = mine.length ? mine.map(b => {
+    const ride = state.rides.find(r => r.id === b.rideId);
+    if (!ride) return "";
+    const d = driverOf(ride);
+    return `<div class="list-item">
+      <div class="li-head"><strong>${esc(d.area)} ⬅ ${esc(UNIS[ride.uni].name)}</strong>${payStatus(b)}</div>
+      <div class="li-meta">السائق: ${esc(d.name)} • ${esc(ride.car)} • انطلاق ${esc(ride.depart)} • محاضرة ${esc(ride.time)}</div>
+      <div class="li-meta">مساهمتك: <strong style="color:var(--gold)">${jod(b.fee)}</strong> • ${b.pay === "cliq" ? `CliQ إلى <span dir="ltr">${esc(ride.cliq)}</span>` : "نقداً"}</div>
+      <div class="li-actions">
+        <button class="btn btn-live btn-sm" onclick="openLiveTracking(${ride.id})">📍 Live</button>
+        ${b.pay === "cliq" && !b.riderSent && !b.driverConfirmed ? `<button class="btn btn-gold btn-sm" onclick="markSent(${b.id})">حوّلت المبلغ</button>` : ""}
+        <button class="btn btn-danger btn-sm" onclick="cancelBooking(${b.id})">إلغاء الحجز</button>
+      </div>
+    </div>`;
+  }).join("") : `<div class="empty-note">لا توجد حجوزات بعد. <a href="#" style="color:var(--gold)" onclick="showTab('rides'); return false;">تصفّح الرحلات</a></div>`;
+  // My rides as driver
+  const rides = state.rides.filter(r => r.driverEmail === u.email);
+  document.getElementById("myRides").innerHTML = rides.length ? rides.map(r => renderDriverRide(r)).join("") : `<div class="empty-note">لم تنشر أي رحلة بعد.</div>`;
+}
+function renderDriverRide(r) {
+  const route = buildRoute(r);
+  const bks = rideBookings(r.id);
+  const collected = bks.reduce((s, b) => s + b.fee, 0);
+  const tripCost = route.km * costPerKm(r.fuel);
+  return `<div class="list-item">
+    <div class="li-head"><strong>⬅ ${esc(UNIS[r.uni].name)} • ${esc(r.time)}</strong>${r.womenOnly ? '<span class="ladies-tag">طالبات فقط</span>' : ""}</div>
+    <div class="li-meta">${esc(r.car)} • انطلاق ${esc(r.depart)} • ${bks.length}/${r.capacity} ركاب • المسار ${route.km.toFixed(1)} كم</div>
+    <div class="li-meta">تكلفة الرحلة ≈ ${jod(tripCost)} • مجموع مساهمات الركاب ${jod(collected)}</div>
+    ${route.seq.map((s, i) => `<div class="rider-row"><span>${i + 1}. ${esc(s.user.name)} — ${esc(s.user.area)} (${jod(s.booking.fee)}، ${s.booking.pay === "cliq" ? "CliQ" : "نقداً"})</span><span>${payStatus(s.booking)} ${!s.booking.driverConfirmed ? `<button class="btn btn-outline btn-sm" onclick="confirmPaid(${s.booking.id})">استلمت المبلغ</button>` : ""}</span></div>`).join("")}
+    <div class="li-actions">
+      <button class="btn btn-live btn-sm" onclick="openLiveTracking(${r.id})">📍 Live</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteRide(${r.id})">حذف الرحلة</button>
+    </div>
+  </div>`;
+}
+
+/* ===================== Live tracking ===================== */
+function openLiveTracking(id) {
+  const ride = state.rides.find(r => r.id === id);
+  if (!ride) return;
+  if (!canTrack(ride)) { showToast("التتبع المباشر متاح فقط بعد حجز مقعد في هذه الرحلة."); return; }
+  liveRideId = id;
+  const d = driverOf(ride);
+  document.getElementById("liveRouteTitle").textContent = `${d.gov} (${d.area}) ⬅ ${UNIS[ride.uni].name}`;
+  document.getElementById("liveDriverName").textContent = d.name;
+  document.getElementById("liveAvatar").textContent = d.name.charAt(0);
+  document.getElementById("liveRating").textContent = `★ ${Number(ride.rating.toFixed(2))}`;
+  document.getElementById("liveCar").textContent = ride.car;
+  // seats
+  const u = me();
+  const bks = rideBookings(id);
+  let seats = `<div class="seat-box ${ride.driverEmail === u.email ? "active-seat" : ""}"><strong>السائق</strong><span>${esc(firstName(d.name))}${ride.driverEmail === u.email ? " (أنت)" : ""}</span></div>`;
+  for (let i = 0; i < ride.capacity; i++) {
+    const b = bks[i];
+    if (b) {
+      const ru = state.users[b.riderEmail];
+      const you = b.riderEmail === u.email;
+      seats += `<div class="seat-box ${you ? "active-seat" : ""}"><strong>مقعد ${i + 2}</strong><span>${you ? "أنت (محجوز)" : esc(firstName(ru && ru.name))}</span></div>`;
+    } else seats += `<div class="seat-box empty-seat"><strong>مقعد ${i + 2}</strong><span>فارغ</span></div>`;
+  }
+  document.getElementById("liveSeats").innerHTML = seats;
+  document.getElementById("sosSmsBtn").disabled = !(u && u.emergency);
+  openModal("liveModal");
+  startLiveAnimation(ride);
+}
+function startLiveAnimation(ride) {
+  stopLive();
+  const route = buildRoute(ride);
+  const geo = [route.start, ...route.seq.map(s => s.pt), route.end];
+  // project lat/lng into the 400x230 SVG
+  const W = 400, H = 230, P = 34;
+  const lat0 = geo.reduce((s, p) => s + p.lat, 0) / geo.length;
+  const kx = Math.cos(lat0 * Math.PI / 180);
+  const xs = geo.map(p => p.lng * kx), ys = geo.map(p => p.lat);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+  const spanX = Math.max(maxX - minX, 1e-4), spanY = Math.max(maxY - minY, 1e-4);
+  const scale = Math.min((W - 2 * P) / spanX, (H - 2 * P) / spanY);
+  const offX = (W - spanX * scale) / 2, offY = (H - spanY * scale) / 2;
+  const pts = geo.map((p, i) => ({ x: offX + (xs[i] - minX) * scale, y: offY + (maxY - p.lat) * scale })); // north up, east right
+  const path = document.getElementById("liveRoutePath");
+  path.setAttribute("d", "M " + pts.map(p => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" L "));
+  // pins
+  const u = me();
+  let pins = `<circle cx="${pts[0].x}" cy="${pts[0].y}" r="6" fill="#94a3b8" /><text x="${pts[0].x}" y="${pts[0].y + 18}" fill="#94a3b8" font-size="9" text-anchor="middle">بيت السائق</text>`;
+  route.seq.forEach((s, i) => {
+    const p = pts[i + 1], you = u && s.booking.riderEmail === u.email;
+    const col = you ? "#4ade80" : "#38bdf8";
+    pins += `<circle cx="${p.x}" cy="${p.y}" r="9" fill="${col}" fill-opacity="0.25" /><circle cx="${p.x}" cy="${p.y}" r="5" fill="${col}" />
+      <text x="${p.x}" y="${p.y + 19}" fill="#cbd5e1" font-size="9" text-anchor="middle">${you ? "موقعك" : esc(firstName(s.user.name))}</text>`;
+  });
+  const e = pts[pts.length - 1];
+  pins += `<circle cx="${e.x}" cy="${e.y}" r="10" fill="#f5b301" /><text x="${e.x}" y="${e.y - 15}" fill="#f5b301" font-size="11" font-weight="bold" text-anchor="middle">${esc(ride.uni)}</text>`;
+  document.getElementById("livePins").innerHTML = pins;
+  // cumulative fractions for each stop (straight segments)
+  const seg = [0];
+  for (let i = 1; i < pts.length; i++) seg.push(seg[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+  const totalSvg = seg[seg.length - 1] || 1;
+  const fracs = seg.map(s => s / totalSvg);
+  const myIdx = u ? route.seq.findIndex(s => s.booking.riderEmail === u.email) : -1;
+  const myFrac = myIdx >= 0 ? fracs[myIdx + 1] : null;
+  const totalLen = path.getTotalLength();
+  const marker = document.getElementById("driverMarker");
+  let progress = 0;
+  const tick = () => {
+    progress += 0.012;
+    if (progress > 1) progress = 0;
+    const pt = path.getPointAtLength(progress * totalLen);
+    marker.setAttribute("transform", `translate(${pt.x}, ${pt.y})`);
+    let remainingKm;
+    let status;
+    if (myFrac !== null && progress < myFrac) {
+      remainingKm = route.km * (myFrac - progress);
+      status = myFrac - progress < 0.04 ? "السائق وصل إلى موقعك! 🚗" : "السائق يقترب من نقطة التقائك...";
+    } else {
+      remainingKm = route.km * (1 - progress);
+      const nextIdx = fracs.findIndex((f, i) => i > 0 && f > progress);
+      const next = nextIdx > 0 && nextIdx <= route.seq.length ? route.seq[nextIdx - 1] : null;
+      status = next ? `في الطريق لاصطحاب ${firstName(next.user.name)}...` : "في الطريق مباشرة نحو بوابة الجامعة...";
+    }
+    const eta = Math.max(1, Math.round(remainingKm / AVG_SPEED_KMH * 60));
+    document.getElementById("liveEta").textContent = `${eta} دقيقة`;
+    document.getElementById("liveDist").textContent = `${Math.max(0.1, remainingKm).toFixed(1)} كم`;
+    document.getElementById("liveSpeed").textContent = `${35 + Math.floor(Math.random() * 20)} كم/س`;
+    document.getElementById("liveStatusText").textContent = status;
+  };
+  tick();
+  liveInterval = setInterval(tick, 260);
+}
+function stopLive() { if (liveInterval) { clearInterval(liveInterval); liveInterval = null; } }
+function closeLiveModal() { closeModal("liveModal"); }
+function tripDetailsText() {
+  const ride = state.rides.find(r => r.id === liveRideId);
+  if (!ride) return "";
+  const d = driverOf(ride), u = me();
+  const t = new Date().toLocaleTimeString("ar-JO", { hour: "2-digit", minute: "2-digit" });
+  return `أنا (${u ? u.name : ""}) في رحلة Campus Pool:\nالسائق: ${d.name}\nالسيارة: ${ride.car}\nمن: ${d.gov} - ${d.area}\nإلى: ${UNIS[ride.uni].name}\nوقت الانطلاق: ${ride.depart}\nأُرسلت الساعة ${t}`;
+}
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast("تم النسخ ✔"), () => showToast("تعذّر النسخ، انسخ يدوياً."));
+  } else showToast("تعذّر النسخ، انسخ يدوياً.");
+}
+function shareTrip() {
+  const text = tripDetailsText();
+  if (navigator.share) navigator.share({ title: "رحلتي على Campus Pool", text }).catch(() => {});
+  else copyText(text);
+}
+function copyTripDetails() { copyText(tripDetailsText()); }
+function openSos() { openModal("sosModal"); }
+function sosSms() {
+  const u = me();
+  if (!u || !u.emergency) { showToast("أضف رقم طوارئ في ملفك الشخصي أولاً."); return; }
+  window.location.href = `sms:${encodeURIComponent(u.emergency)}?body=${encodeURIComponent("🚨 طوارئ\n" + tripDetailsText())}`;
+}
+function phoneToIntl(p) {
+  const digits = String(p || "").replace(/\D/g, "");
+  if (digits.startsWith("962")) return digits;
+  if (digits.startsWith("0")) return "962" + digits.slice(1);
+  return digits;
+}
+function callDriver() {
+  const ride = state.rides.find(r => r.id === liveRideId);
+  const d = ride && driverOf(ride);
+  if (!d || !d.phone) { showToast("لا يوجد رقم هاتف مسجّل لهذا السائق (حساب تجريبي)."); return; }
+  window.location.href = `tel:${d.phone}`;
+}
+function chatDriver() {
+  const ride = state.rides.find(r => r.id === liveRideId);
+  const d = ride && driverOf(ride);
+  if (!d || !d.phone) { showToast("لا يوجد رقم هاتف مسجّل لهذا السائق (حساب تجريبي)."); return; }
+  window.open(`https://wa.me/${phoneToIntl(d.phone)}`, "_blank", "noopener");
+}
+
+/* ===================== Admin ===================== */
+function renderAdmin() {
+  if (!isAdmin()) return;
+  const s = state.settings;
+  document.getElementById("setFuel").value = s.fuelPrice;
+  document.getElementById("setWear").value = s.wearPerKm;
+  document.getElementById("setPetrol").value = s.petrolL100;
+  document.getElementById("setHybrid").value = s.hybridL100;
+  document.getElementById("setEv").value = s.evKwh100;
+  document.getElementById("setKwh").value = s.kwhPrice;
+  document.getElementById("setRoad").value = s.roadFactor;
+  const cur = state.current;
+  document.getElementById("adminUsers").innerHTML = `<tr><th>الاسم</th><th>البريد</th><th>الجنس</th><th>المنطقة</th><th></th></tr>` +
+    Object.values(state.users).map(u => `<tr>
+      <td>${esc(u.name || "—")} ${u.isAdmin ? '<span class="admin-badge">مشرف</span>' : ""}</td>
+      <td dir="ltr" style="text-align:left">${esc(u.email)}</td>
+      <td>${u.sex === "f" ? "أنثى" : u.sex === "m" ? "ذكر" : "—"}</td>
+      <td>${esc(u.area || "—")}</td>
+      <td>${u.email === cur ? '<span class="status ok">الحالي</span>' : `<button class="btn btn-outline btn-sm" onclick="switchUser('${esc(u.email)}')">دخول بهذا الحساب</button>`}</td>
+    </tr>`).join("");
+  document.getElementById("adminBookings").innerHTML = state.bookings.length ? `<tr><th>الراكب</th><th>الرحلة</th><th>المساهمة</th><th>الدفع</th><th>الحالة</th><th></th></tr>` +
+    state.bookings.map(b => {
+      const r = state.rides.find(x => x.id === b.rideId), ru = state.users[b.riderEmail];
+      if (!r) return "";
+      return `<tr><td>${esc(ru ? ru.name : b.riderEmail)}</td><td>${esc(driverOf(r).name)} ⬅ ${esc(r.uni)}</td><td>${jod(b.fee)}</td><td>${b.pay === "cliq" ? "CliQ" : "نقداً"}</td><td>${payStatus(b)}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="cancelBooking(${b.id})">إلغاء</button></td></tr>`;
+    }).join("") : `<tr><td class="empty-note">لا توجد حجوزات.</td></tr>`;
+  document.getElementById("adminRides").innerHTML = `<tr><th>السائق</th><th>من</th><th>إلى</th><th>المحاضرة</th><th>الركاب</th><th>المسار</th><th></th></tr>` +
+    state.rides.map(r => {
+      const d = driverOf(r);
+      return `<tr><td>${esc(d.name)} ${r.womenOnly ? '<span class="ladies-tag">طالبات</span>' : ""}</td><td>${esc(d.area)}</td><td>${esc(r.uni)}</td><td>${esc(r.time)}</td><td>${rideBookings(r.id).length}/${r.capacity}</td><td>${buildRoute(r).km.toFixed(1)} كم</td>
+        <td><button class="btn btn-live btn-sm" onclick="openLiveTracking(${r.id})">Live</button> <button class="btn btn-danger btn-sm" onclick="deleteRide(${r.id})">حذف</button></td></tr>`;
+    }).join("");
+}
+function switchUser(email) {
+  if (!isAdmin() || !state.users[email]) return;
+  // Keep admin access: remember who switched, so they can come back via the auth box
+  state.current = email;
+  save();
+  renderAll();
+  showTab(state.users[email].isAdmin ? "admin" : "rides");
+  showToast(`أنت الآن تستخدم حساب ${state.users[email].name || email}. للرجوع: خروج ثم ادخل بحساب المشرف.`);
+}
+function saveSettings() {
+  if (!isAdmin()) return;
+  const v = id => parseFloat(document.getElementById(id).value);
+  const next = { fuelPrice: v("setFuel"), wearPerKm: v("setWear"), petrolL100: v("setPetrol"), hybridL100: v("setHybrid"), evKwh100: v("setEv"), kwhPrice: v("setKwh"), roadFactor: v("setRoad") };
+  if (Object.values(next).some(x => isNaN(x) || x < 0) || next.roadFactor < 1) { showToast("قيم غير صالحة."); return; }
+  state.settings = next;
+  save(); renderAll();
+  showToast("تم حفظ إعدادات التسعير.");
+}
+function resetDemo() {
+  if (!isAdmin()) return;
+  if (!confirm("سيتم حذف كل الحسابات والرحلات والحجوزات الجديدة وإرجاع البيانات التجريبية. متابعة؟")) return;
+  const cur = state.current;
+  state = buildSeed();
+  state.current = state.users[cur] ? cur : null;
+  save(); renderAll(); showTab(state.current ? "admin" : "rides");
+  showToast("تمت إعادة ضبط البيانات التجريبية.");
+}
+
+/* ===================== Calculator ===================== */
+function calcSavings() {
+  const days = parseFloat(document.getElementById("calcDays").value) || 0;
+  const solo = parseFloat(document.getElementById("calcSolo").value) || 0;
+  const pool = parseFloat(document.getElementById("calcPool").value) || 0;
+  const monthly = Math.max(0, solo - pool) * days * 4;
+  document.getElementById("monthlySavings").textContent = jod(monthly);
+  document.getElementById("yearlySavings").textContent = `≈ ${(monthly * 9).toFixed(0)} د.أ خلال سنة دراسية`;
+}
+
+/* ===================== Boot ===================== */
+function renderAll() {
+  renderHeader();
+  renderStats();
+  renderRides();
+  renderSidebar();
+  if (document.getElementById("tab-profile").classList.contains("active")) renderProfile();
+  if (document.getElementById("tab-admin").classList.contains("active")) {
+    if (isAdmin()) renderAdmin(); else showTab("rides");
+  }
+}
+document.querySelectorAll(".modal-backdrop").forEach(m => m.addEventListener("click", e => { if (e.target === m) closeModal(m.id); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id)); });
+load();
+initSelects();
+renderAll();
+calcSavings();
 </script>
 </body>
 </html>
-has context menu
