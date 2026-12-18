@@ -180,6 +180,13 @@
    .breakdown div span:first-child { color: var(--text-muted); }
    .breakdown .total { border-top: 1px solid var(--border); margin-top: 0.35rem; padding-top: 0.45rem; font-weight: 800; color: var(--gold); font-size: 0.95rem; }
    .breakdown .total span:first-child { color: var(--gold); }
+   .points-hero { display: flex; align-items: center; gap: 0.9rem; background: linear-gradient(135deg, rgba(245,179,1,0.16), rgba(245,179,1,0.04)); border: 1px solid var(--border-gold); border-radius: 12px; padding: 0.85rem; margin-bottom: 0.75rem; }
+   .points-hero .big { font-size: 2.1rem; font-weight: 900; color: var(--gold); line-height: 1; }
+   .points-hero small { display: block; color: #cbd5e1; font-size: 0.75rem; }
+   .points-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.75rem; }
+   .points-rules div { background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px; padding: 0.5rem; text-align: center; font-size: 0.75rem; color: #cbd5e1; }
+   .points-rules strong { display: block; color: var(--gold); font-size: 1rem; }
+   .free-tag { background: rgba(34, 197, 94, 0.16); color: #4ade80; padding: 0.1rem 0.45rem; border-radius: 6px; font-size: 0.68rem; font-weight: 700; }
    .pay-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.75rem; }
    .cliq-box { background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 11px; padding: 0.75rem; font-size: 0.8rem; margin-bottom: 0.5rem; }
    .cliq-box .alias { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; background: var(--bg-dark); border-radius: 8px; padding: 0.45rem 0.6rem; margin: 0.4rem 0; }
@@ -290,6 +297,7 @@
         <option value="top">مميز (4.8+ ★)</option>
         <option value="available">فيها مقاعد متاحة</option>
         <option value="near">أستطيع حجزها (قريبة مني)</option>
+        <option value="free">رحلات مجانية 🎁</option>
       </select>
     </div>
     <button class="btn btn-gold" style="height:40px;" onclick="resetFilters()">عرض الكل</button>
@@ -309,6 +317,7 @@
           <li>المسافة من بيت السائق إلى الجامعة × تكلفة التشغيل لكل كم، مقسومة على (عدد المقاعد + السائق).</li>
           <li>+ تكلفة <strong>التحويلة</strong>: الكيلومترات الإضافية التي يقطعها السائق ليمرّ عليك.</li>
           <li>إذا كانت التحويلة لاصطحابك أكثر من <strong><span id="maxDetourText">7</span> كم</strong> لا يمكنك حجز الرحلة، لأن موقعك بعيد عن مسار السائق.</li>
+          <li>السائق يحصل على <strong>نقطة</strong> عن كل رحلة بمساهمة، و<strong>3 نقاط</strong> عن كل رحلة مجانية، والنقاط قابلة للاستبدال بنقاط خدمة مجتمع.</li>
           <li>مجموع ما يدفعه الركاب <strong>لا يتجاوز أبداً</strong> تكلفة الرحلة الفعلية، فالسائق لا يربح.</li>
           <li>الدفع نقداً للسائق أو تحويل CliQ إلى الاسم المستعار الخاص به (CliQ للمبالغ من 1 دينار فأكثر).</li>
         </ul>
@@ -330,8 +339,8 @@
       <h3 style="color:var(--gold); margin-bottom:0.75rem;">📊 حاسبة التوفير الشهري</h3>
       <div class="calc-inputs">
         <div class="field"><label for="calcDays">أيام الدوام / أسبوع</label><input type="number" id="calcDays" min="1" max="6" value="4" oninput="calcSavings()" /></div>
-        <div class="field"><label for="calcSolo">تكلفة وحدك (د.أ/يوم)</label><input type="number" id="calcSolo" min="0" max="25" step="0.5" value="4.0" oninput="calcSavings()" /></div>
-        <div class="field"><label for="calcPool">في Campus Pool (د.أ/يوم)</label><input type="number" id="calcPool" min="0" max="15" step="0.05" value="1.25" oninput="calcSavings()" /></div>
+        <div class="field"><label for="calcSolo">تكلفتك وحدك، مثلاً تكسي (د.أ/يوم)</label><input type="number" id="calcSolo" min="0" max="25" step="0.5" value="4.0" oninput="calcSavings()" /></div>
+        <div class="field"><label for="calcPool">في Campus Pool (د.أ/يوم)</label><input type="number" id="calcPool" min="0" max="15" step="0.05" value="0.50" oninput="calcSavings()" /></div>
       </div>
       <small class="hint" style="color:var(--text-muted); font-size:0.72rem;">على أساس 4 أسابيع بالشهر و9 أشهر بالسنة الدراسية.</small>
     </div>
@@ -363,6 +372,11 @@
           </div>
           <span class="hint">يُستخدم لرحلات "طالبات فقط": السائقة وجميع الراكبات إناث.</span>
         </div>
+        <div class="field">
+          <label for="pfUni">جامعتك</label>
+          <select id="pfUni"><option value="">— اختر جامعتك —</option></select>
+          <span class="hint">تستطيع حجز ونشر الرحلات المتجهة إلى جامعتك فقط.</span>
+        </div>
         <div class="form-grid">
           <div class="field"><label for="pfGov">المحافظة</label><select id="pfGov" onchange="fillAreaSelect('pfArea', this.value); onProfileAreaChange()"></select></div>
           <div class="field"><label for="pfArea">المنطقة / الحي</label><select id="pfArea" onchange="onProfileAreaChange()"></select></div>
@@ -370,14 +384,27 @@
         <button class="btn btn-outline" type="button" onclick="useGps()">📍 استخدم موقعي الحالي (GPS)</button>
         <div class="loc-status" id="pfLocStatus">لم يُحدَّد موقع البيت بعد.</div>
         <div class="form-grid">
-          <div class="field"><label for="pfPhone">رقم الهاتف</label><input type="tel" id="pfPhone" maxlength="14" placeholder="07XXXXXXXX" dir="ltr" /></div>
-          <div class="field"><label for="pfEmergency">رقم طوارئ (أهل/صديق)</label><input type="tel" id="pfEmergency" maxlength="14" placeholder="07XXXXXXXX" dir="ltr" /></div>
+          <div class="field"><label for="pfPhone">رقم الهاتف</label><input type="tel" id="pfPhone" maxlength="16" placeholder="07XXXXXXXX" dir="ltr" /></div>
+          <div class="field"><label for="pfEmergency">رقم طوارئ (أهل/صديق)</label><input type="tel" id="pfEmergency" maxlength="16" placeholder="07XXXXXXXX" dir="ltr" /></div>
         </div>
         <div class="field"><label for="pfCliq">اسم CliQ المستعار أو رقم الهاتف (للسائقين)</label><input type="text" id="pfCliq" maxlength="30" placeholder="مثال: ZAIDALI أو 07XXXXXXXX" dir="ltr" /><span class="hint">يظهر للركاب الذين يختارون الدفع عبر CliQ.</span></div>
         <button class="btn btn-gold" onclick="saveProfile()">💾 حفظ الملف الشخصي</button>
       </div>
     </div>
     <div style="display:flex; flex-direction:column; gap:1.25rem;">
+      <div class="panel">
+        <h4>⭐ نقاطي</h4>
+        <div class="points-hero">
+          <div class="big" id="myPoints">0</div>
+          <div><strong>نقطة</strong><small>يمكن استبدال نقاطك بـ <strong>نقاط خدمة مجتمع</strong> لدى جامعتك. نسبة الاستبدال وطريقة اعتمادها تحددها الجامعة.</small></div>
+        </div>
+        <div class="points-rules">
+          <div><strong>+1</strong>رحلة بمساهمة الركاب</div>
+          <div><strong>+3</strong>رحلة مجانية للركاب</div>
+        </div>
+        <small style="display:block; color:var(--text-muted); font-size:0.72rem; margin-bottom:0.6rem;">تُضاف النقاط عندما يضغط السائق "تمت الرحلة" وفيها راكب واحد على الأقل.</small>
+        <div id="pointsLog"></div>
+      </div>
       <div class="panel">
         <h4>🎟️ حجوزاتي</h4>
         <div id="myBookings"></div>
@@ -522,7 +549,7 @@
   <p>تنطلق الرحلة من موقع بيتك المسجّل في ملفك: <strong id="addFrom">-</strong></p>
   <div class="form-stack">
     <div class="modal-grid">
-      <div class="field"><label for="newUni">الجامعة</label><select id="newUni" onchange="updateAddPreview()"></select></div>
+      <div class="field"><label for="newUni">الجامعة</label><select id="newUni" disabled></select><span class="hint">جامعتك من ملفك الشخصي</span></div>
       <div class="field">
         <label for="newTime">موعد المحاضرة</label>
         <select id="newTime"><option>08:00 ص</option><option>09:30 ص</option><option>11:00 ص</option><option>12:30 م</option><option>02:00 م</option></select>
@@ -542,7 +569,15 @@
         <select id="newFuel" onchange="updateAddPreview()"><option value="petrol">بنزين</option><option value="hybrid">هايبرد</option><option value="ev">كهربائي</option></select>
       </div>
     </div>
-    <div class="field"><label for="newCliq">اسم CliQ المستعار أو الرقم</label><input type="text" id="newCliq" maxlength="30" dir="ltr" placeholder="اتركه فارغاً لقبول الدفع النقدي فقط" /></div>
+    <div class="field">
+      <label>نوع الرحلة</label>
+      <div class="pay-options" style="margin-bottom:0;">
+        <label class="opt-card"><input type="radio" name="newMode" value="paid" checked onchange="onModeChange()" /> 💵 بمساهمة الركاب (+1 نقطة)</label>
+        <label class="opt-card"><input type="radio" name="newMode" value="free" onchange="onModeChange()" /> 🎁 مجانية (+3 نقاط)</label>
+      </div>
+      <span class="hint">النقاط قابلة للاستبدال بنقاط خدمة مجتمع لدى الجامعة.</span>
+    </div>
+    <div class="field" id="newCliqField"><label for="newCliq">اسم CliQ المستعار أو الرقم</label><input type="text" id="newCliq" maxlength="30" dir="ltr" placeholder="اتركه فارغاً لقبول الدفع النقدي فقط" /></div>
     <div class="field"><label for="newQuote">ملاحظة للركاب (اختياري)</label><input type="text" id="newQuote" maxlength="70" placeholder="مثال: أوقف عند البوابة الرئيسية" /></div>
     <label class="check-row"><input type="checkbox" id="newWomen" /> <span id="newWomenLabel">رحلة طالبات فقط</span></label>
     <div class="breakdown" id="addPreview"></div>
@@ -560,15 +595,29 @@
   <h3>تأكيد الحجز</h3>
   <p id="bookTitle">-</p>
   <div class="breakdown" id="bookBreakdown"></div>
+  <div id="payChoice">
   <div class="field" style="margin-bottom:0.4rem;"><label>طريقة الدفع</label></div>
   <div class="pay-options">
     <label class="opt-card"><input type="radio" name="payMethod" value="cash" checked onchange="updatePayBox()" /> 💵 نقداً للسائق</label>
     <label class="opt-card" id="payCliqOpt"><input type="radio" name="payMethod" value="cliq" onchange="updatePayBox()" /> 📲 CliQ</label>
   </div>
+  </div>
   <div id="payBox"></div>
   <div class="modal-footer">
     <button class="btn btn-gold" style="flex:1;" onclick="confirmBooking()">تأكيد الحجز</button>
     <button class="btn btn-outline" onclick="closeModal('bookModal')">إلغاء</button>
+  </div>
+</div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-backdrop" id="confirmModal" style="z-index:250;">
+<div class="modal" style="max-width:400px;">
+  <h3 id="confirmTitle">تأكيد</h3>
+  <p id="confirmMsg" style="color:#cbd5e1;"></p>
+  <div class="modal-footer">
+    <button class="btn btn-gold" style="flex:1;" id="confirmYesBtn" onclick="confirmYes()">تأكيد</button>
+    <button class="btn btn-outline" onclick="closeModal('confirmModal')">تراجع</button>
   </div>
 </div>
 </div>
@@ -602,8 +651,9 @@ const AREAS = {
 };
 const FUEL_LABEL = { petrol: "بنزين", hybrid: "هايبرد", ev: "كهربائي" };
 const ADMIN_EMAILS = ["admin@campuspool.edu.jo", "admin2@campuspool.edu.jo"];
-const STORE_KEY = "campuspool_v4";
+const STORE_KEY = "campuspool_v6";
 const AVG_SPEED_KMH = 40;
+const POINTS_PAID = 1, POINTS_FREE = 3;
 const CLIQ_MIN_JOD = 1; // many banks don't allow CliQ transfers under 1 JOD
 const DEFAULT_SETTINGS = { fuelPrice: 0.81, petrolL100: 7.5, hybridL100: 4.5, evKwh100: 15, kwhPrice: 0.15, wearPerKm: 0.02, roadFactor: 1.3, maxDetourKm: 7 };
 
@@ -612,7 +662,26 @@ function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 function jod(n) { return `${(Math.round(n * 100) / 100).toFixed(2)} د.أ`; }
-function round05(n) { return Math.max(0.05, Math.round(n * 20) / 20); }
+// Round DOWN to the nearest 0.05 JOD (5 qirsh) so riders never pay more than the real cost
+function floor05(n) { return Math.max(0, Math.floor(n * 20 + 1e-9) / 20); }
+function seatsText(n) { return n === 0 ? "مكتملة" : n === 1 ? "مقعد واحد!" : n === 2 ? "مقعدان" : `${n} مقاعد`; }
+function ridersText(n) { return n === 1 ? "راكب واحد" : n === 2 ? "راكبان" : `${n} ركاب`; }
+function pointsText(n) { return n === 1 ? "نقطة واحدة" : n === 2 ? "نقطتان" : `${n} نقاط`; }
+function ratingHtml(r) { return r.reviews > 0 ? `<span class="rating-star">★ ${Number(r.rating.toFixed(2))}</span><span>(${r.reviews} تقييم)</span>` : `<span class="rating-star">سائق جديد</span>`; }
+// "08:00 ص" -> minutes since midnight
+function lectureMinutes(t) {
+  const m = /^(\d{1,2}):(\d{2})\s*(ص|م)$/.exec(String(t).trim());
+  if (!m) return null;
+  let h = parseInt(m[1], 10) % 12;
+  if (m[3] === "م") h += 12;
+  return h * 60 + parseInt(m[2], 10);
+}
+const EMAIL_UNI = { "asu.edu.jo": "ASU", "ju.edu.jo": "UJ", "just.edu.jo": "JUST", "hu.edu.jo": "HU", "bau.edu.jo": "BAU", "gju.edu.jo": "GJU", "mutah.edu.jo": "MU", "aabu.edu.jo": "AABU" };
+function guessUni(email) {
+  const dom = String(email).split("@")[1] || "";
+  const hit = Object.keys(EMAIL_UNI).find(k => dom === k || dom.endsWith("." + k));
+  return hit ? EMAIL_UNI[hit] : "";
+}
 function areaPoint(gov, area) {
   const a = (AREAS[gov] || []).find(x => x[0] === area);
   return a ? { lat: a[1], lng: a[2] } : null;
@@ -640,6 +709,7 @@ let liveInterval = null;
 let liveRideId = null;
 let bookingRideId = null;
 let gpsTemp = null;
+let profileRenderedFor = null;
 
 function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable: keep in memory */ } }
 function load() {
@@ -653,7 +723,7 @@ function load() {
 
 function mkUser(email, name, sex, gov, area, extra = {}) {
   const p = areaPoint(gov, area);
-  return { email, name, sex, gov, area, lat: p.lat, lng: p.lng, phone: "", cliq: "", emergency: "", isAdmin: false, ...extra };
+  return { email, name, sex, gov, area, lat: p.lat, lng: p.lng, phone: "", cliq: "", emergency: "", uni: "", isAdmin: false, points: 0, pointsLog: [], ...extra };
 }
 
 function buildSeed() {
@@ -661,8 +731,8 @@ function buildSeed() {
   const U = state.users;
   const add = u => { U[u.email] = u; };
   // Admin test accounts
-  add(mkUser("admin@campuspool.edu.jo", "مشرف تجريبي", "m", "عمّان", "الجبيهة", { isAdmin: true, cliq: "DEMO-ADMIN1" }));
-  add(mkUser("admin2@campuspool.edu.jo", "مشرفة تجريبية", "f", "عمّان", "خلدا", { isAdmin: true, cliq: "DEMO-ADMIN2" }));
+  add(mkUser("admin@campuspool.edu.jo", "مشرف تجريبي", "m", "عمّان", "الجبيهة", { isAdmin: true, uni: "UJ", cliq: "DEMO-ADMIN1" }));
+  add(mkUser("admin2@campuspool.edu.jo", "مشرفة تجريبية", "f", "عمّان", "خلدا", { isAdmin: true, uni: "UJ", cliq: "DEMO-ADMIN2" }));
   // Demo drivers
   const drivers = [
     ["driver1@demo.edu.jo", "أحمد الخطيب", "m", "عمّان", "صويلح"],
@@ -711,19 +781,19 @@ function buildSeed() {
   drivers.forEach(([e, n, s, g, a], i) => add(mkUser(e, n, s, g, a, { cliq: i % 3 === 2 ? "" : `DEMO-DRIVER${i + 1}` })));
   // Demo riders
   [
-    ["rider1@demo.edu.jo", "رولا حداد", "f", "عمّان", "الجبيهة"],
-    ["rider2@demo.edu.jo", "فراس عوض", "m", "عمّان", "أبو نصير"],
-    ["rider3@demo.edu.jo", "دانة سمارة", "f", "عمّان", "خلدا"],
-    ["rider4@demo.edu.jo", "بشار قطيشات", "m", "الزرقاء", "الزرقاء الجديدة"],
-    ["rider5@demo.edu.jo", "مرح العتوم", "f", "إربد", "وسط إربد"],
-    ["rider6@demo.edu.jo", "تالا نصّار", "f", "مادبا", "وسط مادبا"],
-    ["rider7@demo.edu.jo", "ليث الجمل", "m", "عمّان", "شفا بدران"],
-    ["rider8@demo.edu.jo", "هبة الرواشدة", "f", "الزرقاء", "وسط الزرقاء"],
-    ["rider9@demo.edu.jo", "عمر الصمادي", "m", "إربد", "إيدون"],
-    ["rider10@demo.edu.jo", "نور الهدى الزعبي", "f", "عمّان", "تلاع العلي"],
-    ["rider11@demo.edu.jo", "كرم المحيسن", "m", "الكرك", "مؤتة"],
-    ["rider12@demo.edu.jo", "جود العساف", "f", "السلط", "وسط السلط"]
-  ].forEach(([e, n, s, g, a]) => add(mkUser(e, n, s, g, a)));
+    ["rider1@demo.edu.jo", "رولا حداد", "f", "عمّان", "الجبيهة", "ASU"],
+    ["rider2@demo.edu.jo", "فراس عوض", "m", "عمّان", "أبو نصير", "ASU"],
+    ["rider3@demo.edu.jo", "دانة سمارة", "f", "عمّان", "خلدا", "ASU"],
+    ["rider4@demo.edu.jo", "بشار قطيشات", "m", "الزرقاء", "الزرقاء الجديدة", "HU"],
+    ["rider5@demo.edu.jo", "مرح العتوم", "f", "إربد", "وسط إربد", "JUST"],
+    ["rider6@demo.edu.jo", "تالا نصّار", "f", "مادبا", "وسط مادبا", "UJ"],
+    ["rider7@demo.edu.jo", "ليث الجمل", "m", "عمّان", "شفا بدران", "ASU"],
+    ["rider8@demo.edu.jo", "هبة الرواشدة", "f", "الزرقاء", "وسط الزرقاء", "HU"],
+    ["rider9@demo.edu.jo", "عمر الصمادي", "m", "إربد", "إيدون", "JUST"],
+    ["rider10@demo.edu.jo", "نور الهدى الزعبي", "f", "عمّان", "تلاع العلي", "UJ"],
+    ["rider11@demo.edu.jo", "كرم المحيسن", "m", "الكرك", "مؤتة", "MU"],
+    ["rider12@demo.edu.jo", "جود العساف", "f", "السلط", "وسط السلط", "BAU"]
+  ].forEach(([e, n, s, g, a, uni]) => add(mkUser(e, n, s, g, a, { uni })));
 
   const R = (id, d, uni, time, depart, capacity, car, fuel, womenOnly, rating, reviews, quote, tags) =>
     ({ id, driverEmail: `driver${d}@demo.edu.jo`, uni, time, depart, capacity, car, fuel, womenOnly, rating, reviews, quote, tags, cliq: U[`driver${d}@demo.edu.jo`].cliq });
@@ -771,24 +841,27 @@ function buildSeed() {
     R(41, 41, "UJ", "08:00 ص", "07:10 ص", 3, "هيونداي إلنترا 2021", "petrol", true, 4.93, 25, "من مادبا للطالبات.", ["واي فاي"]),
     R(42, 42, "ASU", "09:30 ص", "08:35 ص", 3, "BYD سيل 2024", "ev", false, 4.88, 13, "سيارة كهربائية حديثة.", ["شاحن سريع"])
   ];
+  // Some drivers offer free rides (3 points each)
+  state.rides.forEach(r => { r.free = [9, 22, 32, 36, 38].includes(r.id); r.completed = false; if (r.free) r.cliq = ""; U[r.driverEmail].uni = r.uni; });
   // Demo bookings (fees calculated with the real formula)
   const seedBook = (rideId, email, pay, riderSent, driverConfirmed) => {
     const ride = state.rides.find(r => r.id === rideId);
     const q = quote(ride, U[email]);
     if (q.detour > state.settings.maxDetourKm) { console.warn("seed booking skipped (too far)", rideId, email); return; }
-    if (q.fee < CLIQ_MIN_JOD) { pay = "cash"; riderSent = false; }
+    if (U[email].uni !== ride.uni) { console.warn("seed booking skipped (other university)", rideId, email); return; }
+    if (ride.free) { pay = "free"; riderSent = false; driverConfirmed = false; }
+    else if (q.fee === 0) { pay = "none"; riderSent = false; driverConfirmed = false; }
+    else if (q.fee < CLIQ_MIN_JOD) { pay = "cash"; riderSent = false; }
     state.bookings.push({ id: uid(), rideId, riderEmail: email, fee: q.fee, detourKm: q.detour, pay, riderSent, driverConfirmed, createdAt: Date.now() + state.bookings.length });
   };
   seedBook(1, "rider2@demo.edu.jo", "cash", false, false);
   seedBook(1, "rider1@demo.edu.jo", "cliq", true, true);
   seedBook(2, "rider3@demo.edu.jo", "cliq", true, false);
   seedBook(3, "rider4@demo.edu.jo", "cash", false, false);
-  seedBook(4, "rider5@demo.edu.jo", "cliq", false, false);
   seedBook(10, "rider6@demo.edu.jo", "cash", false, false);
   seedBook(22, "rider7@demo.edu.jo", "cash", false, false);
   seedBook(16, "rider8@demo.edu.jo", "cash", false, true);
   seedBook(11, "rider9@demo.edu.jo", "cash", false, false);
-  seedBook(15, "rider9@demo.edu.jo", "cliq", true, false);
   seedBook(21, "rider10@demo.edu.jo", "cash", false, false);
   seedBook(35, "rider11@demo.edu.jo", "cash", false, false);
   seedBook(32, "rider12@demo.edu.jo", "cash", false, false);
@@ -799,10 +872,19 @@ function buildSeed() {
 /* ===================== Accessors ===================== */
 function me() { return state.current ? state.users[state.current] || null : null; }
 function isAdmin() { const u = me(); return !!(u && u.isAdmin); }
-function profileComplete(u) { return !!(u && u.name && (u.sex === "m" || u.sex === "f") && typeof u.lat === "number"); }
+function profileComplete(u) { return !!(u && u.name && (u.sex === "m" || u.sex === "f") && typeof u.lat === "number" && UNIS[u.uni]); }
 function driverOf(ride) { return state.users[ride.driverEmail] || { name: "؟", gov: "", area: "", lat: UNIS[ride.uni].lat, lng: UNIS[ride.uni].lng }; }
+function activeRides() { return state.rides.filter(r => !r.completed); }
 function rideBookings(rideId) { return state.bookings.filter(b => b.rideId === rideId).sort((a, b) => a.createdAt - b.createdAt); }
 function seatsLeft(ride) { return Math.max(0, ride.capacity - rideBookings(ride.id).length); }
+function isRideActive(rideId) { const r = state.rides.find(x => x.id === rideId); return !!r && !r.completed; }
+// Every trip goes from home to campus, so a person can only have ONE active trip at a time
+// (as the driver of a ride or as a rider in one) until it is completed or cancelled.
+function activeTripOf(email, exceptRideId) {
+  return activeRides().find(r => r.id !== exceptRideId &&
+    (r.driverEmail === email || state.bookings.some(b => b.rideId === r.id && b.riderEmail === email))) || null;
+}
+const ONE_TRIP_MSG = "لديك رحلة نشطة بالفعل (كسائق أو راكب). يمكنك الذهاب للجامعة برحلة واحدة فقط — أتمّها أو ألغِها أولاً من صفحة ملفي.";
 function myBookingFor(rideId) { const u = me(); return u ? state.bookings.find(b => b.rideId === rideId && b.riderEmail === u.email) : null; }
 
 /* ===================== Route & pricing ===================== */
@@ -838,12 +920,12 @@ function quote(ride, rider) {
   const ins = bestInsert([route.start, ...route.seq.map(s => s.pt), route.end], { lat: rider.lat, lng: rider.lng });
   const baseShare = base * c / (ride.capacity + 1);
   const detourCost = ins.added * c;
-  return { base, detour: ins.added, c, baseShare, detourCost, fee: round05(baseShare + detourCost) };
+  return { base, detour: ins.added, c, baseShare, detourCost, fee: ride.free ? 0 : floor05(baseShare + detourCost) };
 }
 function baseShareOf(ride) {
   const d = driverOf(ride);
   const base = roadKm(d, UNIS[ride.uni]);
-  return { base, share: round05(base * costPerKm(ride.fuel) / (ride.capacity + 1)) };
+  return { base, share: ride.free ? 0 : floor05(base * costPerKm(ride.fuel) / (ride.capacity + 1)) };
 }
 
 /* ===================== UI basics ===================== */
@@ -855,6 +937,19 @@ function showToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove("show"), 3400);
 }
+let confirmCb = null;
+function askConfirm(msg, onYes, yesLabel) {
+  document.getElementById("confirmMsg").textContent = msg;
+  document.getElementById("confirmYesBtn").textContent = yesLabel || "تأكيد";
+  confirmCb = onYes;
+  openModal("confirmModal");
+}
+function confirmYes() {
+  const cb = confirmCb;
+  confirmCb = null;
+  closeModal("confirmModal");
+  if (cb) cb();
+}
 function openModal(id) { document.getElementById(id).classList.add("open"); }
 function closeModal(id) {
   document.getElementById(id).classList.remove("open");
@@ -865,7 +960,7 @@ function showTab(name) {
   document.querySelectorAll(".tab-section").forEach(s => s.classList.toggle("active", s.id === "tab-" + name));
   document.querySelectorAll("#tabsNav button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
   if (name === "profile") renderProfile();
-  if (name === "admin") renderAdmin();
+  if (name === "admin") { fillSettingsForm(); renderAdmin(); }
 }
 function fillAreaSelect(id, gov, selected) {
   const sel = document.getElementById(id);
@@ -878,6 +973,7 @@ function initSelects() {
   const uniOpts = Object.entries(UNIS).map(([k, u]) => `<option value="${k}">${esc(u.name)}</option>`).join("");
   document.getElementById("filterUni").innerHTML += uniOpts;
   document.getElementById("newUni").innerHTML = uniOpts;
+  document.getElementById("pfUni").innerHTML += uniOpts;
 }
 
 /* ===================== Header ===================== */
@@ -908,12 +1004,12 @@ function openAuth() {
 }
 function authContinue() {
   const email = document.getElementById("uniEmail").value.trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.edu\.jo$/.test(email)) { showToast("يرجى إدخال بريد جامعي صحيح ينتهي بـ .edu.jo"); return; }
+  if (!/^[a-z0-9._%+-]+@([a-z0-9-]+\.)+edu\.jo$/.test(email)) { showToast("يرجى إدخال بريد جامعي صحيح ينتهي بـ .edu.jo"); return; }
   loginAs(email);
 }
 function loginAs(email) {
   if (!state.users[email]) {
-    state.users[email] = { email, name: "", sex: "", gov: "", area: "", lat: null, lng: null, phone: "", cliq: "", emergency: "", isAdmin: ADMIN_EMAILS.includes(email) };
+    state.users[email] = { email, name: "", sex: "", gov: "", area: "", lat: null, lng: null, phone: "", cliq: "", emergency: "", uni: "", isAdmin: ADMIN_EMAILS.includes(email), points: 0, pointsLog: [] };
   }
   state.current = email;
   save();
@@ -929,6 +1025,7 @@ function loginAs(email) {
 }
 function logout() {
   state.current = null;
+  profileRenderedFor = null;
   save();
   stopLive();
   document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
@@ -946,11 +1043,14 @@ function requireProfile() {
 /* ===================== Rides list ===================== */
 function canBook(ride) {
   const u = me();
+  if (ride.completed) return { ok: false, label: "انتهت الرحلة" };
   if (!u) return { ok: true, label: "احجز مقعدك" }; // will prompt login
   if (ride.driverEmail === u.email) return { ok: false, label: "رحلتك" };
   if (myBookingFor(ride.id)) return { ok: false, label: "✔ محجوز لك" };
   if (seatsLeft(ride) === 0) return { ok: false, label: "مكتملة" };
   if (ride.womenOnly && profileComplete(u) && u.sex !== "f") return { ok: false, label: "للطالبات فقط" };
+  if (profileComplete(u) && ride.uni !== u.uni) return { ok: false, otherUni: true, label: "ليست جامعتك" };
+  if (activeTripOf(u.email, ride.id)) return { ok: false, clash: true, label: "لديك رحلة نشطة" };
   if (profileComplete(u)) {
     const detour = quote(ride, u).detour;
     if (detour > state.settings.maxDetourKm) return { ok: false, far: true, detour, label: "بعيد عن موقعك" };
@@ -960,6 +1060,7 @@ function canBook(ride) {
 function canTrack(ride) {
   const u = me();
   if (!u) return false;
+  if (ride.completed) return false;
   return u.isAdmin || ride.driverEmail === u.email || !!myBookingFor(ride.id);
 }
 function renderRides() {
@@ -969,12 +1070,12 @@ function renderRides() {
   const type = document.getElementById("filterType").value;
   const q = document.getElementById("quickSearch").value.trim().toLowerCase();
   const u = me();
-  const filtered = state.rides.filter(r => {
+  const filtered = activeRides().filter(r => {
     const d = driverOf(r);
     return (gov === "all" || d.gov === gov) &&
       (uni === "all" || r.uni === uni) &&
       (time === "all" || r.time === time) &&
-      (type === "all" || (type === "ladies" && r.womenOnly) || (type === "top" && r.rating >= 4.8) || (type === "available" && seatsLeft(r) > 0) || (type === "near" && !!u && profileComplete(u) && canBook(r).ok)) &&
+      (type === "all" || (type === "ladies" && r.womenOnly) || (type === "top" && r.reviews > 0 && r.rating >= 4.8) || (type === "available" && seatsLeft(r) > 0) || (type === "near" && !!u && profileComplete(u) && canBook(r).ok) || (type === "free" && r.free)) &&
       (!q || [d.gov, d.area, d.name, UNIS[r.uni].name, r.uni].some(s => String(s).toLowerCase().includes(q)));
   });
   // With a complete profile: rides you can book first, then the smallest detour first
@@ -985,7 +1086,8 @@ function renderRides() {
   document.getElementById("filteredCount").textContent = `${filtered.length} رحلة`;
   const container = document.getElementById("ridesContainer");
   if (!filtered.length) {
-    container.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">لا توجد رحلات مطابقة لخيارات البحث.</div>`;
+    const msg = type === "near" && !(u && profileComplete(u)) ? "سجّل الدخول وأكمل ملفك الشخصي لعرض الرحلات التي تستطيع حجزها." : "لا توجد رحلات مطابقة لخيارات البحث.";
+    container.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">${msg}</div>`;
     return;
   }
   container.innerHTML = filtered.map(r => {
@@ -995,20 +1097,20 @@ function renderRides() {
     const myB = myBookingFor(r.id);
     const cb = canBook(r);
     let price;
-    if (myB) price = `${jod(myB.fee)} <span>/ مساهمتك المؤكدة</span>`;
-    else if (u && profileComplete(u) && !mine) price = `${jod(quote(r, u).fee)} <span>/ مساهمتك</span>`;
-    else price = `من ${jod(baseShareOf(r).share)} <span>/ مقعد</span>`;
-    const tags = [FUEL_LABEL[r.fuel], ...(r.tags || []), r.cliq ? "CliQ" : "نقداً فقط"];
+    if (r.free) price = `مجانية 🎁 <span>/ مقعد</span>`;
+    else if (myB) price = myB.fee > 0 ? `${jod(myB.fee)} <span>/ مساهمتك المؤكدة</span>` : `بدون مقابل <span>/ تكلفة ضئيلة</span>`;
+    else if (u && profileComplete(u) && !mine) { const f = quote(r, u).fee; price = f > 0 ? `${jod(f)} <span>/ مساهمتك</span>` : `بدون مقابل <span>/ تكلفة ضئيلة</span>`; }
+    else { const sh = baseShareOf(r).share; price = sh > 0 ? `من ${jod(sh)} <span>/ مقعد</span>` : `تكلفة ضئيلة <span>/ حسب موقعك</span>`; }
+    const tags = [FUEL_LABEL[r.fuel], ...(r.tags || []), r.free ? "بدون دفع" : (r.cliq ? "CliQ" : "نقداً فقط")];
     return `
 <article class="ride-card ${mine ? "mine" : ""}">
   <div class="ride-route">${esc(d.gov)} (${esc(d.area)}) <span class="arrow">⬅</span> ${esc(UNIS[r.uni].name)}</div>
   <div class="driver-row">
     <div class="avatar">${esc(d.name.charAt(0))}</div>
     <div class="driver-info">
-      <strong>${esc(d.name)} ${r.womenOnly ? '<span class="ladies-tag">طالبات فقط</span>' : ""} ${mine ? '<span class="mine-tag">رحلتك</span>' : ""}</strong>
+      <strong>${esc(d.name)} ${r.womenOnly ? '<span class="ladies-tag">طالبات فقط</span>' : ""} ${r.free ? '<span class="free-tag">مجانية</span>' : ""} ${mine ? '<span class="mine-tag">رحلتك</span>' : ""}</strong>
       <div class="driver-meta">
-        <span class="rating-star">★ ${Number(r.rating.toFixed(2))}</span>
-        <span>(${r.reviews} تقييم)</span>
+        ${ratingHtml(r)}
         <span class="verified-tag">✔ .edu.jo</span>
       </div>
     </div>
@@ -1020,10 +1122,10 @@ function renderRides() {
   </div>
   <div class="price-row">
     <div class="price-badge">${price}</div>
-    <span class="seats-left ${left === 0 ? "full" : (left === 1 ? "low" : "")}">${left === 0 ? "مكتملة" : (left === 1 ? "مقعد واحد!" : `${left} مقاعد`)}</span>
+    <span class="seats-left ${left === 0 ? "full" : (left === 1 ? "low" : "")}">${seatsText(left)}</span>
   </div>
   ${r.quote ? `<div class="ride-quote">"${esc(r.quote)}"</div>` : ""}
-  <div class="amenities">${tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}<span class="chip">~${baseShareOf(r).base.toFixed(1)} كم</span>${u && profileComplete(u) && !mine && !myB ? `<span class="chip" style="${cb.far ? "color:#f87171" : ""}">تحويلة لك +${quote(r, u).detour.toFixed(1)} كم</span>` : ""}</div>
+  <div class="amenities">${tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}<span class="chip">~${baseShareOf(r).base.toFixed(1)} كم</span>${u && profileComplete(u) && !mine && !myB && r.uni === u.uni ? `<span class="chip" style="${cb.far ? "color:#f87171" : ""}">تحويلة لك +${quote(r, u).detour.toFixed(1)} كم</span>` : ""}</div>
   <div class="card-actions">
     <button class="btn btn-gold" ${cb.ok ? "" : "disabled"} onclick="openBooking(${r.id})">${cb.label}</button>
     ${canTrack(r) ? `<button class="btn btn-live" onclick="openLiveTracking(${r.id})">📍 Live</button>` : `<button class="btn btn-outline" disabled title="التتبع متاح بعد الحجز">📍 Live</button>`}
@@ -1037,12 +1139,13 @@ function resetFilters() {
   renderRides();
 }
 function renderStats() {
-  document.getElementById("statRides").textContent = state.rides.length;
-  document.getElementById("statSeats").textContent = state.rides.reduce((s, r) => s + seatsLeft(r), 0);
-  document.getElementById("statBookings").textContent = state.bookings.length;
+  document.getElementById("statRides").textContent = activeRides().length;
+  document.getElementById("statSeats").textContent = activeRides().reduce((s, r) => s + seatsLeft(r), 0);
+  const activeBookings = state.bookings.filter(b => isRideActive(b.rideId));
+  document.getElementById("statBookings").textContent = activeBookings.length;
   // Saving vs. each rider driving alone in a petrol car
   let saving = 0;
-  state.bookings.forEach(b => {
+  activeBookings.forEach(b => {
     const ride = state.rides.find(r => r.id === b.rideId), u = state.users[b.riderEmail];
     if (!ride || !u || typeof u.lat !== "number") return;
     saving += Math.max(0, roadKm(u, UNIS[ride.uni]) * costPerKm("petrol") - b.fee);
@@ -1052,7 +1155,7 @@ function renderStats() {
 function renderSidebar() {
   document.getElementById("maxDetourText").textContent = state.settings.maxDetourKm;
   const seen = new Set();
-  const top = [...state.rides].sort((a, b) => b.rating - a.rating).filter(r => !seen.has(r.driverEmail) && seen.add(r.driverEmail)).slice(0, 3);
+  const top = activeRides().filter(r => r.reviews > 0).sort((a, b) => b.rating - a.rating).filter(r => !seen.has(r.driverEmail) && seen.add(r.driverEmail)).slice(0, 3);
   document.getElementById("topDrivers").innerHTML = top.map(r => {
     const d = driverOf(r);
     return `<div class="top-driver"><div class="avatar">${esc(d.name.charAt(0))}</div><div><strong>${esc(d.name)} <span class="rating-star">${Number(r.rating.toFixed(2))} ★</span></strong><small>${r.reviews} تقييم • ${esc(d.gov)} ← ${esc(r.uni)}</small></div></div>`;
@@ -1066,6 +1169,8 @@ function openBooking(id) {
   const cb = canBook(ride);
   if (!cb.ok) {
     showToast(cb.far ? `موقعك بعيد عن مسار هذا السائق: يحتاج تحويلة ${cb.detour.toFixed(1)} كم والحد الأقصى ${state.settings.maxDetourKm} كم.`
+      : cb.otherUni ? `هذه الرحلة متجهة إلى ${UNIS[ride.uni].name}، وجامعتك في ملفك هي ${UNIS[me().uni].name}.`
+      : cb.clash ? ONE_TRIP_MSG
       : cb.label === "للطالبات فقط" ? "هذه الرحلة للطالبات فقط: السائقة وجميع الراكبات إناث." : cb.label);
     return;
   }
@@ -1078,7 +1183,15 @@ function openBooking(id) {
     <div><span>حصتك من المسافة الأساسية (÷ ${ride.capacity + 1})</span><span>${q.baseShare.toFixed(3)} د.أ</span></div>
     <div><span>تحويلة لاصطحابك من ${esc(u.area)}</span><span>+${q.detour.toFixed(1)} كم = ${q.detourCost.toFixed(3)} د.أ</span></div>
     <div><span>الحد الأقصى المسموح للتحويلة</span><span>${state.settings.maxDetourKm} كم</span></div>
-    <div class="total"><span>مساهمتك</span><span>${jod(q.fee)}</span></div>`;
+    <div class="total"><span>مساهمتك</span><span>${q.fee > 0 ? jod(q.fee) : "بدون مقابل"}</span></div>`;
+  if (ride.free) {
+    document.getElementById("bookBreakdown").innerHTML = `
+      <div><span>مسافة السائق من بيته للجامعة</span><span>${q.base.toFixed(1)} كم</span></div>
+      <div><span>تحويلة لاصطحابك من ${esc(u.area)}</span><span>+${q.detour.toFixed(1)} كم</span></div>
+      <div><span>الحد الأقصى المسموح للتحويلة</span><span>${state.settings.maxDetourKm} كم</span></div>
+      <div class="total"><span>مساهمتك</span><span>مجانية 🎁</span></div>`;
+  }
+  document.getElementById("payChoice").style.display = (ride.free || q.fee === 0) ? "none" : "";
   const cliqRadio = document.querySelector('input[name="payMethod"][value="cliq"]');
   cliqRadio.disabled = !ride.cliq || q.fee < CLIQ_MIN_JOD;
   document.querySelector('input[name="payMethod"][value="cash"]').checked = true;
@@ -1088,13 +1201,21 @@ function openBooking(id) {
 function updatePayBox() {
   const ride = state.rides.find(r => r.id === bookingRideId);
   if (!ride) return;
-  const pay = document.querySelector('input[name="payMethod"]:checked').value;
-  const q = quote(ride, me());
   const box = document.getElementById("payBox");
+  if (ride.free) {
+    box.innerHTML = `<div class="loc-status ok">🎁 هذه الرحلة مجانية، لا تدفع شيئاً. السائق يحصل على ${POINTS_FREE} نقاط خدمة مقابل توصيلك.</div>`;
+    return;
+  }
+  const q = quote(ride, me());
+  if (q.fee === 0) {
+    box.innerHTML = `<div class="loc-status ok">التكلفة الفعلية لتوصيلك أقل من 5 قروش، فلا تدفع شيئاً.</div>`;
+    return;
+  }
+  const pay = document.querySelector('input[name="payMethod"]:checked').value;
   if (pay === "cliq") {
     box.innerHTML = `<div class="cliq-box">
       حوّل <strong>${jod(q.fee)}</strong> عبر تطبيق البنك (CliQ) إلى:
-      <div class="alias"><strong>${esc(ride.cliq)}</strong><button class="btn btn-outline btn-sm" onclick="copyText('${esc(ride.cliq)}')">نسخ</button></div>
+      <div class="alias"><strong id="cliqAliasText">${esc(ride.cliq)}</strong><button class="btn btn-outline btn-sm" onclick="copyText(document.getElementById('cliqAliasText').textContent)">نسخ</button></div>
       اسم المستفيد: ${esc(driverOf(ride).name)}. بعد التحويل اضغط "حوّلت المبلغ" من صفحة ملفي ← حجوزاتي.
     </div>`;
   } else {
@@ -1108,8 +1229,8 @@ function confirmBooking() {
   if (!ride || !requireProfile()) return;
   const cb = canBook(ride);
   if (!cb.ok) { showToast(cb.far ? "موقعك أصبح بعيداً عن مسار هذا السائق، لا يمكن الحجز." : cb.label); closeModal("bookModal"); return; }
-  const pay = document.querySelector('input[name="payMethod"]:checked').value;
   const q = quote(ride, me());
+  const pay = ride.free ? "free" : q.fee === 0 ? "none" : document.querySelector('input[name="payMethod"]:checked').value;
   if (pay === "cliq" && !ride.cliq) { showToast("هذا السائق لا يقبل CliQ."); return; }
   if (pay === "cliq" && q.fee < CLIQ_MIN_JOD) { showToast(`المبالغ الأقل من ${CLIQ_MIN_JOD} دينار تُدفع نقداً فقط.`); return; }
   state.bookings.push({ id: uid(), rideId: ride.id, riderEmail: me().email, fee: q.fee, detourKm: q.detour, pay, riderSent: false, driverConfirmed: false, createdAt: Date.now() });
@@ -1124,15 +1245,18 @@ function cancelBooking(id) {
   if (!b) return;
   const u = me();
   if (!u || (!u.isAdmin && b.riderEmail !== u.email)) return;
-  if (!confirm("إلغاء هذا الحجز؟")) return;
-  state.bookings = state.bookings.filter(x => x.id !== id);
-  save();
-  renderAll();
-  showToast("تم إلغاء الحجز.");
+  const bRide = state.rides.find(r => r.id === b.rideId);
+  if (bRide && bRide.completed) { showToast("لا يمكن إلغاء حجز في رحلة انتهت."); return; }
+  askConfirm("هل تريد إلغاء هذا الحجز؟", () => {
+    state.bookings = state.bookings.filter(x => x.id !== id);
+    save();
+    renderAll();
+    showToast("تم إلغاء الحجز.");
+  }, "إلغاء الحجز");
 }
 function markSent(id) {
   const b = state.bookings.find(x => x.id === id);
-  if (!b || !me() || b.riderEmail !== me().email) return;
+  if (!b || !me() || b.riderEmail !== me().email || b.pay !== "cliq") return;
   b.riderSent = true;
   save(); renderAll();
   showToast("تم إبلاغ السائق بأنك حوّلت المبلغ.");
@@ -1142,12 +1266,14 @@ function confirmPaid(id) {
   if (!b) return;
   const ride = state.rides.find(r => r.id === b.rideId);
   const u = me();
-  if (!ride || !u || (!u.isAdmin && ride.driverEmail !== u.email)) return;
+  if (!ride || !u || (!u.isAdmin && ride.driverEmail !== u.email) || b.pay === "free" || b.pay === "none") return;
   b.driverConfirmed = true;
   save(); renderAll();
   showToast("تم تأكيد استلام المبلغ.");
 }
 function payStatus(b) {
+  if (b.pay === "free") return `<span class="status ok">🎁 مجانية</span>`;
+  if (b.pay === "none") return `<span class="status ok">بدون مقابل</span>`;
   if (b.driverConfirmed) return `<span class="status ok">✔ تم الدفع</span>`;
   if (b.pay === "cliq") return b.riderSent ? `<span class="status info">حُوّل • بانتظار تأكيد السائق</span>` : `<span class="status wait">CliQ • بانتظار التحويل</span>`;
   return `<span class="status wait">نقداً عند الركوب</span>`;
@@ -1157,29 +1283,48 @@ function payStatus(b) {
 function openAddRide() {
   if (!requireProfile()) return;
   const u = me();
+  if (activeTripOf(u.email, null)) { showToast(ONE_TRIP_MSG); return; }
   document.getElementById("addFrom").textContent = `${u.gov} — ${u.area}`;
+  document.getElementById("newUni").value = u.uni;
   document.getElementById("newCliq").value = u.cliq || "";
   document.getElementById("newCar").value = "";
   document.getElementById("newQuote").value = "";
   const w = document.getElementById("newWomen");
   w.checked = false;
   w.disabled = u.sex !== "f";
+  document.querySelector('input[name="newMode"][value="paid"]').checked = true;
+  onModeChange();
   document.getElementById("newWomenLabel").textContent = u.sex === "f" ? "رحلة طالبات فقط (لن يتمكن الطلاب الذكور من الحجز)" : "رحلة طالبات فقط — متاحة للسائقات فقط";
   updateAddPreview();
   openModal("addRideModal");
 }
+function isFreeMode() { const el = document.querySelector('input[name="newMode"]:checked'); return !!el && el.value === "free"; }
+function onModeChange() {
+  document.getElementById("newCliqField").style.display = isFreeMode() ? "none" : "";
+  updateAddPreview();
+}
 function updateAddPreview() {
   const u = me();
   if (!u || typeof u.lat !== "number") return;
-  const uni = UNIS[document.getElementById("newUni").value];
+  if (isFreeMode()) {
+    const uniF = UNIS[u.uni];
+    document.getElementById("addPreview").innerHTML = `
+      <div><span>المسافة التقريبية إلى ${esc(uniF.name)}</span><span>${roadKm(u, uniF).toFixed(1)} كم</span></div>
+      <div><span>ما يدفعه كل راكب</span><span>مجاناً 🎁</span></div>
+      <div><span>أقصى تحويلة لاصطحاب راكب</span><span>${state.settings.maxDetourKm} كم</span></div>
+      <div class="total"><span>نقاطك عند إتمام الرحلة</span><span>+${POINTS_FREE} نقاط</span></div>`;
+    return;
+  }
+  const uni = UNIS[u.uni];
   const seats = parseInt(document.getElementById("newSeats").value, 10);
   const fuel = document.getElementById("newFuel").value;
   const km = roadKm(u, uni), c = costPerKm(fuel), total = km * c;
   document.getElementById("addPreview").innerHTML = `
     <div><span>المسافة التقريبية إلى ${esc(uni.name)}</span><span>${km.toFixed(1)} كم</span></div>
     <div><span>تكلفة الرحلة الفعلية</span><span>${total.toFixed(2)} د.أ</span></div>
-    <div><span>حصة كل راكب الأساسية (÷ ${seats + 1})</span><span>${jod(round05(total / (seats + 1)))}</span></div>
-    <div><span>+ تكلفة التحويلة لكل راكب</span><span>حسب موقع بيته (حتى ${state.settings.maxDetourKm} كم كحد أقصى)</span></div>`;
+    <div><span>حصة كل راكب الأساسية (÷ ${seats + 1})</span><span>${jod(floor05(total / (seats + 1)))}</span></div>
+    <div><span>+ تكلفة التحويلة لكل راكب</span><span>حسب موقع بيته (حتى ${state.settings.maxDetourKm} كم كحد أقصى)</span></div>
+    <div class="total"><span>نقاطك عند إتمام الرحلة</span><span>+${POINTS_PAID} نقطة</span></div>`;
 }
 function addRide() {
   if (!requireProfile()) return;
@@ -1188,11 +1333,14 @@ function addRide() {
   const [hh, mm] = depart24.split(":").map(Number);
   const depart = `${String(((hh + 11) % 12) + 1).padStart(2, "0")}:${String(mm).padStart(2, "0")} ${hh < 12 ? "ص" : "م"}`;
   const womenOnly = u.sex === "f" && document.getElementById("newWomen").checked;
+  const time = document.getElementById("newTime").value;
+  if (hh * 60 + mm >= lectureMinutes(time)) { showToast("وقت الانطلاق يجب أن يكون قبل موعد المحاضرة."); return; }
+  if (activeTripOf(u.email, null)) { showToast(ONE_TRIP_MSG); closeModal("addRideModal"); return; }
   const ride = {
     id: uid(),
     driverEmail: u.email,
-    uni: document.getElementById("newUni").value,
-    time: document.getElementById("newTime").value,
+    uni: u.uni,
+    time,
     depart,
     capacity: parseInt(document.getElementById("newSeats").value, 10),
     car: document.getElementById("newCar").value.trim() || "سيارة",
@@ -1202,25 +1350,57 @@ function addRide() {
     reviews: 0,
     quote: document.getElementById("newQuote").value.trim(),
     tags: ["Live"],
-    cliq: document.getElementById("newCliq").value.trim()
+    free: isFreeMode(),
+    completed: false,
+    cliq: isFreeMode() ? "" : document.getElementById("newCliq").value.trim()
   };
   if (ride.cliq && !u.cliq) { u.cliq = ride.cliq; }
   state.rides.unshift(ride);
   save();
   closeModal("addRideModal");
   renderAll();
-  showToast("تم نشر رحلتك بنجاح!");
+  showToast(ride.free ? `تم نشر رحلتك المجانية! ستحصل على ${POINTS_FREE} نقاط عند إتمامها.` : `تم نشر رحلتك! ستحصل على ${POINTS_PAID} نقطة عند إتمامها.`);
 }
 function deleteRide(id) {
   const ride = state.rides.find(r => r.id === id);
   const u = me();
   if (!ride || !u || (!u.isAdmin && ride.driverEmail !== u.email)) return;
+  if (ride.completed) { showToast("لا يمكن حذف رحلة انتهت."); return; }
   const n = rideBookings(id).length;
-  if (!confirm(n ? `حذف الرحلة وإلغاء ${n} حجز؟` : "حذف هذه الرحلة؟")) return;
-  state.rides = state.rides.filter(r => r.id !== id);
-  state.bookings = state.bookings.filter(b => b.rideId !== id);
+  askConfirm(n ? `حذف الرحلة وإلغاء حجز ${ridersText(n)}؟` : "هل تريد حذف هذه الرحلة؟", () => {
+    if (liveRideId === id) closeModal("liveModal");
+    state.rides = state.rides.filter(r => r.id !== id);
+    state.bookings = state.bookings.filter(b => b.rideId !== id);
+    save(); renderAll();
+    showToast("تم حذف الرحلة.");
+  }, "حذف");
+}
+
+function completeRide(id) {
+  const ride = state.rides.find(r => r.id === id);
+  const u = me();
+  if (!ride || !u || (!u.isAdmin && ride.driverEmail !== u.email) || ride.completed) return;
+  const n = rideBookings(id).length;
+  if (n === 0) { showToast("لا يمكن إتمام رحلة بدون ركاب. النقاط تُحسب فقط للرحلات التي فيها راكب واحد على الأقل."); return; }
+  const pts = ride.free ? POINTS_FREE : POINTS_PAID;
+  askConfirm(`تأكيد أن الرحلة تمت مع ${ridersText(n)}؟ سيحصل السائق على ${pointsText(pts)}.`, () => finishRide(id), "تمت الرحلة");
+}
+function finishRide(id) {
+  const ride = state.rides.find(r => r.id === id);
+  if (!ride || ride.completed) return;
+  const n = rideBookings(id).length;
+  const pts = ride.free ? POINTS_FREE : POINTS_PAID;
+  ride.completed = true;
+  ride.completedAt = Date.now();
+  const driver = state.users[ride.driverEmail];
+  if (driver) {
+    driver.points = (driver.points || 0) + pts;
+    driver.pointsLog = driver.pointsLog || [];
+    driver.pointsLog.unshift({ rideId: ride.id, pts, free: !!ride.free, uni: ride.uni, riders: n, at: ride.completedAt });
+  }
+  if (liveRideId === id) closeModal("liveModal");
   save(); renderAll();
-  showToast("تم حذف الرحلة.");
+  showToast(`تمت الرحلة ✔ أُضيفت ${pointsText(pts)} إلى رصيد ${driver ? driver.name : "السائق"}.`);
 }
 
 /* ===================== Profile ===================== */
@@ -1238,6 +1418,8 @@ function renderProfile() {
   document.getElementById("pfPhone").value = u.phone || "";
   document.getElementById("pfEmergency").value = u.emergency || "";
   document.getElementById("pfCliq").value = u.cliq || "";
+  document.getElementById("pfUni").value = u.uni || guessUni(u.email) || "";
+  profileRenderedFor = u.email;
   gpsTemp = u.area === "موقعي (GPS)" ? { lat: u.lat, lng: u.lng } : null;
   updateLocStatus();
   renderMyLists();
@@ -1281,13 +1463,29 @@ function saveProfile() {
   if (!name) { showToast("يرجى كتابة الاسم."); return; }
   if (!sexEl) { showToast("يرجى اختيار الجنس."); return; }
   if (!p) { showToast("يرجى تحديد موقع البيت."); return; }
-  const phone = document.getElementById("pfPhone").value.trim(), emergency = document.getElementById("pfEmergency").value.trim();
-  const phoneOk = s => !s || /^\+?[0-9\s-]{8,14}$/.test(s);
-  if (!phoneOk(phone) || !phoneOk(emergency)) { showToast("رقم الهاتف غير صالح."); return; }
-  if (sexEl.value === "m" && u.sex === "f" && state.rides.some(r => r.driverEmail === u.email && r.womenOnly)) {
-    showToast("لديك رحلات طالبات فقط. احذفها قبل تغيير الجنس."); return;
+  const uni = document.getElementById("pfUni").value;
+  if (!UNIS[uni]) { showToast("يرجى اختيار جامعتك."); return; }
+  const hasActiveBooking = state.bookings.some(b => b.riderEmail === u.email && isRideActive(b.rideId));
+  const hasActiveRide = activeRides().some(r => r.driverEmail === u.email);
+  const hasRideWithRiders = activeRides().some(r => r.driverEmail === u.email && rideBookings(r.id).length > 0);
+  const homeChanged = typeof u.lat === "number" && (Math.abs(p.lat - u.lat) > 1e-9 || Math.abs(p.lng - u.lng) > 1e-9);
+  const uniChanged = !!u.uni && uni !== u.uni;
+  if (uniChanged && (hasActiveBooking || hasActiveRide)) {
+    showToast("لا يمكن تغيير الجامعة ولديك رحلة نشطة (كسائق أو راكب). أتمّها أو ألغِها أولاً.");
+    return;
   }
-  Object.assign(u, { name, sex: sexEl.value, gov, area: gpsTemp ? "موقعي (GPS)" : area, lat: p.lat, lng: p.lng, phone, emergency, cliq: document.getElementById("pfCliq").value.trim() });
+  if (homeChanged && (hasActiveBooking || hasRideWithRiders)) {
+    showToast("لا يمكن تغيير موقع البيت ولديك حجز نشط أو ركاب في رحلتك، لأن ذلك يغيّر المسار والأسعار. ألغِها أولاً.");
+    return;
+  }
+  const phone = document.getElementById("pfPhone").value.trim(), emergency = document.getElementById("pfEmergency").value.trim();
+  const phoneOk = s => { if (!s) return true; if (!/^\+?[0-9\s-]+$/.test(s)) return false; const n = s.replace(/\D/g, "").length; return n >= 9 && n <= 12; };
+  if (!phoneOk(phone) || !phoneOk(emergency)) { showToast("رقم الهاتف غير صالح."); return; }
+  if (sexEl.value === "m" && u.sex === "f" && (activeRides().some(r => r.driverEmail === u.email && r.womenOnly) ||
+      state.bookings.some(b => b.riderEmail === u.email && isRideActive(b.rideId) && state.rides.find(r => r.id === b.rideId).womenOnly))) {
+    showToast("لديك رحلات أو حجوزات طالبات فقط نشطة. ألغِها قبل تغيير الجنس."); return;
+  }
+  Object.assign(u, { name, uni, sex: sexEl.value, gov, area: gpsTemp ? "موقعي (GPS)" : area, lat: p.lat, lng: p.lng, phone, emergency, cliq: document.getElementById("pfCliq").value.trim() });
   save();
   renderAll();
   showToast("تم حفظ ملفك الشخصي ✔");
@@ -1295,25 +1493,30 @@ function saveProfile() {
 function renderMyLists() {
   const u = me();
   if (!u) return;
+  // Points
+  document.getElementById("myPoints").textContent = u.points || 0;
+  const log = u.pointsLog || [];
+  document.getElementById("pointsLog").innerHTML = log.length ? log.map(e => `<div class="rider-row"><span>${e.free ? "🎁 رحلة مجانية" : "💵 رحلة بمساهمة"} إلى ${esc(UNIS[e.uni] ? UNIS[e.uni].name : e.uni)} • ${ridersText(e.riders)} • ${new Date(e.at).toLocaleDateString("ar-JO")}</span><strong style="color:var(--gold)">+${e.pts}</strong></div>`).join("")
+    : `<div class="empty-note">لا توجد نقاط بعد. انشر رحلة وأتمّها لتبدأ بجمع النقاط.</div>`;
   // My bookings
-  const mine = state.bookings.filter(b => b.riderEmail === u.email);
+  const mine = state.bookings.filter(b => b.riderEmail === u.email).sort((a, b) => (isRideActive(a.rideId) ? 0 : 1) - (isRideActive(b.rideId) ? 0 : 1) || b.createdAt - a.createdAt);
   document.getElementById("myBookings").innerHTML = mine.length ? mine.map(b => {
     const ride = state.rides.find(r => r.id === b.rideId);
     if (!ride) return "";
     const d = driverOf(ride);
     return `<div class="list-item">
-      <div class="li-head"><strong>${esc(d.area)} ⬅ ${esc(UNIS[ride.uni].name)}</strong>${payStatus(b)}</div>
+      <div class="li-head"><strong>${esc(d.area)} ⬅ ${esc(UNIS[ride.uni].name)}</strong><span>${ride.completed ? '<span class="status info">✔ انتهت الرحلة</span> ' : ""}${payStatus(b)}</span></div>
       <div class="li-meta">السائق: ${esc(d.name)} • ${esc(ride.car)} • انطلاق ${esc(ride.depart)} • محاضرة ${esc(ride.time)}</div>
-      <div class="li-meta">مساهمتك: <strong style="color:var(--gold)">${jod(b.fee)}</strong> • ${b.pay === "cliq" ? `CliQ إلى <span dir="ltr">${esc(ride.cliq)}</span>` : "نقداً"}</div>
+      <div class="li-meta">${b.pay === "free" ? `مساهمتك: <strong style="color:#4ade80">مجانية 🎁</strong>` : b.pay === "none" ? `مساهمتك: <strong style="color:#4ade80">بدون مقابل (تكلفة ضئيلة)</strong>` : `مساهمتك: <strong style="color:var(--gold)">${jod(b.fee)}</strong> • ${b.pay === "cliq" ? `CliQ إلى <span dir="ltr">${esc(ride.cliq)}</span>` : "نقداً"}`}</div>
       <div class="li-actions">
-        <button class="btn btn-live btn-sm" onclick="openLiveTracking(${ride.id})">📍 Live</button>
+        ${ride.completed ? "" : `<button class="btn btn-live btn-sm" onclick="openLiveTracking(${ride.id})">📍 Live</button>`}
         ${b.pay === "cliq" && !b.riderSent && !b.driverConfirmed ? `<button class="btn btn-gold btn-sm" onclick="markSent(${b.id})">حوّلت المبلغ</button>` : ""}
-        <button class="btn btn-danger btn-sm" onclick="cancelBooking(${b.id})">إلغاء الحجز</button>
+        ${ride.completed ? "" : `<button class="btn btn-danger btn-sm" onclick="cancelBooking(${b.id})">إلغاء الحجز</button>`}
       </div>
     </div>`;
   }).join("") : `<div class="empty-note">لا توجد حجوزات بعد. <a href="#" style="color:var(--gold)" onclick="showTab('rides'); return false;">تصفّح الرحلات</a></div>`;
   // My rides as driver
-  const rides = state.rides.filter(r => r.driverEmail === u.email);
+  const rides = state.rides.filter(r => r.driverEmail === u.email).sort((a, b) => (a.completed ? 1 : 0) - (b.completed ? 1 : 0));
   document.getElementById("myRides").innerHTML = rides.length ? rides.map(r => renderDriverRide(r)).join("") : `<div class="empty-note">لم تنشر أي رحلة بعد.</div>`;
 }
 function renderDriverRide(r) {
@@ -1321,12 +1524,20 @@ function renderDriverRide(r) {
   const bks = rideBookings(r.id);
   const collected = bks.reduce((s, b) => s + b.fee, 0);
   const tripCost = route.km * costPerKm(r.fuel);
+  const pts = r.free ? POINTS_FREE : POINTS_PAID;
+  if (r.completed) {
+    return `<div class="list-item" style="opacity:0.75;">
+      <div class="li-head"><strong>⬅ ${esc(UNIS[r.uni].name)} • ${esc(r.time)}</strong><span><span class="status ok">✔ تمت الرحلة</span> <strong style="color:var(--gold)">+${pts}</strong></span></div>
+      <div class="li-meta">${esc(r.car)} • ${ridersText(bks.length)} • ${r.free ? "مجانية" : "بمساهمة"}</div>
+    </div>`;
+  }
   return `<div class="list-item">
-    <div class="li-head"><strong>⬅ ${esc(UNIS[r.uni].name)} • ${esc(r.time)}</strong>${r.womenOnly ? '<span class="ladies-tag">طالبات فقط</span>' : ""}</div>
+    <div class="li-head"><strong>⬅ ${esc(UNIS[r.uni].name)} • ${esc(r.time)}</strong><span>${r.womenOnly ? '<span class="ladies-tag">طالبات فقط</span> ' : ""}${r.free ? '<span class="free-tag">مجانية</span>' : ""}</span></div>
     <div class="li-meta">${esc(r.car)} • انطلاق ${esc(r.depart)} • ${bks.length}/${r.capacity} ركاب • المسار ${route.km.toFixed(1)} كم</div>
-    <div class="li-meta">تكلفة الرحلة ≈ ${jod(tripCost)} • مجموع مساهمات الركاب ${jod(collected)}</div>
-    ${route.seq.map((s, i) => `<div class="rider-row"><span>${i + 1}. ${esc(s.user.name)} — ${esc(s.user.area)} (${jod(s.booking.fee)}، ${s.booking.pay === "cliq" ? "CliQ" : "نقداً"})</span><span>${payStatus(s.booking)} ${!s.booking.driverConfirmed ? `<button class="btn btn-outline btn-sm" onclick="confirmPaid(${s.booking.id})">استلمت المبلغ</button>` : ""}</span></div>`).join("")}
+    <div class="li-meta">${r.free ? `تكلفة الرحلة ≈ ${jod(tripCost)} • رحلة مجانية للركاب` : `تكلفة الرحلة ≈ ${jod(tripCost)} • مجموع مساهمات الركاب ${jod(collected)}`} • عند الإتمام: <strong style="color:var(--gold)">+${pts} ${pts === 1 ? "نقطة" : "نقاط"}</strong></div>
+    ${route.seq.map((s, i) => `<div class="rider-row"><span>${i + 1}. ${esc(s.user.name)} — ${esc(s.user.area)}${s.user.phone ? ` <a href="tel:${esc(String(s.user.phone).replace(/[^\d+]/g, ""))}" style="color:var(--blue); text-decoration:none;">📞</a>` : ""}${s.booking.pay === "free" || s.booking.pay === "none" ? "" : ` (${jod(s.booking.fee)}، ${s.booking.pay === "cliq" ? "CliQ" : "نقداً"})`}</span><span>${payStatus(s.booking)} ${s.booking.pay !== "free" && s.booking.pay !== "none" && !s.booking.driverConfirmed ? `<button class="btn btn-outline btn-sm" onclick="confirmPaid(${s.booking.id})">استلمت المبلغ</button>` : ""}</span></div>`).join("")}
     <div class="li-actions">
+      <button class="btn btn-gold btn-sm" ${bks.length ? "" : 'disabled title="تحتاج راكباً واحداً على الأقل"'} onclick="completeRide(${r.id})">✔ تمت الرحلة</button>
       <button class="btn btn-live btn-sm" onclick="openLiveTracking(${r.id})">📍 Live</button>
       <button class="btn btn-danger btn-sm" onclick="deleteRide(${r.id})">حذف الرحلة</button>
     </div>
@@ -1343,7 +1554,7 @@ function openLiveTracking(id) {
   document.getElementById("liveRouteTitle").textContent = `${d.gov} (${d.area}) ⬅ ${UNIS[ride.uni].name}`;
   document.getElementById("liveDriverName").textContent = d.name;
   document.getElementById("liveAvatar").textContent = d.name.charAt(0);
-  document.getElementById("liveRating").textContent = `★ ${Number(ride.rating.toFixed(2))}`;
+  document.getElementById("liveRating").textContent = ride.reviews > 0 ? `★ ${Number(ride.rating.toFixed(2))}` : "سائق جديد";
   document.getElementById("liveCar").textContent = ride.car;
   // seats
   const u = me();
@@ -1460,19 +1671,20 @@ function phoneToIntl(p) {
 function callDriver() {
   const ride = state.rides.find(r => r.id === liveRideId);
   const d = ride && driverOf(ride);
+  if (ride && me() && ride.driverEmail === me().email) { showToast("أنت سائق هذه الرحلة. يمكنك الاتصال بالركاب من صفحة ملفي ← رحلاتي كسائق."); return; }
   if (!d || !d.phone) { showToast("لا يوجد رقم هاتف مسجّل لهذا السائق (حساب تجريبي)."); return; }
-  window.location.href = `tel:${d.phone}`;
+  window.location.href = `tel:${String(d.phone).replace(/[^\d+]/g, "")}`;
 }
 function chatDriver() {
   const ride = state.rides.find(r => r.id === liveRideId);
   const d = ride && driverOf(ride);
+  if (ride && me() && ride.driverEmail === me().email) { showToast("أنت سائق هذه الرحلة."); return; }
   if (!d || !d.phone) { showToast("لا يوجد رقم هاتف مسجّل لهذا السائق (حساب تجريبي)."); return; }
   window.open(`https://wa.me/${phoneToIntl(d.phone)}`, "_blank", "noopener");
 }
 
 /* ===================== Admin ===================== */
-function renderAdmin() {
-  if (!isAdmin()) return;
+function fillSettingsForm() {
   const s = state.settings;
   document.getElementById("setFuel").value = s.fuelPrice;
   document.getElementById("setWear").value = s.wearPerKm;
@@ -1482,32 +1694,36 @@ function renderAdmin() {
   document.getElementById("setKwh").value = s.kwhPrice;
   document.getElementById("setRoad").value = s.roadFactor;
   document.getElementById("setMaxDetour").value = s.maxDetourKm;
+}
+function renderAdmin() {
+  if (!isAdmin()) return;
   const cur = state.current;
-  document.getElementById("adminUsers").innerHTML = `<tr><th>الاسم</th><th>البريد</th><th>الجنس</th><th>المنطقة</th><th></th></tr>` +
+  document.getElementById("adminUsers").innerHTML = `<tr><th>الاسم</th><th>البريد</th><th>الجنس</th><th>الجامعة</th><th>المنطقة</th><th>النقاط</th><th></th></tr>` +
     Object.values(state.users).map(u => `<tr>
       <td>${esc(u.name || "—")} ${u.isAdmin ? '<span class="admin-badge">مشرف</span>' : ""}</td>
       <td dir="ltr" style="text-align:left">${esc(u.email)}</td>
       <td>${u.sex === "f" ? "أنثى" : u.sex === "m" ? "ذكر" : "—"}</td>
+      <td>${esc(u.uni || "—")}</td>
       <td>${esc(u.area || "—")}</td>
-      <td>${u.email === cur ? '<span class="status ok">الحالي</span>' : `<button class="btn btn-outline btn-sm" onclick="switchUser('${esc(u.email)}')">دخول بهذا الحساب</button>`}</td>
+      <td style="color:var(--gold); font-weight:700;">${u.points || 0}</td>
+      <td>${u.email === cur ? '<span class="status ok">الحالي</span>' : `<button class="btn btn-outline btn-sm" data-email="${esc(u.email)}" onclick="switchUser(this.dataset.email)">دخول بهذا الحساب</button>`}</td>
     </tr>`).join("");
   document.getElementById("adminBookings").innerHTML = state.bookings.length ? `<tr><th>الراكب</th><th>الرحلة</th><th>المساهمة</th><th>الدفع</th><th>الحالة</th><th></th></tr>` +
     state.bookings.map(b => {
       const r = state.rides.find(x => x.id === b.rideId), ru = state.users[b.riderEmail];
       if (!r) return "";
-      return `<tr><td>${esc(ru ? ru.name : b.riderEmail)}</td><td>${esc(driverOf(r).name)} ⬅ ${esc(r.uni)}</td><td>${jod(b.fee)}</td><td>${b.pay === "cliq" ? "CliQ" : "نقداً"}</td><td>${payStatus(b)}</td>
-        <td><button class="btn btn-danger btn-sm" onclick="cancelBooking(${b.id})">إلغاء</button></td></tr>`;
+      return `<tr><td>${esc(ru ? ru.name : b.riderEmail)}</td><td>${esc(driverOf(r).name)} ⬅ ${esc(r.uni)}</td><td>${b.pay === "free" ? "مجانية" : b.pay === "none" ? "بدون مقابل" : jod(b.fee)}</td><td>${b.pay === "cliq" ? "CliQ" : b.pay === "cash" ? "نقداً" : "—"}</td><td>${r.completed ? '<span class="status info">✔ انتهت</span> ' : ""}${payStatus(b)}</td>
+        <td>${r.completed ? "" : `<button class="btn btn-danger btn-sm" onclick="cancelBooking(${b.id})">إلغاء</button>`}</td></tr>`;
     }).join("") : `<tr><td class="empty-note">لا توجد حجوزات.</td></tr>`;
-  document.getElementById("adminRides").innerHTML = `<tr><th>السائق</th><th>من</th><th>إلى</th><th>المحاضرة</th><th>الركاب</th><th>المسار</th><th></th></tr>` +
+  document.getElementById("adminRides").innerHTML = `<tr><th>السائق</th><th>من</th><th>إلى</th><th>المحاضرة</th><th>الركاب</th><th>النوع</th><th>الحالة</th><th></th></tr>` +
     state.rides.map(r => {
       const d = driverOf(r);
-      return `<tr><td>${esc(d.name)} ${r.womenOnly ? '<span class="ladies-tag">طالبات</span>' : ""}</td><td>${esc(d.area)}</td><td>${esc(r.uni)}</td><td>${esc(r.time)}</td><td>${rideBookings(r.id).length}/${r.capacity}</td><td>${buildRoute(r).km.toFixed(1)} كم</td>
-        <td><button class="btn btn-live btn-sm" onclick="openLiveTracking(${r.id})">Live</button> <button class="btn btn-danger btn-sm" onclick="deleteRide(${r.id})">حذف</button></td></tr>`;
+      return `<tr><td>${esc(d.name)} ${r.womenOnly ? '<span class="ladies-tag">طالبات</span>' : ""}</td><td>${esc(d.area)}</td><td>${esc(r.uni)}</td><td>${esc(r.time)}</td><td>${rideBookings(r.id).length}/${r.capacity}</td><td>${r.free ? '<span class="free-tag">مجانية</span>' : "بمساهمة"}</td><td>${r.completed ? '<span class="status ok">تمت</span>' : '<span class="status info">نشطة</span>'}</td>
+        <td>${r.completed ? "" : `<button class="btn btn-gold btn-sm" onclick="completeRide(${r.id})">تمت</button> <button class="btn btn-live btn-sm" onclick="openLiveTracking(${r.id})">Live</button> <button class="btn btn-danger btn-sm" onclick="deleteRide(${r.id})">حذف</button>`}</td></tr>`;
     }).join("");
 }
 function switchUser(email) {
   if (!isAdmin() || !state.users[email]) return;
-  // Keep admin access: remember who switched, so they can come back via the auth box
   state.current = email;
   save();
   renderAll();
@@ -1520,17 +1736,21 @@ function saveSettings() {
   const next = { fuelPrice: v("setFuel"), wearPerKm: v("setWear"), petrolL100: v("setPetrol"), hybridL100: v("setHybrid"), evKwh100: v("setEv"), kwhPrice: v("setKwh"), roadFactor: v("setRoad"), maxDetourKm: v("setMaxDetour") };
   if (Object.values(next).some(x => isNaN(x) || x < 0) || next.roadFactor < 1 || next.maxDetourKm <= 0) { showToast("قيم غير صالحة."); return; }
   state.settings = next;
-  save(); renderAll();
+  save(); renderAll(); fillSettingsForm();
   showToast("تم حفظ إعدادات التسعير.");
 }
 function resetDemo() {
   if (!isAdmin()) return;
-  if (!confirm("سيتم حذف كل الحسابات والرحلات والحجوزات الجديدة وإرجاع البيانات التجريبية. متابعة؟")) return;
-  const cur = state.current;
-  state = buildSeed();
-  state.current = state.users[cur] ? cur : null;
-  save(); renderAll(); showTab(state.current ? "admin" : "rides");
-  showToast("تمت إعادة ضبط البيانات التجريبية.");
+  askConfirm("سيتم حذف كل الحسابات والرحلات والحجوزات الجديدة وإرجاع البيانات التجريبية. متابعة؟", () => {
+    const cur = state.current;
+    stopLive();
+    document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+    state = buildSeed();
+    state.current = state.users[cur] ? cur : null;
+    profileRenderedFor = null;
+    save(); renderAll(); showTab(state.current && isAdmin() ? "admin" : "rides");
+    showToast("تمت إعادة ضبط البيانات التجريبية.");
+  }, "إعادة الضبط");
 }
 
 /* ===================== Calculator ===================== */
@@ -1549,7 +1769,10 @@ function renderAll() {
   renderStats();
   renderRides();
   renderSidebar();
-  if (document.getElementById("tab-profile").classList.contains("active")) renderProfile();
+  if (document.getElementById("tab-profile").classList.contains("active")) {
+    // Only refill the form when the account changed; otherwise just refresh the lists
+    if (!me() || profileRenderedFor !== state.current) renderProfile(); else renderMyLists();
+  }
   if (document.getElementById("tab-admin").classList.contains("active")) {
     if (isAdmin()) renderAdmin(); else showTab("rides");
   }
