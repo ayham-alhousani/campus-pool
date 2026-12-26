@@ -77,6 +77,19 @@
    .impact-card .v { font-size: 1.35rem; font-weight: 900; color: var(--text-main); line-height: 1.2; }
    .impact-card .l { color: var(--text-muted); font-size: 0.74rem; }
    .impact-card .e { font-size: 1.1rem; }
+   /* Suggestions & schedule */
+   .sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.65rem; }
+   .sg-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 12px; padding: 0.8rem; display: flex; flex-direction: column; gap: 0.45rem; }
+   .sg-card .sg-head { display: flex; align-items: center; gap: 0.6rem; }
+   .sg-card .sg-head .avatar { width: 36px; height: 36px; font-size: 0.85rem; }
+   .sg-days { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.76rem; color: #cbd5e1; }
+   .sg-days span::before { content: "✓ "; color: #4ade80; font-weight: 800; }
+   .sg-note { font-size: 0.78rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.55rem; }
+   .sg-empty { text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 0.4rem; }
+   .sched-row { display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 0.5rem; align-items: center; }
+   .sched-row label { font-size: 0.84rem; font-weight: 700; color: #cbd5e1; }
+   .sched-row input { width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 9px; padding: 0.45rem 0.6rem; font-size: 0.86rem; outline: none; }
+   .sched-row input:focus { border-color: var(--gold); }
    /* Filters */
    .filter-bar { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 1rem; margin-bottom: 1.3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem; align-items: end; }
    .field label, .field .label { display: block; font-size: 0.78rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.3rem; }
@@ -324,6 +337,11 @@
     <div class="impact-grid" id="impactGrid"></div>
   </section>
 
+  <section class="impact" id="suggestPanel">
+    <div class="impact-head"><h3 data-i18n="sgTitle"></h3><small id="sgNote"></small></div>
+    <div id="suggestBody"></div>
+  </section>
+
   <section class="filter-bar">
     <div class="field"><label for="filterGov" data-i18n="fGov"></label><select id="filterGov" onchange="renderRides()"></select></div>
     <div class="field"><label for="filterUni" data-i18n="fUni"></label><select id="filterUni" onchange="renderRides()"></select></div>
@@ -434,6 +452,12 @@
           <button class="btn btn-gold" onclick="saveProfile()" data-i18n="saveProfile"></button>
         </div>
       </div>
+      <div class="panel" id="schedulePanel">
+        <h4 data-i18n="schedTitle"></h4>
+        <small class="hint" style="margin-bottom:0.6rem;" data-i18n="schedHint"></small>
+        <div class="form-stack" id="scheduleRows"></div>
+        <button class="btn btn-gold" style="margin-top:0.75rem; width:100%;" onclick="saveSchedule()" data-i18n="schedSave"></button>
+      </div>
       <div class="panel">
         <h4 data-i18n="myImpactTitle"></h4>
         <div class="mini-impact" id="myImpact"></div>
@@ -507,6 +531,7 @@
             <div class="field"><label for="setKwh" data-i18n="setKwh"></label><input type="number" id="setKwh" step="0.005" min="0" /></div>
             <div class="field"><label for="setRoad" data-i18n="setRoad"></label><input type="number" id="setRoad" step="0.05" min="1" /></div>
             <div class="field"><label for="setMaxDetour" data-i18n="setMaxDetour"></label><input type="number" id="setMaxDetour" step="0.5" min="0.5" /></div>
+            <div class="field"><label for="setMaxWait" data-i18n="setMaxWait"></label><input type="number" id="setMaxWait" step="5" min="0" max="240" /></div>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
             <button class="btn btn-gold" onclick="saveSettings()" data-i18n="saveSettings"></button>
@@ -747,14 +772,14 @@ const DAY_OPTIONS = [0, 1, 2, 3, 4, 6];          // Sun..Thu + Sat (Friday off)
 const FUELS = ["petrol", "hybrid", "ev"];
 const ADMIN_EMAILS = ["admin@campuspool.edu.jo", "admin2@campuspool.edu.jo"];
 const EMAIL_UNI = { "asu.edu.jo": "ASU", "ju.edu.jo": "UJ", "just.edu.jo": "JUST", "hu.edu.jo": "HU", "bau.edu.jo": "BAU", "gju.edu.jo": "GJU", "mutah.edu.jo": "MU", "aabu.edu.jo": "AABU" };
-const STORE_KEY = "campuspool_v7";
+const STORE_KEY = "campuspool_v8";
 const LANG_KEY = "campuspool_lang";
 const TOUR_KEY = "campuspool_tour_done";
 const AVG_SPEED_KMH = 40;
 const CO2_PER_LITRE = 2.31;                       // kg CO2 per litre of petrol burned
 const POINTS_PAID = 1, POINTS_FREE = 3;
 const CLIQ_MIN_JOD = 1;                           // many banks don't allow CliQ transfers under 1 JOD
-const DEFAULT_SETTINGS = { fuelPrice: 0.81, petrolL100: 7.5, hybridL100: 4.5, evKwh100: 15, kwhPrice: 0.15, wearPerKm: 0.02, roadFactor: 1.3, maxDetourKm: 7, demoDate: "" };
+const DEFAULT_SETTINGS = { fuelPrice: 0.81, petrolL100: 7.5, hybridL100: 4.5, evKwh100: 15, kwhPrice: 0.15, wearPerKm: 0.02, roadFactor: 1.3, maxDetourKm: 7, maxWaitMin: 90, demoDate: "" };
 const TAGS = ["ac", "charger", "wifi", "music", "early", "punctual", "live"];
 
 /* ===================== Demo seed source ===================== */
@@ -852,6 +877,15 @@ const SEED_REQUESTS = [[13, "08:00", [0, 2, 4]], [14, "09:30", [1, 3]], [15, "08
 /* ===================== Translations ===================== */
 const T = {
 ar: {
+  sgTitle: "✨ مقترح لك حسب جدولك", sgNote: "رحلات توصلك قبل محاضرتك بـ {max} دقيقة كحد أقصى",
+  sgLogin: "سجّل الدخول وأكمل ملفك، وسنقترح عليك سائقاً حسب جدول محاضراتك.", sgNoSchedule: "أضف أوقات محاضراتك في ملفك، وسنقترح عليك أفضل سائق لكل يوم.", sgAddSchedule: "🗓️ أضف جدولي",
+  sgCovers: "يغطي {n}", sgOnTime: "{day}: تصل قبل محاضرة {time} مباشرة", sgWait: "{day}: تصل قبل محاضرة {time} بـ {m} دقيقة", sgBookDays: "احجز هذه الأيام",
+  sgCovered: "مغطّى برحلة أو حجز لديك: {days}", sgUncovered: "لا توجد رحلة مناسبة يوم: {days}", sgRequest: "اطلب رحلة", sgAllCovered: "كل أيام محاضراتك مغطّاة 👍",
+  sgDriverLine: "{n} يناسبهم جدول رحلاتك", sgShow: "عرض",
+  schedTitle: "🗓️ جدول محاضراتي", schedHint: "اكتب وقت أول محاضرة في كل يوم، واترك اليوم فارغاً إذا لا يوجد دوام. نستخدمه لاقتراح سائق لك في الصفحة الرئيسية.",
+  schedSave: "💾 حفظ الجدول", schedSaved: "تم حفظ جدولك ✔ شاهد الاقتراحات في صفحة الرحلات.", schedCleared: "تم مسح جدولك.", schedBad: "وقت غير صالح يوم {day}.", schedClear: "مسح",
+  fitTitle: "طلاب يناسبهم جدول هذه الرحلة", fitNone: "لا يوجد طلاب حالياً.", setMaxWait: "أقصى انتظار قبل المحاضرة (دقيقة)",
+  faqQ13: "كيف يقترح التطبيق سائقاً لي؟", faqA13: "أضف وقت أول محاضرة لكل يوم في \"جدول محاضراتي\" بملفك. نقترح الرحلات التي توصلك قبل محاضرتك بـ {wait} دقيقة كحد أقصى، ونبدأ بالرحلة التي تغطي أكثر أيامك، ثم الأقل انتظاراً والأقرب لبيتك والأعلى تقييماً.",
   docTitle: "Campus Pool | منصة مشاركة الرحلات الجامعية", brandSub: "مشاركة رحلات جامعية مع تتبع مباشر",
   tabRides: "🚘 الرحلات", tabRequests: "🙋 الطلبات", tabProfile: "👤 ملفي", tabFaq: "❓ الأسئلة الشائعة", tabAdmin: "🛠 الإدارة",
   searchPh: "ابحث عن منطقة، جامعة، أو سائق...", tourBtnTitle: "جولة تعريفية", installBtnTitle: "ثبّت التطبيق على هاتفك",
@@ -989,6 +1023,15 @@ ar: {
   footer: "Campus Pool © 2026 — نموذج أولي لحل أزمة النقل الجامعي في الأردن (ASUnite MobilityTech) • البيانات والمسافات في هذه النسخة تجريبية وتقريبية"
 },
 en: {
+  sgTitle: "✨ Suggested for your schedule", sgNote: "Rides that get you there up to {max} minutes before your lecture",
+  sgLogin: "Log in and complete your profile, and we'll suggest a driver based on your lecture schedule.", sgNoSchedule: "Add your lecture times to your profile, and we'll suggest the best driver for each day.", sgAddSchedule: "🗓️ Add my schedule",
+  sgCovers: "Covers {n}", sgOnTime: "{day}: arrives just before your {time} lecture", sgWait: "{day}: arrives {m} min before your {time} lecture", sgBookDays: "Book these days",
+  sgCovered: "Already covered by your ride or booking: {days}", sgUncovered: "No suitable ride on: {days}", sgRequest: "Request a ride", sgAllCovered: "All your lecture days are covered 👍",
+  sgDriverLine: "{n} fit your rides' schedule", sgShow: "Show",
+  schedTitle: "🗓️ My lecture schedule", schedHint: "Enter the time of your first lecture each day. Leave a day empty if you have no lectures. We use it to suggest a driver on the home page.",
+  schedSave: "💾 Save schedule", schedSaved: "Schedule saved ✔ See your suggestions on the Rides page.", schedCleared: "Schedule cleared.", schedBad: "Invalid time on {day}.", schedClear: "Clear",
+  fitTitle: "Students whose schedule fits this ride", fitNone: "No students right now.", setMaxWait: "Max wait before a lecture (minutes)",
+  faqQ13: "How does the app suggest a driver for me?", faqA13: "Add the time of your first lecture each day under \"My lecture schedule\" in your profile. We suggest rides that get you there before your lecture, at most {wait} minutes early, starting with the ride that covers most of your days, then the shortest wait, the closest to your home and the best rated.",
   docTitle: "Campus Pool | University Ride Sharing", brandSub: "University ride sharing with live tracking",
   tabRides: "🚘 Rides", tabRequests: "🙋 Requests", tabProfile: "👤 Profile", tabFaq: "❓ FAQ", tabAdmin: "🛠 Admin",
   searchPh: "Search an area, university or driver...", tourBtnTitle: "Quick tour", installBtnTitle: "Install the app on your phone",
@@ -1255,6 +1298,11 @@ function buildSeed() {
     const email = `rider${rn}@demo.edu.jo`;
     state.requests.push({ id: 5000 + i, email, uni: U[email].uni, time, days: days.slice(), createdAt: created + i });
   });
+  // Lecture schedules (time of the first lecture per weekday)
+  state.rides.forEach(r => { const u = U[r.driverEmail]; u.schedule = u.schedule || {}; r.days.forEach(d => { u.schedule[d] = r.time; }); });
+  state.bookings.forEach(b => { const r = state.rides.find(x => x.id === b.rideId), u = U[b.riderEmail]; u.schedule = u.schedule || {}; b.days.forEach(d => { u.schedule[d] = r.time; }); });
+  state.requests.forEach(rq => { const u = U[rq.email]; u.schedule = u.schedule || {}; rq.days.forEach(d => { if (!u.schedule[d]) u.schedule[d] = rq.time; }); });
+  U["admin@campuspool.edu.jo"].schedule = { 0: "08:30", 1: "09:30", 2: "08:00", 3: "11:00", 4: "12:30" };
   // History: completed trips over the last 3 weeks, with payments and ratings
   const rand = rng(20261221);
   let tripId = 9000;
@@ -1649,7 +1697,7 @@ function renderSidebar() {
 }
 
 /* ===================== Booking ===================== */
-function openBooking(id) {
+function openBooking(id, presetDays) {
   const ride = rideById(id);
   if (!ride || !requireProfile()) return;
   const c = canBook(ride);
@@ -1663,7 +1711,7 @@ function openBooking(id) {
       const left = seatsLeftOn(ride, dd);
       if (left === 0) return { disabled: true, note: t("full") };
       if (busy.has(dd)) return { disabled: true, note: t("youAreBusy") };
-      return { checked: true, note: seatsLeftText(left) };
+      return { checked: Array.isArray(presetDays) ? presetDays.includes(dd) : true, note: seatsLeftText(left) };
     }
   });
   document.querySelector('input[name="payMethod"][value="cash"]').checked = true;
@@ -1984,6 +2032,122 @@ function renderRequests() {
   }).join("") : `<div class="empty-note">${esc(t("noRequests"))}</div>`;
 }
 
+/* ===================== Lecture schedule & suggestions ===================== */
+function scheduleOf(u) { return (u && u.schedule) || {}; }
+function lectureDays(u) { const s = scheduleOf(u); return DAY_OPTIONS.filter(d => minutesOf(s[d]) != null); }
+// Minutes the rider waits on campus: the ride arrives by its lecture time, which must be
+// at or before the rider's lecture and at most maxWaitMin earlier. null = doesn't fit.
+function waitFor(ride, lecture) {
+  const a = minutesOf(ride.time), l = minutesOf(lecture);
+  if (a == null || l == null) return null;
+  const w = l - a;
+  return w >= 0 && w <= state.settings.maxWaitMin ? w : null;
+}
+function rideFitsDay(ride, u, d) { const L = scheduleOf(u)[d]; return ride.days.includes(d) && L ? waitFor(ride, L) : null; }
+// Best rides for a student's week: rides covering the most lecture days first,
+// then the shortest wait, the smallest detour and the best driver rating.
+function suggestionsFor(u) {
+  if (!profileComplete(u)) return null;
+  const days = lectureDays(u), busy = busyDays(u.email, null);
+  const covered = days.filter(d => busy.has(d));
+  let remaining = days.filter(d => !busy.has(d));
+  const cands = activeRides().map(r => {
+    const c = canBook(r, u);
+    if (!c.ok) return null;
+    const fit = c.availDays.filter(d => remaining.includes(d) && rideFitsDay(r, u, d) != null);
+    return fit.length ? { ride: r, fit, detour: directDetour(r, u), rating: ratingAvg(driverOf(r).driverRating) || 0 } : null;
+  }).filter(Boolean);
+  const plan = [];
+  while (remaining.length) {
+    let best = null;
+    cands.forEach(c => {
+      if (plan.some(p => p.ride.id === c.ride.id)) return;
+      const ds = c.fit.filter(d => remaining.includes(d));
+      if (!ds.length) return;
+      const avgWait = ds.reduce((s, d) => s + rideFitsDay(c.ride, u, d), 0) / ds.length;
+      const key = [-ds.length, avgWait, c.detour, -c.rating, c.ride.id];
+      if (!best || cmpKey(key, best.key) < 0) best = { c, ds, key };
+    });
+    if (!best) break;
+    plan.push({ ride: best.c.ride, days: daysSorted(best.ds), waits: daysSorted(best.ds).map(d => rideFitsDay(best.c.ride, u, d)), detour: best.c.detour });
+    remaining = remaining.filter(d => !best.ds.includes(d));
+  }
+  return { days, covered, plan, uncovered: remaining };
+}
+function cmpKey(a, b) { for (let i = 0; i < a.length; i++) { if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; } return 0; }
+// Students whose schedule and home fit this ride and who could still book it
+function studentsFitting(ride) {
+  return Object.values(state.users).filter(s => s.email !== ride.driverEmail && profileComplete(s) && !bookingOf(ride.id, s.email)).map(s => {
+    const c = canBook(ride, s);
+    if (!c.ok) return null;
+    const fit = c.availDays.filter(d => rideFitsDay(ride, s, d) != null);
+    return fit.length ? { user: s, days: daysSorted(fit) } : null;
+  }).filter(Boolean);
+}
+function fitList(ride) {
+  const list = studentsFitting(ride);
+  return list.length ? list.map(f => `<div class="rider-row"><span>${esc(userName(f.user))} — ${esc(areaName(f.user.gov, f.user.area))}</span><span class="li-meta">${esc(daysText(f.days))}</span></div>`).join("") : `<div class="li-meta">${esc(t("fitNone"))}</div>`;
+}
+function renderSuggestions() {
+  const u = me(), body = document.getElementById("suggestBody");
+  document.getElementById("sgNote").textContent = t("sgNote", { max: state.settings.maxWaitMin });
+  if (!u || !profileComplete(u)) {
+    body.innerHTML = `<div class="sg-empty">${esc(t("sgLogin"))} <button class="btn btn-gold btn-sm" onclick="${u ? "showTab('profile')" : "openAuth()"}">${esc(u ? t("completeProfile") : t("login"))}</button></div>`;
+    return;
+  }
+  const sg = suggestionsFor(u);
+  if (!sg.days.length) {
+    body.innerHTML = `<div class="sg-empty">${esc(t("sgNoSchedule"))} <button class="btn btn-gold btn-sm" onclick="goToSchedule()">${esc(t("sgAddSchedule"))}</button></div>`;
+    return;
+  }
+  const cards = sg.plan.map(p => {
+    const d = driverOf(p.ride), q = quote(p.ride, u);
+    const price = p.ride.free ? `${t("freeRide")} 🎁` : q.fee > 0 ? `${money(q.fee)} ${t("perTripShort")}` : t("noCharge");
+    const lines = p.days.map((dd, i) => p.waits[i] === 0 ? t("sgOnTime", { day: dayName(dd), time: fmtTime(scheduleOf(u)[dd]) }) : t("sgWait", { day: dayName(dd), m: p.waits[i], time: fmtTime(scheduleOf(u)[dd]) }));
+    return `<div class="sg-card">
+      <div class="sg-head"><div class="avatar">${esc(userName(d).charAt(0))}</div><div><strong>${esc(userName(d))}</strong> ${p.ride.womenOnly ? `<span class="tag ladies-tag">${esc(t("womenOnly"))}</span>` : ""}${p.ride.free ? ` <span class="tag free-tag">${esc(t("freeRide"))}</span>` : ""}<div class="driver-meta">${ratingHtml(d.driverRating)}<span>${esc(areaName(d.gov, d.area))} ${LANG === "ar" ? "⬅" : "➜"} ${esc(p.ride.uni)}</span></div></div></div>
+      <div class="li-meta">${esc(t("sgCovers", { n: plural(p.days.length, "days") }))} • ${esc(t("departs"))} ${esc(fmtTime(p.ride.depart))} • ${esc(t("detourForYou", { km: p.detour.toFixed(1) }))}</div>
+      <div class="sg-days">${lines.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+      <div class="price-row"><div class="price-badge" style="font-size:0.92rem;">${esc(price)}</div><button class="btn btn-gold btn-sm" onclick="bookSuggestion(${p.ride.id}, '${p.days.join(",")}')">${esc(t("sgBookDays"))}</button></div>
+    </div>`;
+  }).join("");
+  const notes = [];
+  if (sg.covered.length) notes.push(`<span>✔ ${esc(t("sgCovered", { days: daysText(sg.covered) }))}</span>`);
+  if (sg.uncovered.length) notes.push(`<span>⚠️ ${esc(t("sgUncovered", { days: daysText(sg.uncovered) }))} <button class="btn btn-outline btn-sm" onclick="showTab('requests')">${esc(t("sgRequest"))}</button></span>`);
+  if (!sg.plan.length && !sg.uncovered.length) notes.push(`<span>${esc(t("sgAllCovered"))}</span>`);
+  const myRides = activeRides().filter(r => r.driverEmail === u.email);
+  const fitCount = new Set(myRides.flatMap(r => studentsFitting(r).map(f => f.user.email))).size;
+  if (fitCount) notes.push(`<span>🚗 ${esc(t("sgDriverLine", { n: plural(fitCount, "students") }))} <button class="btn btn-outline btn-sm" onclick="showTab('profile')">${esc(t("sgShow"))}</button></span>`);
+  body.innerHTML = (cards ? `<div class="sg-grid">${cards}</div>` : "") + (notes.length ? `<div class="sg-note">${notes.join("")}</div>` : "");
+}
+function bookSuggestion(rideId, daysCsv) {
+  const days = String(daysCsv).split(",").map(Number).filter(n => !isNaN(n));
+  openBooking(rideId, days);
+}
+function goToSchedule() {
+  showTab("profile");
+  const el = document.getElementById("schedulePanel");
+  if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function renderScheduleRows() {
+  const u = me(); if (!u) return;
+  const s = scheduleOf(u);
+  document.getElementById("scheduleRows").innerHTML = DAY_OPTIONS.map(d => `<div class="sched-row"><label for="sched${d}">${esc(dayName(d))}</label><input type="time" id="sched${d}" value="${esc(minutesOf(s[d]) != null ? s[d] : "")}" /><button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('sched${d}').value=''" title="${esc(t("schedClear"))}">✕</button></div>`).join("");
+}
+function saveSchedule() {
+  const u = me(); if (!u) return;
+  const next = {};
+  for (const d of DAY_OPTIONS) {
+    const v = document.getElementById("sched" + d).value.trim();
+    if (!v) continue;
+    if (!/^\d{2}:\d{2}$/.test(v) || minutesOf(v) == null || minutesOf(v) >= 24 * 60) { showToast(t("schedBad", { day: dayName(d) })); return; }
+    next[d] = v;
+  }
+  u.schedule = next;
+  save(); renderAll();
+  showToast(Object.keys(next).length ? t("schedSaved") : t("schedCleared"));
+}
+
 /* ===================== Profile ===================== */
 function renderProfile() {
   const u = me();
@@ -2002,6 +2166,7 @@ function renderProfile() {
   document.getElementById("pfUni").value = u.uni || guessUni(u.email) || "";
   gpsTemp = u.area === GPS_AREA ? { lat: u.lat, lng: u.lng } : null;
   profileRenderedFor = u.email;
+  renderScheduleRows();
   updateLocStatus();
   renderMyLists();
 }
@@ -2098,6 +2263,7 @@ function driverRideHtml(r) {
     <div class="li-meta">${esc(daysText(r.days))} • ${esc(carName(r))} • ${esc(t("departs"))} ${esc(fmtTime(r.depart))}</div>
     <div class="sub-box"><div class="sub-title">${esc(t("todayTitle", { d: fmtDate(info.td) }))}</div>${todayBox}</div>
     <div class="sub-box"><div class="sub-title">${esc(t("allRiders"))}</div>${ridersList}</div>
+    <div class="sub-box"><div class="sub-title">${esc(t("fitTitle"))}</div>${fitList(r)}</div>
     <div class="li-actions"><button class="btn btn-live btn-sm" onclick="openLiveTracking(${r.id})">📍 Live</button><button class="btn btn-danger btn-sm" onclick="endRide(${r.id})">${esc(t("endRide"))}</button></div>
   </div>`;
 }
@@ -2210,8 +2376,8 @@ function chatDriver() {
 
 /* ===================== FAQ / Tour / Install ===================== */
 function renderFaq() {
-  const n = 12;
-  document.getElementById("faqList").innerHTML = Array.from({ length: n }, (_, i) => `<details class="faq-item"><summary>${esc(t("faqQ" + (i + 1)))}</summary><p>${esc(t("faqA" + (i + 1), { max: state.settings.maxDetourKm }))}</p></details>`).join("");
+  const n = 13;
+  document.getElementById("faqList").innerHTML = Array.from({ length: n }, (_, i) => `<details class="faq-item"><summary>${esc(t("faqQ" + (i + 1)))}</summary><p>${esc(t("faqA" + (i + 1), { max: state.settings.maxDetourKm, wait: state.settings.maxWaitMin }))}</p></details>`).join("");
 }
 const TOUR = [["🚗", "tour1T", "tour1"], ["🔎", "tour2T", "tour2"], ["📅", "tour3T", "tour3"], ["🙋", "tour4T", "tour4"], ["⭐", "tour5T", "tour5"]];
 function openTour(i) { tourIndex = i || 0; renderTour(); openModal("tourModal"); }
@@ -2253,7 +2419,7 @@ function setupAppIcon() {
 /* ===================== Admin ===================== */
 function fillAdminForms() {
   const s = state.settings;
-  [["setFuel", s.fuelPrice], ["setWear", s.wearPerKm], ["setPetrol", s.petrolL100], ["setHybrid", s.hybridL100], ["setEv", s.evKwh100], ["setKwh", s.kwhPrice], ["setRoad", s.roadFactor], ["setMaxDetour", s.maxDetourKm]].forEach(([id, v]) => { document.getElementById(id).value = v; });
+  [["setFuel", s.fuelPrice], ["setWear", s.wearPerKm], ["setPetrol", s.petrolL100], ["setHybrid", s.hybridL100], ["setEv", s.evKwh100], ["setKwh", s.kwhPrice], ["setRoad", s.roadFactor], ["setMaxDetour", s.maxDetourKm], ["setMaxWait", s.maxWaitMin]].forEach(([id, v]) => { document.getElementById(id).value = v; });
   document.getElementById("setDemoDate").value = s.demoDate || dateKey(today());
 }
 function renderAdmin() {
@@ -2283,8 +2449,8 @@ function switchUser(email) {
 function saveSettings() {
   if (!isAdmin()) return;
   const v = id => parseFloat(document.getElementById(id).value);
-  const next = { fuelPrice: v("setFuel"), wearPerKm: v("setWear"), petrolL100: v("setPetrol"), hybridL100: v("setHybrid"), evKwh100: v("setEv"), kwhPrice: v("setKwh"), roadFactor: v("setRoad"), maxDetourKm: v("setMaxDetour") };
-  if (Object.values(next).some(x => isNaN(x) || x < 0) || next.roadFactor < 1 || next.maxDetourKm <= 0) { showToast(t("badSettings")); return; }
+  const next = { fuelPrice: v("setFuel"), wearPerKm: v("setWear"), petrolL100: v("setPetrol"), hybridL100: v("setHybrid"), evKwh100: v("setEv"), kwhPrice: v("setKwh"), roadFactor: v("setRoad"), maxDetourKm: v("setMaxDetour"), maxWaitMin: v("setMaxWait") };
+  if (Object.values(next).some(x => isNaN(x) || x < 0) || next.roadFactor < 1 || next.maxDetourKm <= 0 || next.maxWaitMin > 240) { showToast(t("badSettings")); return; }
   state.settings = { ...state.settings, ...next };
   save(); renderAll(); fillAdminForms(); renderFaq(); showToast(t("settingsSaved"));
 }
@@ -2318,7 +2484,7 @@ function calcSavings() {
 
 /* ===================== Boot ===================== */
 function renderAll() {
-  renderHeader(); renderStats(); renderImpact(); renderRides(); renderSidebar();
+  renderHeader(); renderStats(); renderImpact(); renderSuggestions(); renderRides(); renderSidebar();
   if (document.getElementById("tab-requests").classList.contains("active")) renderRequests();
   if (document.getElementById("tab-profile").classList.contains("active")) {
     if (!me() || profileRenderedFor !== state.current) renderProfile(); else renderMyLists();
